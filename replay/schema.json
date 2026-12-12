@@ -1,0 +1,547 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "job": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "xy": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "release": {
+          "type": "number"
+        },
+        "open": {
+          "type": "number"
+        },
+        "due": {
+          "type": "number"
+        },
+        "demand": {
+          "type": "integer"
+        },
+        "service": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "xy",
+        "release",
+        "open",
+        "due",
+        "demand",
+        "service"
+      ]
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "load"
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "manifest": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "start",
+            "end",
+            "manifest"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "travel"
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "origin": {
+              "type": "integer"
+            },
+            "dest": {
+              "type": "integer"
+            },
+            "distance": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "start",
+            "end",
+            "origin",
+            "dest",
+            "distance"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "service"
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "arrival": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "start",
+            "end",
+            "id",
+            "arrival"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unload"
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "start",
+            "end"
+          ]
+        }
+      ]
+    },
+    "truck": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "node": {
+          "type": "integer"
+        },
+        "xy": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "ready": {
+          "type": "number"
+        },
+        "available": {
+          "type": "number"
+        },
+        "onboard": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "load": {
+          "type": "integer"
+        },
+        "lock": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/event"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "node",
+        "xy",
+        "ready",
+        "available",
+        "onboard",
+        "load",
+        "lock"
+      ]
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "plan": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "minItems": 1
+          },
+          "minItems": 1
+        },
+        "accepted": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "disrupted": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "latency_ms": {
+          "type": "number"
+        },
+        "time": {
+          "type": "number"
+        },
+        "trucks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/truck"
+          }
+        },
+        "previous": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "minItems": 1
+          },
+          "minItems": 1
+        },
+        "arrivals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/job"
+          }
+        },
+        "cancel_requested": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "canceled": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "canceled_to_date": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "completed": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "schedule": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/event"
+            }
+          }
+        }
+      },
+      "required": [
+        "plan",
+        "accepted",
+        "rejected",
+        "disrupted",
+        "latency_ms",
+        "time",
+        "trucks",
+        "previous",
+        "arrivals",
+        "cancel_requested",
+        "canceled",
+        "canceled_to_date",
+        "completed",
+        "schedule"
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "tourmill.dispatch.v1"
+    },
+    "day": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "const": "minutes"
+        },
+        "distance": {
+          "const": "distance units"
+        },
+        "speed": {
+          "const": 1
+        },
+        "latency": {
+          "const": "ms"
+        }
+      },
+      "required": [
+        "time",
+        "distance",
+        "speed",
+        "latency"
+      ]
+    },
+    "initial": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "fleet": {
+              "type": "integer"
+            },
+            "capacity": {
+              "type": "integer"
+            },
+            "close": {
+              "type": "number"
+            },
+            "reload": {
+              "type": "number"
+            },
+            "depot": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "fleet",
+            "capacity",
+            "close",
+            "reload",
+            "depot"
+          ]
+        },
+        "requests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/job"
+          }
+        },
+        "plan": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "minItems": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "spec",
+        "requests",
+        "plan"
+      ]
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      },
+      "minItems": 1
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          },
+          "accepted": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "rejected": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "disrupted": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "latency_ms": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "plan",
+          "accepted",
+          "rejected",
+          "disrupted",
+          "latency_ms"
+        ]
+      }
+    },
+    "executed": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/event"
+        }
+      }
+    },
+    "completed_ids": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "distance": {
+          "type": "number"
+        },
+        "requests_offered": {
+          "type": "integer"
+        },
+        "accepted": {
+          "type": "integer"
+        },
+        "rejected": {
+          "type": "integer"
+        },
+        "completed": {
+          "type": "integer"
+        },
+        "canceled_after_accept": {
+          "type": "integer"
+        },
+        "initial_completed": {
+          "type": "integer"
+        },
+        "initial_canceled": {
+          "type": "integer"
+        },
+        "disrupted_stops": {
+          "type": "integer"
+        },
+        "active_vehicles": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "distance",
+        "requests_offered",
+        "accepted",
+        "rejected",
+        "completed",
+        "canceled_after_accept",
+        "initial_completed",
+        "initial_canceled",
+        "disrupted_stops",
+        "active_vehicles"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "day",
+    "seed",
+    "units",
+    "initial",
+    "frames",
+    "decisions",
+    "executed",
+    "completed_ids",
+    "stats"
+  ]
+}
