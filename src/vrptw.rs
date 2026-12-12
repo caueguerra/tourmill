@@ -474,6 +474,15 @@ fn distance(m: &Model, p: &Plan) -> f64 {
 fn better(m: &Model, a: &Plan, b: &Plan) -> bool {
     a.len() < b.len() || (a.len() == b.len() && distance(m, a) + EPS < distance(m, b))
 }
+fn ruin(m:&Model,s:&mut Search,rng:&mut Rng,plan:&mut Plan)->bool {
+    let v=1+rng.pick(m.d.len()-1);
+    let mut left:Route=(1..m.d.len()).collect();
+    left.sort_by(|&a,&b|m.d[v][a].total_cmp(&m.d[v][b]));left.truncate(4+rng.pick(14));
+    let mut removed=vec![false;m.d.len()];for &u in &left{removed[u]=true;}
+    for r in plan.iter_mut(){r.retain(|&u|!removed[u]);}
+    if !repair(m,s,plan,left){return false;}
+    plan.retain(|r|!r.is_empty());true
+}
 pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     let start = Instant::now();
     let mut s = Search {
@@ -511,6 +520,12 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
             reduce(&m,&mut s,&mut t);swap_star(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);
             if better(&m,&t,&routes){routes=t;}
         }
+    }
+    for _ in 0..128 {
+        if s.done(){break;}
+        let mut t=routes.clone();if !ruin(&m,&mut s,&mut rng,&mut t){continue;}
+        tails(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);
+        if better(&m,&t,&routes){routes=t;}
     }
     Some(Report {
         routes,
