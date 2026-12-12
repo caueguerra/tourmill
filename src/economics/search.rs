@@ -63,11 +63,15 @@ fn regret(m:&Model,q:&Market)->Answer {
 }
 
 pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
-    let a=improve(m,q,road(m,q,seed));
-    let b=improve(m,q,myopic(m,q));
+    let a=rescue(m,q,improve(m,q,road(m,q,seed)));
+    let b=rescue(m,q,improve(m,q,myopic(m,q)));
     let mut best=if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a};
-    let c=improve(m,q,regret(m,q));
+    let c=rescue(m,q,improve(m,q,regret(m,q)));
     if value(m,q,&c)>value(m,q,&best)+EPS {best=c;}
+    best
+}
+
+fn rescue(m:&Model,q:&Market,mut best:Answer)->Answer {
     // Idle paid time is still available to rescue genuinely profitable declines.
     for v in best.declined.clone(){
         if !best.declined.contains(&v) {continue;}
