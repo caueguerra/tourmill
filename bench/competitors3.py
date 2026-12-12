@@ -16,7 +16,10 @@ cap=int(sys.stdin.readline());points=[tuple(map(int,line.split())) for line in s
 print('READY',flush=True)
 start=now();n=len(points)-1
 xy=np.array([(x,y) for x,y,_ in points],dtype=np.int64);q=[a[2] for a in points]
-end=start+int((budget-max(5,0.05*budget))*1e6)
+# The short-budget diagnostic showed PyVRP may finish a long iteration
+# after the stop callback. Reserve more than one observed 8 ms overrun.
+reserve=max(6 if name=='hgs' else 12,0.05*budget)
+end=start+int((budget-reserve)*1e6)
 if name=='hgs':
     data=dict(x_coordinates=xy[:,0],y_coordinates=xy[:,1],demands=q,vehicle_capacity=cap,num_vehicles=n)
     params=h.AlgorithmParameters(seed=seed,timeLimit=max(0.0001,(end-now())/1e9))

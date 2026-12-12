@@ -460,6 +460,21 @@ fn cycles(routes: &mut Routes, p: &Problem, d: &Dist, s: &mut Search, near: &[Ve
     }
 }
 pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
+    let report = observed(p, seed, budget);
+    (report.routes, report.moves)
+}
+
+pub struct Report {
+    pub initial: Routes,
+    pub first: Duration,
+    pub best: Duration,
+    pub cost: i32,
+    pub routes: Routes,
+    pub moves: u64,
+}
+
+pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
+    let start = Instant::now();
     let mut s = Search::new(budget);
     let d = distances(p);
     let mut neighbors = vec![Vec::new(); d.len()];
@@ -475,10 +490,21 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         neighbors[i] = list;
     }
     let mut routes = construct(p, &d, &mut s);
+    let first_time = start.elapsed();
+    let initial = routes.clone();
+    let mut record = total(&routes, &d);
+    let mut best_time = first_time;
+    let mut observe = |cost| {
+        if cost < record {
+            record = cost;
+            best_time = start.elapsed();
+        }
+    };
     descent(&mut routes, p, &d, &mut s, &[], &nearby);
     let mut rng = Rng(seed.max(1));
     let mut pool = pool::Pool::default();
     let mut best = total(&routes, &d);
+    observe(best);
     let finish = s.until;
     s.until = finish.map(|t| t - Duration::from_millis(3));
     let limit = s.limit;
@@ -490,78 +516,112 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     // across the restart and let the second search inherit only the route pool.
     let start_routes = routes.clone();
     let mut first = None;
-    let halfway = s.until.map(|t| Instant::now()+t.saturating_duration_since(Instant::now())/2);
-    let promote_at = s.until.map(|t| Instant::now()+t.saturating_duration_since(Instant::now())*3/4);
+    let halfway = s
+        .until
+        .map(|t| Instant::now() + t.saturating_duration_since(Instant::now()) / 2);
+    let promote_at = s
+        .until
+        .map(|t| Instant::now() + t.saturating_duration_since(Instant::now()) * 3 / 4);
     let mut stale = 0usize;
     let mut promoted = false;
     let mut excursion: Option<(Routes, i32, usize)> = None;
     while !s.done() && d.len() >= 3 {
-        if first.is_none() && (halfway.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit/2) {
-            first = Some(std::mem::replace(&mut routes,start_routes.clone()));
+        if first.is_none()
+            && (halfway.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit / 2)
+        {
+            first = Some(std::mem::replace(&mut routes, start_routes.clone()));
             best = total(&routes, &d);
             excursion = None;
             rng = Rng(seed.wrapping_mul(0x9e3779b97f4a7c15).max(1));
         }
-        if !promoted && (promote_at.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit-s.limit/4) {
+        if !promoted
+            && (promote_at.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit - s.limit / 4)
+        {
             promoted = true;
             if let Some(ref other) = first {
                 // Independently inherit each closed group of intersecting routes.
                 let mut selected = vec![false; d.len()];
                 let mut combined = Vec::new();
                 for r in other {
-                    if selected[r[0]] {continue;}
-                    let mut group=vec![false;d.len()];group[r[0]]=true;
+                    if selected[r[0]] {
+                        continue;
+                    }
+                    let mut group = vec![false; d.len()];
+                    group[r[0]] = true;
                     loop {
-                        let mut changed=false;
+                        let mut changed = false;
                         for part in other.iter().chain(&routes) {
-                            if part.iter().any(|&v|group[v]) {
-                                for &v in part {changed |= !group[v];group[v]=true;}
+                            if part.iter().any(|&v| group[v]) {
+                                for &v in part {
+                                    changed |= !group[v];
+                                    group[v] = true;
+                                }
                             }
                         }
-                        if !changed {break;}
+                        if !changed {
+                            break;
+                        }
                     }
-                    let parts=|set:&Routes|set.iter().filter(|r|group[r[0]]).cloned().collect::<Routes>();
-                    let (a,b)=(parts(other),parts(&routes));
-                    combined.extend(if total(&a,&d)<total(&b,&d){a}else{b});
-                    for (x,y) in selected.iter_mut().zip(group){*x|=y;}
+                    let parts = |set: &Routes| {
+                        set.iter()
+                            .filter(|r| group[r[0]])
+                            .cloned()
+                            .collect::<Routes>()
+                    };
+                    let (a, b) = (parts(other), parts(&routes));
+                    combined.extend(if total(&a, &d) < total(&b, &d) { a } else { b });
+                    for (x, y) in selected.iter_mut().zip(group) {
+                        *x |= y;
+                    }
                 }
-                if total(&combined, &d) < best.min(total(other,&d)) {
-                    routes=combined;best=total(&routes,&d);excursion=None;
+                if total(&combined, &d) < best.min(total(other, &d)) {
+                    routes = combined;
+                    best = total(&routes, &d);
+                    excursion = None;
                 }
                 if total(other, &d) < best {
                     routes.clone_from(other);
-                    best=total(&routes,&d);
-                    excursion=None;
+                    best = total(&routes, &d);
+                    excursion = None;
                 }
             }
         }
+        observe(best);
         let previous = s.moves;
         let source = excursion.as_ref().map_or(&routes, |x| &x.0);
         let mut trial = source.clone();
         let soften = rng.pick(4) == 0;
         if stale > 0 && stale.is_multiple_of(64) && promoted {
             // Rebuild a wedge of routes facing the same direction from the depot.
-            let v = 1 + rng.pick(d.len()-1);
-            let (x,y)=p.xy[0];
-            let angle=|i:usize| f64::from(p.xy[i].1-y).atan2(f64::from(p.xy[i].0-x));
-            let phase=angle(v);
-            let mut wedge=Vec::new();
+            let v = 1 + rng.pick(d.len() - 1);
+            let (x, y) = p.xy[0];
+            let angle = |i: usize| f64::from(p.xy[i].1 - y).atan2(f64::from(p.xy[i].0 - x));
+            let phase = angle(v);
+            let mut wedge = Vec::new();
             for r in &mut trial {
                 r.retain(|&u| {
-                    if (angle(u)-phase).cos()>0.995 {wedge.push(u);false}else{true}
+                    if (angle(u) - phase).cos() > 0.995 {
+                        wedge.push(u);
+                        false
+                    } else {
+                        true
+                    }
                 });
             }
-            trial.retain(|r|!r.is_empty());
-            wedge.sort_unstable_by_key(|&u|std::cmp::Reverse(d[0][u]));
+            trial.retain(|r| !r.is_empty());
+            wedge.sort_unstable_by_key(|&u| std::cmp::Reverse(d[0][u]));
             for u in wedge {
-                let mut slot=(2*d[0][u],trial.len(),0);
-                for (i,r) in trial.iter().enumerate(){
-                    if load(r,p)+p.demand[u]<=p.capacity {
-                        let (c,j)=cheapest(r,u,&d);slot=slot.min((c,i,j));
+                let mut slot = (2 * d[0][u], trial.len(), 0);
+                for (i, r) in trial.iter().enumerate() {
+                    if load(r, p) + p.demand[u] <= p.capacity {
+                        let (c, j) = cheapest(r, u, &d);
+                        slot = slot.min((c, i, j));
                     }
                 }
-                if slot.1==trial.len(){trial.push(vec![]);}
-                trial[slot.1].insert(slot.2,u);
+                if slot.1 == trial.len() {
+                    trial.push(vec![]);
+                }
+                trial[slot.1].insert(slot.2, u);
             }
         } else if soften {
             // Allow overloaded insertions, then route excess to the least-cost
@@ -627,34 +687,51 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         }
         descent(&mut trial, p, &d, &mut s, source, &nearby);
         let value = total(&trial, &d);
-        stale = if value<best {0} else {stale+1};
+        stale = if value < best { 0 } else { stale + 1 };
         if value < best + best / 50 {
             pool.record(&trial, &d);
         }
         if value <= best {
             routes = trial;
             excursion = None;
-        } else if let Some((other,cost,ttl)) = &mut excursion {
-            if value < *cost { *other = trial; *cost = value; }
+        } else if let Some((other, cost, ttl)) = &mut excursion {
+            if value < *cost {
+                *other = trial;
+                *cost = value;
+            }
             *ttl -= 1;
-            if *ttl == 0 {excursion = None;}
+            if *ttl == 0 {
+                excursion = None;
+            }
         } else if soften && value - best < best / routes.len() as i32 / 10 {
-            excursion = Some((trial,value,5));
+            excursion = Some((trial, value, 5));
         }
         pool.record(&routes, &d);
         pool.recombine(&mut routes, &d, &mut s);
         best = total(&routes, &d);
+        observe(best);
         if previous == s.moves && !s.tick() {
             break;
         }
     }
     if let Some(other) = first {
-        if total(&other,&d) < best {routes=other;}
+        if total(&other, &d) < best {
+            routes = other;
+        }
     }
     s.until = finish;
     s.limit = limit;
     cycles(&mut routes, p, &d, &mut s, &nearby);
-    (routes, s.moves)
+    let cost = total(&routes, &d);
+    observe(cost);
+    Report {
+        initial,
+        first: first_time,
+        best: best_time,
+        cost,
+        routes,
+        moves: s.moves,
+    }
 }
 
 #[cfg(test)]

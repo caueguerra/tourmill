@@ -31,10 +31,24 @@ fn main() {
     println!("READY");
     io::stdout().flush().unwrap();
     let start = Instant::now();
-    let (routes, moves) = tourmill::solve(&problem, seed, budget);
+    let report = tourmill::observed(&problem, seed, budget);
     let elapsed = start.elapsed().as_nanos();
-    println!("{elapsed} {moves}");
-    for route in routes {
+    println!(
+        "{elapsed} {} {} {} {}",
+        report.moves,
+        report.first.as_nanos(),
+        report.best.as_nanos(),
+        report.cost
+    );
+    for route in report.routes {
+        print!("0");
+        for i in route {
+            print!(" {i}");
+        }
+        println!(" 0");
+    }
+    println!("INITIAL");
+    for route in report.initial {
         print!("0");
         for i in route {
             print!(" {i}");

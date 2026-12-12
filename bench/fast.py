@@ -47,6 +47,11 @@ def run(exe,row,seed,ms,problem=None):
     require(proc.returncode==0,'solver exit '+str(proc.returncode))
     header,*lines,end=output.decode().splitlines();ns,count,*extra=map(int,header.split())
     require(end=='END' and count>=0 and ns>0,'incomplete')
+    initial=None
+    if 'INITIAL' in lines:
+        split=lines.index('INITIAL')
+        initial=[list(map(int,line.split())) for line in lines[split+1:]]
+        lines=lines[:split]
     routes=[list(map(int,line.split())) for line in lines]
     cost=verify((xy,q,cap),routes)
     record=dict(id=row['id'],seed=seed,budget=ms,ms=ns/1e6,moves=count,routes=routes,cost=cost)
@@ -55,7 +60,9 @@ def run(exe,row,seed,ms,problem=None):
     elif extra:
         first,best,claimed=extra
         require(0<=first<=best<=ns and claimed==cost,'bad incumbent telemetry')
-        record.update(first=first/1e6,best=best/1e6)
+        initial_cost=verify((xy,q,cap),initial)
+        require(initial_cost>=cost,'lost incumbent')
+        record.update(first=first/1e6,best=best/1e6,initial=initial,initial_cost=initial_cost)
     if ns>=ms*1_000_000:
         record['error']='deadline exceeded';return record
     if problem is None:
