@@ -123,6 +123,17 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
         }
         if let Some((_,t))=best{plan=t;jobs.push(v);}
     }
+    // Consolidate nearby offers when an expensive return forces a future
+    // crossing: remove a singleton and rebuild its next driver pair.
+    for i in 0..plan.len(){
+        if m.done() || plan[i].len()<2 || plan[i][1].len()!=1{continue;}
+        let v=plan[i][1][0];let mut tmp=plan.clone();tmp[i].remove(1);
+        let mut best=price(m,&plan);
+        for slot in m.slots(&mut tmp,v){if slot.i==i{continue;}
+            let mut t=tmp.clone();slot.put(&mut t,v);let val=price(m,&t)-m.state.reload;
+            if val<best-EPS && t[slot.i].len()==tmp[slot.i].len(){best=val;plan=t;}
+        }
+    }
     // Hold ready trucks for a future full load when today's optional trip
     // is just one remote stop. Never release a previously promised order.
     if m.state.close-m.state.now>90. {
