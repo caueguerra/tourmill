@@ -1,6 +1,16 @@
 # Tourmill
 
-A single-threaded Rust CVRP solver and frozen CVRPLIB X benchmarks. **Wave 3 completed at attempt 150.** All Git history and tags are local.
+A single-threaded Rust solver for capacitated vehicle routing (CVRP) and vehicle routing with time windows (VRPTW). Four research waves are complete. The experiment log stops at #200.
+
+## Wave 4 · Solomon 100 with time windows
+
+On 18 held-out maps with three seeds each, `tourmill-wave4-champion` used **374 vehicles** versus **447** for the initial insertion baseline. It matched the published fleet on 46/54 trials. Those 46 averaged a 1.80% distance gap. All Tourmill solutions passed independent schedule verification within one second.
+
+The later [PyVRP comparison](report/wave4/pyvrp/README.md) used 394 vehicles. PyVRP traveled 6.60 units less on average in the 34 pairs with equal fleets. The comparison uses scaled integers internally and a different stopping margin; see the [Wave 4 closeout](report/wave4/CLOSEOUT.md) for the protocol and original comparator exclusion.
+
+[Route comparison](report/wave4/routes.svg) · [Vehicle timeline](report/wave4/timeline.svg) · [Original report](report/wave4/README.md) · [Solomon manifest](wave4.json)
+
+Audit saved results with `python3 bench/tw_report.py` and `python3 bench/tw_supplement.py audit`. Neither command runs a solver. All four evaluation panels are spent.
 
 ## Wave 3 · short deadlines
 
@@ -8,7 +18,7 @@ A single-threaded Rust CVRP solver and frozen CVRPLIB X benchmarks. **Wave 3 com
 
 ## Wave 2 · 20 fresh maps × three paired seeds
 
-`tourmill-wave2-champion` averaged **0.7731% above BKS**, compared with **0.8434%** for `tourmill-champion` on the same maps. Wave 2 won 17 of 20 map means. Its paired gain was 0.0703 percentage points (95% map bootstrap interval 0.0074–0.1336), below the 0.10-point threshold for automatic continuation. Wave 3 has not started. Both prior holdouts are now spent.
+`tourmill-wave2-champion` averaged **0.7731% above BKS**, compared with **0.8434%** for `tourmill-champion` on the same maps. Wave 2 won 17 of 20 map means. Its paired gain was 0.0703 percentage points (95% map bootstrap interval 0.0074–0.1336), below the 0.10-point threshold for automatic continuation. Wave 3 proceeded under separate authorization. Both prior holdouts are now spent.
 
 All 180 results passed independent verification, including PyVRP 0.11.3. Its stop margin and a severe singleton-route outlier matter for interpretation. See the [Wave 2 report](report/wave2/README.md) for all methods, per-map W/T/L, timing, uncertainty and route plots. Recheck the [archived trials](report/wave2/raw.jsonl) without rerunning the benchmark: `python3 bench/audit2.py`.
 
@@ -26,9 +36,11 @@ The development best was 0.6623%; the unchanged final replication was 0.6635%. T
 
 Use Rust with Clippy and Python 3.10+. On Homebrew, add `/opt/homebrew/opt/rustup/bin` and `~/.cargo/bin` to PATH if needed. The solver has no third-party dependencies. Build with `cargo build --release --locked`. Run `./.auto/checks.sh` for reference validation, negative tests, release tests and Clippy. The native research session is capped: do not run more attempts on this split.
 
-`target/release/tourmill SEED --ms 1000` reads capacity followed by `x y demand` triples from stdin, depot first (demand 0), then customers in ID order. Use valid X-scale integer data only, with positive demands no larger than capacity. Output: `READY`, elapsed nanoseconds and candidate count, one zero-delimited route per line, `END`. The immutable caller times `solve`, including preprocessing, without parsing or serialization. `bench/measure.py` enforces the one-second cutoff plus a separate subprocess hang watchdog. One solver thread, not CPU affinity pinning.
+`target/release/tourmill vrptw SEED` reads `fleet capacity node_count` followed by rows of `x y demand ready due service`, depot first. Use Solomon-scale nonnegative integer inputs. Stops are numbered by row starting at zero. The one-second budget includes preprocessing. After `READY`, the header contains elapsed ns, time to first feasible solution in ns, move count and `-1` (distance is independently verified); each following route starts and ends with `0`, followed by `END` on its own line.
 
-For deterministic debugging, substitute `--moves N` or use `python3 bench/measure.py X-n101-k25 100000` after building. The move limit is an upper bound on counted candidate steps, not a timing surrogate. Data access is restricted by design: the solver receives the problem struct, seed and budget, not file metadata or reference tours. There is no security sandbox.
+`target/release/tourmill SEED --ms 1000` reads capacity followed by `x y demand` triples from stdin, depot first (demand 0), then customers in ID order. Use valid X-scale integer data only, with positive demands no larger than capacity. Output: `READY`, elapsed nanoseconds, candidate count, first and best incumbent times in nanoseconds, cost, zero-delimited routes, `INITIAL`, construction routes and `END`. The immutable caller times `solve`, including preprocessing, without parsing or serialization. `bench/measure.py` enforces the one-second cutoff plus a separate subprocess hang watchdog. One solver thread, not CPU affinity pinning.
+
+For deterministic CVRP debugging, substitute `--moves N` for `--ms 1000` using the same stdin format. The move limit is an upper bound on counted candidate steps, not a timing surrogate. Data access is restricted by design: the solver receives the problem struct, seed and budget, not file metadata or reference tours. There is no security sandbox.
 
 ## Wave 1 revisions
 

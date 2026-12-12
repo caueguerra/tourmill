@@ -1,3 +1,7 @@
+# Closed at #200 · Wave 4
+
+Do not resume, start another segment or rerun issued holdouts. See report/wave4/CLOSEOUT.md. The original baseline and champion run finished with all 108 results. The separate, post-freeze PyVRP supplement finished with 54 more; it never reran either Tourmill method. For offline validation run `python3 bench/tw_report.py` and `python3 bench/tw_supplement.py audit`. The original research instructions below are historical.
+
 # Tourmill · Wave 4 (VRPTW only)
 
 Segment tourmill-vrptw-wave4; native run_experiment only. First passing keep = baseline. Exactly global #151–200 (50 per new segment including failures). Preserve history, CVRP, all old tags and reports; no pushing. Wave 3 scripts and playbook archived under .auto/archive/wave3. Never rerun previous holdouts. After passing baseline only change src/vrptw.rs and additive tests. Never access benchmark data, external state, identifiers, network or files from the solver. No family-specific or seed-specific policies. One thread. Raw numeric input only.
