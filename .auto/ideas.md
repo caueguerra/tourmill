@@ -1,1 +1,3 @@
-Regret across simultaneous offers, earliest/latest labels, constrained ejection and suffix rebuild, depot-trip scheduling, slack pricing and stability, independent multi-start batches and revealed-history priors. Compare accepted and actually delivered work, churn, distance and active truck-days.
+- Directed access vs return regret, route slack, reserve pricing and reload opportunities.
+- Traffic-free reachability and bridge detours. Bounded repair and competing continuations.
+- Compare completed jobs and stability by area, not just total admissions.

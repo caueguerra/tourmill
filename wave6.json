@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "budget_ms": 100,
+  "time_epsilon_minutes": 1e-09,
+  "units": "integer milliseconds and millimeters per directed path; minutes in ledger; executed meters",
+  "score": "R+(C+D/(D+D0))/(K+1)",
+  "example": [
+    "dev-02",
+    3217
+  ],
+  "sources": {
+    "dc": {
+      "url": "https://download.geofabrik.de/north-america/us/district-of-columbia/district-of-columbia-261211.osm.pbf",
+      "extract_sha256": "3a8e66be02f566596293647157649f4abb885bcd047aaad28f8d5f966e2f18b9",
+      "table_sha256": "d927c00ff8deb76adce39be6733d1a4181e87daa5cb7363fb40d7083d91b4cde",
+      "paths_sha256": "890bc3bddd74c70ba3ec1166288cb42c812e9bccc93aaf4104abc81f1b7867ef",
+      "vertices": 141097,
+      "arcs": 263238,
+      "outside_component": 6344,
+      "snap_failures": 48,
+      "duplicate_snaps": 1,
+      "missing_refs": 0,
+      "checked_pairs": [
+        [
+          0,
+          191,
+          582900,
+          7773035
+        ],
+        [
+          1,
+          190,
+          690335,
+          7485656
+        ],
+        [
+          2,
+          189,
+          402092,
+          4601846
+        ],
+        [
+          3,
+          188,
+          475220,
+          4716533
+        ]
+      ],
+      "center": [
+        -77.026,
+        38.903
+      ],
+      "radius_km": 5.0,
+      "asymmetric": 18087
+    },
+    "bremen": {
+      "url": "https://download.geofabrik.de/europe/germany/bremen/bremen-261211.osm.pbf",
+      "extract_sha256": "7c9da13c7ffd41ffca57c7fb4064f1ecb9bacb6ba92399ce4cd9655872cb104d",
+      "table_sha256": "db7b428ee79015f5b14a79a2a662b3b8c341689f1470f8a8cd8de874e70a965c",
+      "paths_sha256": "5df63bd65c817b0297afdbaeebf8c5ae0b5628e0e372f9b8b44c60392eb04592",
+      "vertices": 64652,
+      "arcs": 113483,
+      "outside_component": 2850,
+      "snap_failures": 56,
+      "duplicate_snaps": 2,
+      "missing_refs": 0,
+      "checked_pairs": [
+        [
+          0,
+          191,
+          694621,
+          7405879
+        ],
+        [
+          1,
+          190,
+          714438,
+          8340824
+        ],
+        [
+          2,
+          189,
+          799998,
+          11288999
+        ],
+        [
+          3,
+          188,
+          645484,
+          7440521
+        ]
+      ],
+      "center": [
+        8.802,
+        53.075
+      ],
+      "radius_km": 6.0,
+      "asymmetric": 18125
+    },
+    "luxembourg": {
+      "url": "https://download.geofabrik.de/europe/luxembourg/luxembourg-261211.osm.pbf",
+      "extract_sha256": "82f386b7a90611a6a71148f73e92821f4796d57a6a80c0e293fdb21efdce45ae",
+      "table_sha256": "bf8d853e2e5781bc14e1eb3fbc46dce1803b75be7e96843d04b108a79bf27331",
+      "paths_sha256": "6a3a425174be5174f3a1a818e803599d80c28aa5ff0f658ef9e4906d82af1127",
+      "vertices": 48335,
+      "arcs": 86769,
+      "outside_component": 1847,
+      "snap_failures": 106,
+      "duplicate_snaps": 2,
+      "missing_refs": 0,
+      "checked_pairs": [
+        [
+          0,
+          191,
+          459367,
+          5448810
+        ],
+        [
+          1,
+          190,
+          670346,
+          7774494
+        ],
+        [
+          2,
+          189,
+          595562,
+          6819199
+        ],
+        [
+          3,
+          188,
+          625536,
+          7078008
+        ]
+      ],
+      "center": [
+        6.13,
+        49.61
+      ],
+      "radius_km": 5.5,
+      "asymmetric": 17772
+    },
+    "vaduz": {
+      "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261211.osm.pbf",
+      "extract_sha256": "46f4d3f3b0d388b182433e9b5e2af77f56e46069d0c737a6e1fd019fd0c6b4eb",
+      "table_sha256": "a1fb167ae451b73163f5d2b24e1bb2098f5501d028a81e92cef2f0b6ebcd8e81",
+      "paths_sha256": "6959398e72f1e9ecfff5763c9f395e69e11ac74d4f680a37f8fc8f2632a919d0",
+      "vertices": 29182,
+      "arcs": 57644,
+      "outside_component": 372,
+      "snap_failures": 824,
+      "duplicate_snaps": 9,
+      "missing_refs": 0,
+      "checked_pairs": [
+        [
+          0,
+          191,
+          200241,
+          1426009
+        ],
+        [
+          1,
+          190,
+          1345488,
+          15215732
+        ],
+        [
+          2,
+          189,
+          472214,
+          4620733
+        ],
+        [
+          3,
+          188,
+          370105,
+          2870628
+        ]
+      ],
+      "center": [
+        9.522,
+        47.15
+      ],
+      "radius_km": 6.5,
+      "asymmetric": 14686
+    }
+  },
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0; Geofabrik 2026-12-11 extracts",
+  "protocol": {
+    "bench/road/build.py": "1d3f659e8e1a8af41dbb8f86e9de78526c2d7ef763bb3270c363eba66874a572",
+    "bench/road/days.py": "7a598a523ed64a1853a34b9a00ee3ae7a7c0f9d0f40a71b866374b50923a6b15",
+    "bench/road/ledger.py": "dab394b2cb29c94238a3dc4f1af0ad107750fe5bdf855695ed634c524158a8fc",
+    "bench/road/data/sources.json": "a5e5a7bdb9d56b389948dc9e7a582289f164ff7895c2c5ce5ef1078237050cc1",
+    "src/dynamic.rs": "045799bd11c5c3af02ec7311a4fb376ead3fa3be3d5f55d3c0787f2c0a6db1c4",
+    "bench/dynamic/sim.py": "8479d41494264bd9405c857901218ead66eef57bc22387255cfabf3dc3f041ee"
+  },
+  "episodes": [
+    {
+      "id": "dev-01",
+      "area": "dc",
+      "split": "dev",
+      "generator_seed": 360100,
+      "variant": 0,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1410,
+      "D0": 146483.213,
+      "hash": "7cf19e68212540736df0a92c51b5735892574b08ec02396f1ec234bfcb2e6c05"
+    },
+    {
+      "id": "dev-02",
+      "area": "bremen",
+      "split": "dev",
+      "generator_seed": 360101,
+      "variant": 0,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1420,
+      "D0": 219397.776,
+      "hash": "76116aaba205654aa59356cb64b51612160d48b23746fb3605f2518639e854e0"
+    },
+    {
+      "id": "dev-03",
+      "area": "dc",
+      "split": "dev",
+      "generator_seed": 360102,
+      "variant": 1,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1340,
+      "D0": 179833.09,
+      "hash": "0b9b046525f9a218f864da61613cfd3997039bc8a041198be8fb0e17cba6d980"
+    },
+    {
+      "id": "dev-04",
+      "area": "bremen",
+      "split": "dev",
+      "generator_seed": 360103,
+      "variant": 1,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1520,
+      "D0": 238787.946,
+      "hash": "68dc00af77ca0f35404841ca79ed06c3cc40b5c43321d3385b5d12cba352af81"
+    },
+    {
+      "id": "dev-05",
+      "area": "dc",
+      "split": "dev",
+      "generator_seed": 360104,
+      "variant": 2,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1270,
+      "D0": 170249.521,
+      "hash": "47e16ab0e97650f0605be63bb411a72835219d71c68c966ebc568b9f65e04814"
+    },
+    {
+      "id": "dev-06",
+      "area": "bremen",
+      "split": "dev",
+      "generator_seed": 360105,
+      "variant": 2,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1420,
+      "D0": 219382.555,
+      "hash": "ae914e7d05e8e561219a2b3680c2bc3069f39cfadef1395ed3cfcb4ade423468"
+    },
+    {
+      "id": "dev-07",
+      "area": "dc",
+      "split": "dev",
+      "generator_seed": 360106,
+      "variant": 3,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1520,
+      "D0": 153317.925,
+      "hash": "c38ea52edda5e97d348d7affa7e07a4a6924b943ab1a918c545f6fcc635e50b3"
+    },
+    {
+      "id": "dev-08",
+      "area": "bremen",
+      "split": "dev",
+      "generator_seed": 360107,
+      "variant": 3,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1550,
+      "D0": 233889.975,
+      "hash": "d4b7cccef6125ba4e65c123397b799a163102597d141a0101f1706c7258c64b4"
+    },
+    {
+      "id": "dev-09",
+      "area": "dc",
+      "split": "dev",
+      "generator_seed": 360108,
+      "variant": 4,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1440,
+      "D0": 152575.676,
+      "hash": "fd8f6e1d5ac797c30838da6c6ca2c16cc015bec8e785dc0886c8a01ff6eba65f"
+    },
+    {
+      "id": "dev-10",
+      "area": "bremen",
+      "split": "dev",
+      "generator_seed": 360109,
+      "variant": 4,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1430,
+      "D0": 220681.485,
+      "hash": "6fbf76b140a8e4b5734fb5c92b19b36271aed86a19b56e5cc53715465ad0d01e"
+    },
+    {
+      "id": "dev-11",
+      "area": "dc",
+      "split": "dev",
+      "generator_seed": 360110,
+      "variant": 5,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1420,
+      "D0": 170218.406,
+      "hash": "d58e7bc4e7a28b794d9dddf51738ed31329aaeaaef3a625f1c4b55533eeffe77"
+    },
+    {
+      "id": "dev-12",
+      "area": "bremen",
+      "split": "dev",
+      "generator_seed": 360111,
+      "variant": 5,
+      "policy_seeds": [
+        3217,
+        6569
+      ],
+      "K": 1560,
+      "D0": 241627.903,
+      "hash": "b46fe6be2d001651d6350372c6c8d0e2b4d0ebf52b4144aa010f32439c871c76"
+    },
+    {
+      "id": "holdout-01",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640200,
+      "variant": 0,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1430,
+      "D0": 188871.295,
+      "hash": "0f53ead3cb4140a6c680867092cda798d8efdd8861f6fc8872e52b88a7e7a032"
+    },
+    {
+      "id": "holdout-02",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640201,
+      "variant": 0,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1410,
+      "D0": 170154.881,
+      "hash": "4554585689b6b61dd7141ad6797a1a5dbcfb1200e9eb21d61d56df1b13ed9574"
+    },
+    {
+      "id": "holdout-03",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640202,
+      "variant": 1,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1510,
+      "D0": 239990.436,
+      "hash": "bbeeab8f6c79425d4422cc9fd1749fbb9c686abd9e865ff93effb04d2a646ae8"
+    },
+    {
+      "id": "holdout-04",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640203,
+      "variant": 1,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1480,
+      "D0": 211568.578,
+      "hash": "9d0c2d2d0e9fe44cfb8168e92d5a9d0cda4d97c385960b99309acdf67cfa0ca3"
+    },
+    {
+      "id": "holdout-05",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640204,
+      "variant": 2,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1410,
+      "D0": 186685.356,
+      "hash": "d32da4feaf18b40f7b3ac8c7f5a5b93a4f6027512b510c4aa8dd02a7800e270d"
+    },
+    {
+      "id": "holdout-06",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640205,
+      "variant": 2,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1450,
+      "D0": 193395.675,
+      "hash": "d1116b14bdc8df6f726ddcc81c9d7aabc9628b38d4e6b48fc9861167219d914b"
+    },
+    {
+      "id": "holdout-07",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640206,
+      "variant": 3,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1490,
+      "D0": 230502.474,
+      "hash": "cda7d9b663770195dc0a6534a00d63deee36c4db3825299c975d633fc5c3e563"
+    },
+    {
+      "id": "holdout-08",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640207,
+      "variant": 3,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1480,
+      "D0": 208605.486,
+      "hash": "8f57de8a6e264b9db3e2ed5986176f7110e5c37d9339812ff08e1c4facc9f195"
+    },
+    {
+      "id": "holdout-09",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640208,
+      "variant": 4,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1320,
+      "D0": 237102.129,
+      "hash": "bc834b95a38b395f5e8ba3df0cb38b438fee53dfedc88e18c84e5849cd1c80c7"
+    },
+    {
+      "id": "holdout-10",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640209,
+      "variant": 4,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1490,
+      "D0": 148485.145,
+      "hash": "6b9a6e5f297163ab57ade472b937455d47938a5463936cab439c4b2ab544522c"
+    },
+    {
+      "id": "holdout-11",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640210,
+      "variant": 5,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1420,
+      "D0": 197465.989,
+      "hash": "4cdf96dd4a40201d1368a1473cf620ffe1fcc450e22010f730187a7714e2fcec"
+    },
+    {
+      "id": "holdout-12",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640211,
+      "variant": 5,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1490,
+      "D0": 192864.36,
+      "hash": "7edd33681020db4703e31a9acc37fedc29f1f6e3c31b6b2d6babf7fdf1e70ee9"
+    },
+    {
+      "id": "holdout-13",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640212,
+      "variant": 6,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1370,
+      "D0": 190161.016,
+      "hash": "35e51b29857f465fab431e66eaf6576cdcc080ad39e9908f1817dc99fb9a80bc"
+    },
+    {
+      "id": "holdout-14",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640213,
+      "variant": 6,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1380,
+      "D0": 208077.294,
+      "hash": "af1cd2b7ca66d38759deacfcc23c43654bdc5a51ee69f2c3c5f438ca70f35f85"
+    },
+    {
+      "id": "holdout-15",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640214,
+      "variant": 7,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1450,
+      "D0": 206786.312,
+      "hash": "6438094e765f0fd20fc80d923a58aaac29aafe35c425cdea36884cec037313a8"
+    },
+    {
+      "id": "holdout-16",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640215,
+      "variant": 7,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1460,
+      "D0": 202260.40899999999,
+      "hash": "1c52757ccde36abe5d82b7ca1e6bb9e59dd9ecc090d21c28461ae8dc943b0a2b"
+    },
+    {
+      "id": "holdout-17",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640216,
+      "variant": 8,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1350,
+      "D0": 196587.702,
+      "hash": "d6fd0fe0e4eef1cf407c1d9ee9c0e70bf206ce79256abcc71b2cba73e2d0d77f"
+    },
+    {
+      "id": "holdout-18",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640217,
+      "variant": 8,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1450,
+      "D0": 195768.739,
+      "hash": "2589fedaec72d381b33cd5cc710ff3b0b16fdb06fb92980e0c5d84c3c6d50778"
+    },
+    {
+      "id": "holdout-19",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640218,
+      "variant": 9,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1500,
+      "D0": 241334.52,
+      "hash": "edf3dd9648757bec7f380256bc781544949c3f379fdc567e7fc8bdbd83096375"
+    },
+    {
+      "id": "holdout-20",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640219,
+      "variant": 9,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1500,
+      "D0": 206936.207,
+      "hash": "4766aaddabf1f49b98ac85c2986b8f6af06db9fbc79463afb9d027a264d22e49"
+    },
+    {
+      "id": "holdout-21",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640220,
+      "variant": 10,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1460,
+      "D0": 205053.976,
+      "hash": "90286409705956867d6ec7270b05046a229b63fecc6bf121a0a47f3d3bb676f3"
+    },
+    {
+      "id": "holdout-22",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640221,
+      "variant": 10,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1400,
+      "D0": 208318.821,
+      "hash": "7cea21d774b8a9304d936d4606cb988d9f4b95c052678ffdfab0521f8d363c81"
+    },
+    {
+      "id": "holdout-23",
+      "area": "luxembourg",
+      "split": "holdout",
+      "generator_seed": 640222,
+      "variant": 11,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1530,
+      "D0": 217849.812,
+      "hash": "8f343c100726c09f875a393d9a250bf25e596165a110962124e39046892501c8"
+    },
+    {
+      "id": "holdout-24",
+      "area": "vaduz",
+      "split": "holdout",
+      "generator_seed": 640223,
+      "variant": 11,
+      "policy_seeds": [
+        12269,
+        23117,
+        42139
+      ],
+      "K": 1470,
+      "D0": 173734.062,
+      "hash": "9f19067c4dcb6a48719a58b35a93f813c119accdb0e90bc25adf273e5967b003"
+    }
+  ]
+}

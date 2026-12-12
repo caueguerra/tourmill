@@ -1,0 +1,178 @@
+{
+  "dc": {
+    "url": "https://download.geofabrik.de/north-america/us/district-of-columbia/district-of-columbia-261211.osm.pbf",
+    "extract_sha256": "3a8e66be02f566596293647157649f4abb885bcd047aaad28f8d5f966e2f18b9",
+    "table_sha256": "d927c00ff8deb76adce39be6733d1a4181e87daa5cb7363fb40d7083d91b4cde",
+    "paths_sha256": "890bc3bddd74c70ba3ec1166288cb42c812e9bccc93aaf4104abc81f1b7867ef",
+    "vertices": 141097,
+    "arcs": 263238,
+    "outside_component": 6344,
+    "snap_failures": 48,
+    "duplicate_snaps": 1,
+    "missing_refs": 0,
+    "checked_pairs": [
+      [
+        0,
+        191,
+        582900,
+        7773035
+      ],
+      [
+        1,
+        190,
+        690335,
+        7485656
+      ],
+      [
+        2,
+        189,
+        402092,
+        4601846
+      ],
+      [
+        3,
+        188,
+        475220,
+        4716533
+      ]
+    ],
+    "center": [
+      -77.026,
+      38.903
+    ],
+    "radius_km": 5.0,
+    "asymmetric": 18087
+  },
+  "bremen": {
+    "url": "https://download.geofabrik.de/europe/germany/bremen/bremen-261211.osm.pbf",
+    "extract_sha256": "7c9da13c7ffd41ffca57c7fb4064f1ecb9bacb6ba92399ce4cd9655872cb104d",
+    "table_sha256": "db7b428ee79015f5b14a79a2a662b3b8c341689f1470f8a8cd8de874e70a965c",
+    "paths_sha256": "5df63bd65c817b0297afdbaeebf8c5ae0b5628e0e372f9b8b44c60392eb04592",
+    "vertices": 64652,
+    "arcs": 113483,
+    "outside_component": 2850,
+    "snap_failures": 56,
+    "duplicate_snaps": 2,
+    "missing_refs": 0,
+    "checked_pairs": [
+      [
+        0,
+        191,
+        694621,
+        7405879
+      ],
+      [
+        1,
+        190,
+        714438,
+        8340824
+      ],
+      [
+        2,
+        189,
+        799998,
+        11288999
+      ],
+      [
+        3,
+        188,
+        645484,
+        7440521
+      ]
+    ],
+    "center": [
+      8.802,
+      53.075
+    ],
+    "radius_km": 6.0,
+    "asymmetric": 18125
+  },
+  "luxembourg": {
+    "url": "https://download.geofabrik.de/europe/luxembourg/luxembourg-261211.osm.pbf",
+    "extract_sha256": "82f386b7a90611a6a71148f73e92821f4796d57a6a80c0e293fdb21efdce45ae",
+    "table_sha256": "bf8d853e2e5781bc14e1eb3fbc46dce1803b75be7e96843d04b108a79bf27331",
+    "paths_sha256": "6a3a425174be5174f3a1a818e803599d80c28aa5ff0f658ef9e4906d82af1127",
+    "vertices": 48335,
+    "arcs": 86769,
+    "outside_component": 1847,
+    "snap_failures": 106,
+    "duplicate_snaps": 2,
+    "missing_refs": 0,
+    "checked_pairs": [
+      [
+        0,
+        191,
+        459367,
+        5448810
+      ],
+      [
+        1,
+        190,
+        670346,
+        7774494
+      ],
+      [
+        2,
+        189,
+        595562,
+        6819199
+      ],
+      [
+        3,
+        188,
+        625536,
+        7078008
+      ]
+    ],
+    "center": [
+      6.13,
+      49.61
+    ],
+    "radius_km": 5.5,
+    "asymmetric": 17772
+  },
+  "vaduz": {
+    "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261211.osm.pbf",
+    "extract_sha256": "46f4d3f3b0d388b182433e9b5e2af77f56e46069d0c737a6e1fd019fd0c6b4eb",
+    "table_sha256": "a1fb167ae451b73163f5d2b24e1bb2098f5501d028a81e92cef2f0b6ebcd8e81",
+    "paths_sha256": "6959398e72f1e9ecfff5763c9f395e69e11ac74d4f680a37f8fc8f2632a919d0",
+    "vertices": 29182,
+    "arcs": 57644,
+    "outside_component": 372,
+    "snap_failures": 824,
+    "duplicate_snaps": 9,
+    "missing_refs": 0,
+    "checked_pairs": [
+      [
+        0,
+        191,
+        200241,
+        1426009
+      ],
+      [
+        1,
+        190,
+        1345488,
+        15215732
+      ],
+      [
+        2,
+        189,
+        472214,
+        4620733
+      ],
+      [
+        3,
+        188,
+        370105,
+        2870628
+      ]
+    ],
+    "center": [
+      9.522,
+      47.15
+    ],
+    "radius_km": 6.5,
+    "asymmetric": 14686
+  }
+}
