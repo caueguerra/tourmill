@@ -221,7 +221,30 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
             let mut restored=trips.clone();restored[0].clone_from(&m.state.plan[i][0]);
             if m.route(i,&restored).is_some(){*trips=restored;}
         }
-        return (alt,extra);
+        plan=alt;accepted=extra;
+    }
+    // Release small groups of unloaded requests near a new stop. Rebuild
+    // mandatory freight first and never publish a partial reconstruction.
+    for _ in 0..96 {
+        if m.done() || m.state.new.is_empty(){break;}
+        random^=random<<13;random^=random>>7;random^=random<<17;
+        let anchor=m.state.new[random as usize%m.state.new.len()];
+        let mut trial=plan.clone();
+        let mut left:Trip=trial.iter().flat_map(|r|r[1..].iter().flatten().copied()).collect();
+        left.sort_by(|&a,&b|m.d[anchor][a].total_cmp(&m.d[anchor][b]));
+        left.truncate(2+(random>>16) as usize%7);
+        for trips in &mut trial {
+            for r in &mut trips[1..] {r.retain(|x|!left.contains(x));}
+            let mut k=1;while k<trips.len(){if trips[k].is_empty(){trips.remove(k);}else{k+=1;}}
+        }
+        left.retain(|x|!m.state.new.contains(x));
+        for k in 1..left.len(){random^=random<<13;random^=random>>7;random^=random<<17;left.swap(k,random as usize%(k+1));}
+        if admit(m,&mut trial,&left).len()!=left.len(){continue;}
+        let mut jobs:Trip=trial.iter().flatten().flatten().copied().filter(|x|m.state.new.contains(x)).collect();
+        let mut todo:Trip=m.state.new.iter().copied().filter(|x|!jobs.contains(x)).collect();
+        for k in 1..todo.len(){random^=random<<13;random^=random>>7;random^=random<<17;todo.swap(k,random as usize%(k+1));}
+        jobs.extend(admit(m,&mut trial,&todo));
+        if jobs.len()>accepted.len() || (jobs.len()==accepted.len() && cost(m,&trial)+EPS<cost(m,&plan)) {plan=trial;accepted=jobs;}
     }
     (plan, accepted)
 }
