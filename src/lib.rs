@@ -148,6 +148,13 @@ fn reinsert(r:&[usize],i:usize,v:usize,d:&Dist)->(i32,usize){
     for k in 0..=r.len(){if k!=i && k!=i+1 {best=best.min((base+insert_cost(r,k,v,d),k-usize::from(k>i)));}}
     best
 }
+fn cheapest(r:&[usize],v:usize,d:&Dist)->(i32,usize){
+    (0..=r.len()).map(|k|(insert_cost(r,k,v,d),k)).min().unwrap()
+}
+fn cached(r:&[usize],i:usize,v:usize,d:&Dist,(cost,k):(i32,usize))->i32{
+    if k==i || k==i+1 {reinsert(r,i,v,d).0}
+    else {replace(r,i,v,d).min(remove_cost(r,i,d)+cost)}
+}
 fn cross(a:&[usize],i:usize,b:&[usize],j:usize,d:&Dist)->i32 {
     let (u,v)=edge(a,i);let (x,y)=edge(b,j);d[u][y]+d[x][v]-d[u][v]-d[x][y]
 }
@@ -168,10 +175,12 @@ fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search,
     }
     let room=p.capacity-load(a,p);
     let mut swap=(0,0,0);
-    for (i,&u) in a.iter().enumerate(){for (j,&v) in b.iter().enumerate(){
+    let mut incoming=vec![None;b.len()];
+    for (i,&u) in a.iter().enumerate(){let mut outgoing=None;for (j,&v) in b.iter().enumerate(){
         if !s.tick(){return false;}
         let diff=p.demand[u]-p.demand[v];
-        if diff<=spare && -diff<=room {swap=swap.min((reinsert(a,i,v,d).0+reinsert(b,j,u,d).0,i,j));}
+        if diff<=spare && -diff<=room {let x=*incoming[j].get_or_insert_with(||cheapest(a,v,d));let y=*outgoing.get_or_insert_with(||cheapest(b,u,d));
+            swap=swap.min((cached(a,i,v,d,x)+cached(b,j,u,d,y),i,j));}
     }}
     let mut tail=(0,0,0);
     let mut qa=p.capacity-room;
@@ -286,7 +295,7 @@ mod tests {
         for i in 0..a.len(){for j in 0..=b.len(){
             let (mut l,mut h)=(a.clone(),b.clone()); let t=l.split_off(i); l.extend(h.split_off(j));h.extend(t);
             assert_eq!(cost(&l,&d)+cost(&h,&d)-cost(&a,&d)-cost(&b,&d),cross(&a,i,&b,j,&d));
-            if j<b.len(){let (diff,pos)=reinsert(&a,i,b[j],&d);let mut q=a.clone();q.remove(i);q.insert(pos,b[j]);assert_eq!(cost(&q,&d)-cost(&a,&d),diff);
+            if j<b.len(){let (diff,pos)=reinsert(&a,i,b[j],&d);assert_eq!(diff,cached(&a,i,b[j],&d,cheapest(&a,b[j],&d)));let mut q=a.clone();q.remove(i);q.insert(pos,b[j]);assert_eq!(cost(&q,&d)-cost(&a,&d),diff);
             let mut z=a.clone(); z[i]=b[j]; assert_eq!(cost(&z,&d)-cost(&a,&d),replace(&a,i,b[j],&d));}
             let (mut x,mut y)=(a.clone(),b.clone()); y.insert(j,x.remove(i));
             assert_eq!(cost(&x,&d)+cost(&y,&d)-cost(&a,&d)-cost(&b,&d),remove_cost(&a,i,&d)+insert_cost(&b,j,a[i],&d));
