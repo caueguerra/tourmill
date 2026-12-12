@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "generator_sha256": "01bdd05b872e63b6fe3d66a73e43544ceb5ddc71e7c2df36c89982b1b12c24bd",
+  "time_limit_ms": 100,
+  "tolerance": 1e-09,
+  "score": "R+(C+D/(D+D0))/(K+1)",
+  "example": [
+    "dev-03",
+    1009
+  ],
+  "episodes": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "geography": "clustered",
+      "variant": 0,
+      "generator_seed": 701000,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "50e44ae2a51a5d71eb8543caa5f4a494472939fa1fb07a1f7c978d38c785237f",
+      "K": 1290,
+      "D0": 619.020628379741
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "geography": "dispersed",
+      "variant": 0,
+      "generator_seed": 701001,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "537a9c5e324d70f5d3842acc01e008b4fd8deb3b68e02a5260c2f420daa15991",
+      "K": 1300,
+      "D0": 799.5510852095008
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "geography": "mixed",
+      "variant": 0,
+      "generator_seed": 701002,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "40c89710960429120e716ffec7e6efb89bf42f5f0c6683ee62a234252fb4831f",
+      "K": 1410,
+      "D0": 790.6479169041252
+    },
+    {
+      "id": "dev-04",
+      "split": "dev",
+      "geography": "clustered",
+      "variant": 1,
+      "generator_seed": 701003,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "e50888e091a6282fda758bdcbbd3866e0177c2f6ddc17ed24d51b0b06f27d276",
+      "K": 1350,
+      "D0": 782.6834421694965
+    },
+    {
+      "id": "dev-05",
+      "split": "dev",
+      "geography": "dispersed",
+      "variant": 1,
+      "generator_seed": 701004,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "6276969839414c611f57300d3706da4961a26592ce3dca81e615bb59eee6c893",
+      "K": 1350,
+      "D0": 927.0481054457653
+    },
+    {
+      "id": "dev-06",
+      "split": "dev",
+      "geography": "mixed",
+      "variant": 1,
+      "generator_seed": 701005,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "5455ea76b14e0963ff28372f4d5519aa4e6df60acd8c2a99b2bad5260a2bc13b",
+      "K": 1310,
+      "D0": 890.4092564329789
+    },
+    {
+      "id": "dev-07",
+      "split": "dev",
+      "geography": "clustered",
+      "variant": 2,
+      "generator_seed": 701006,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "1696833d64c542a9d95bc0ca033be8ec4346784f0cd8db9d61696f966b8c0158",
+      "K": 1490,
+      "D0": 553.8084958655621
+    },
+    {
+      "id": "dev-08",
+      "split": "dev",
+      "geography": "dispersed",
+      "variant": 2,
+      "generator_seed": 701007,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "180330a828a66205012dd2754b51db787dedff023546d1ff946b990f6bac350b",
+      "K": 1440,
+      "D0": 809.2721364046702
+    },
+    {
+      "id": "dev-09",
+      "split": "dev",
+      "geography": "mixed",
+      "variant": 2,
+      "generator_seed": 701008,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "b894c920f2b0ead89144471b99180d9ad2dca72da8ebd5193b1703f84f57ace0",
+      "K": 1500,
+      "D0": 745.5782558571495
+    },
+    {
+      "id": "dev-10",
+      "split": "dev",
+      "geography": "clustered",
+      "variant": 3,
+      "generator_seed": 701009,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "8c60fe7c9a8f8c970fd2ac38f9b9bdf115e5591c7f92edfbe2bd1e1bfff20e18",
+      "K": 1300,
+      "D0": 744.1767991781466
+    },
+    {
+      "id": "dev-11",
+      "split": "dev",
+      "geography": "dispersed",
+      "variant": 3,
+      "generator_seed": 701010,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "03cf586f4e56c6424de4372094eb9add631e1a85d711d8d4483f520196b1a001",
+      "K": 1370,
+      "D0": 894.0457470886723
+    },
+    {
+      "id": "dev-12",
+      "split": "dev",
+      "geography": "mixed",
+      "variant": 3,
+      "generator_seed": 701011,
+      "policy_seeds": [
+        1009,
+        2003
+      ],
+      "hash": "8aaa2b8d0de0b24601ebe85b7d71314edbaed5dca0c27e76f745ffd0f3468b0e",
+      "K": 1380,
+      "D0": 812.0413393167851
+    },
+    {
+      "id": "holdout-01",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 0,
+      "generator_seed": 921000,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "c3d1293c601d7817dfc3b4870ef24d1200f6a041b1576bc96638c7b5bd3cc013",
+      "K": 1220,
+      "D0": 601.8510164871595
+    },
+    {
+      "id": "holdout-02",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 0,
+      "generator_seed": 921001,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "3403367a9f4f620e13840abc455afb2ea5389d38aa9264c0d266f483646fffd4",
+      "K": 1240,
+      "D0": 746.898079475841
+    },
+    {
+      "id": "holdout-03",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 0,
+      "generator_seed": 921002,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "de2184b992c2f98c890c756772c3ae981e26cdac8e837793bd2960ceb0d17642",
+      "K": 1270,
+      "D0": 846.1348776032308
+    },
+    {
+      "id": "holdout-04",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 1,
+      "generator_seed": 921003,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "d3549130e1e5047b08cf51be15f2cb5ba2eee18ed5cc5121d859be6c73733462",
+      "K": 1440,
+      "D0": 783.643557957788
+    },
+    {
+      "id": "holdout-05",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 1,
+      "generator_seed": 921004,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "7f71cb2ba2d81395a8621d5ee78d2b92b4ba4283d4c749a5ab7e24bacbf61526",
+      "K": 1380,
+      "D0": 953.1202343319651
+    },
+    {
+      "id": "holdout-06",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 1,
+      "generator_seed": 921005,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "ace1329246472bb4078d9ae937c605a5c349931ba28ccf91b1c5945d2fde7d0b",
+      "K": 1360,
+      "D0": 823.4634644531652
+    },
+    {
+      "id": "holdout-07",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 2,
+      "generator_seed": 921006,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "29cde572144803d9a38039094aa875895a3ff3308b37bf1abf9a5c9d212dd898",
+      "K": 1510,
+      "D0": 669.2101480813999
+    },
+    {
+      "id": "holdout-08",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 2,
+      "generator_seed": 921007,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "0c3e747300e36e905d1f53e4fc4ae779beabda9151fbc20a9a2349161548d438",
+      "K": 1490,
+      "D0": 858.9319351656738
+    },
+    {
+      "id": "holdout-09",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 2,
+      "generator_seed": 921008,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "b9b02c01935eefa11118e759c02802109e9bff11bb147e10d396c529647de965",
+      "K": 1460,
+      "D0": 811.6211431867868
+    },
+    {
+      "id": "holdout-10",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 3,
+      "generator_seed": 921009,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "4683c648281edc19615d8b8479509c32716a169f293b74e3cf3a1fc51909a18b",
+      "K": 1370,
+      "D0": 816.0027889348016
+    },
+    {
+      "id": "holdout-11",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 3,
+      "generator_seed": 921010,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "840e5a05748c4dfba794ee914d1e042bcb133662e3294d34fa68ce83afc7af3f",
+      "K": 1440,
+      "D0": 893.4688256687077
+    },
+    {
+      "id": "holdout-12",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 3,
+      "generator_seed": 921011,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "b5cb64bbfb14859ff096454fb918f41a369ce0dc5fd5da0fc28fd14efc4beffc",
+      "K": 1400,
+      "D0": 896.5172819247246
+    },
+    {
+      "id": "holdout-13",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 4,
+      "generator_seed": 921012,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "dfef731b055ace7ca416423fa9299979342ec9e2e2d38e8de87b4a665fdd4148",
+      "K": 1410,
+      "D0": 791.61306372514
+    },
+    {
+      "id": "holdout-14",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 4,
+      "generator_seed": 921013,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "1875ee2568a2975a5cd6c72846da95faf0779caea71b7f51765f3bdd83e1b7e6",
+      "K": 1410,
+      "D0": 783.8791752718013
+    },
+    {
+      "id": "holdout-15",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 4,
+      "generator_seed": 921014,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "49dbfd7db0950d1a925a86b65e732aaee0364c6b5dec5d7361358c1970f67e27",
+      "K": 1410,
+      "D0": 771.6948656585683
+    },
+    {
+      "id": "holdout-16",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 5,
+      "generator_seed": 921015,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "cb6a357611a56fda7f0f41c07333833f4d2a196e43661e0ea79102667d6461c0",
+      "K": 1300,
+      "D0": 615.7164124110005
+    },
+    {
+      "id": "holdout-17",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 5,
+      "generator_seed": 921016,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "c242da49918c3d3603c44062352e6913ad33d15a476f4c567196bf14de79ccd2",
+      "K": 1350,
+      "D0": 891.0786916740612
+    },
+    {
+      "id": "holdout-18",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 5,
+      "generator_seed": 921017,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "4d46b16ecac5f8afc52df34b9eed546b4e7b64bf0afa3cc82422ca0ddfa5cb06",
+      "K": 1420,
+      "D0": 863.3983337778474
+    },
+    {
+      "id": "holdout-19",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 6,
+      "generator_seed": 921018,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "30603863838f6aa1e3a606215770f91fa1354dbb64c5101ee630082a58a5200c",
+      "K": 1350,
+      "D0": 710.233829485808
+    },
+    {
+      "id": "holdout-20",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 6,
+      "generator_seed": 921019,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "aeda159d84900051e9e08de89097afe4031a1560ac63d697d68b07f7d85d913d",
+      "K": 1270,
+      "D0": 877.3157159069644
+    },
+    {
+      "id": "holdout-21",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 6,
+      "generator_seed": 921020,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "c25f87b84cc8f934707ab1fff0bfcce202eb3b0c2dab1dc4984138371037f5cb",
+      "K": 1230,
+      "D0": 802.3569387825526
+    },
+    {
+      "id": "holdout-22",
+      "split": "holdout",
+      "geography": "clustered",
+      "variant": 7,
+      "generator_seed": 921021,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "ac40dd5f2ff036135c17c9a23dc5c149c10a1d1f6f8ff31843b29e9dc0885c31",
+      "K": 1370,
+      "D0": 713.8466543231084
+    },
+    {
+      "id": "holdout-23",
+      "split": "holdout",
+      "geography": "dispersed",
+      "variant": 7,
+      "generator_seed": 921022,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "1e373290717e857e8c40bbed84d146e2c9fb659abd23435f5c1314293952aeba",
+      "K": 1300,
+      "D0": 874.5735896306127
+    },
+    {
+      "id": "holdout-24",
+      "split": "holdout",
+      "geography": "mixed",
+      "variant": 7,
+      "generator_seed": 921023,
+      "policy_seeds": [
+        3209,
+        4513,
+        5651
+      ],
+      "hash": "360bb577fcbb0eecc7a179be74b1b1a7bb584b19c1c0ac1fcb4fa9687bcff59c",
+      "K": 1380,
+      "D0": 794.0799012062098
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Prioritize complete truck elimination via temporal regret, bounded displacement and progress-aware repair. Explore time-window-preserving relocation, suffix/segment exchanges, recovery from partial reconstructions and independent trajectories. Validate accelerated logic against replay; optimize distance second.

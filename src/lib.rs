@@ -1,4 +1,5 @@
 //! Single-threaded CVRP solver. Routes contain customer IDs; depot 0 is implicit.
+pub mod dynamic;
 pub mod vrptw;
 mod pool;
 mod window;

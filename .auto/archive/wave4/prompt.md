@@ -1,0 +1,13 @@
+# Closed at #200 · Wave 4
+
+Do not resume, start another segment or rerun issued holdouts. See report/wave4/CLOSEOUT.md. The original baseline and champion run finished with all 108 results. The separate, post-freeze PyVRP supplement finished with 54 more; it never reran either Tourmill method. For offline validation run `python3 bench/tw_report.py` and `python3 bench/tw_supplement.py audit`. The original research instructions below are historical.
+
+# Tourmill · Wave 4 (VRPTW only)
+
+Segment tourmill-vrptw-wave4; native run_experiment only. First passing keep = baseline. Exactly global #151–200 (50 per new segment including failures). Preserve history, CVRP, all old tags and reports; no pushing. Wave 3 scripts and playbook archived under .auto/archive/wave3. Never rerun previous holdouts. After passing baseline only change src/vrptw.rs and additive tests. Never access benchmark data, external state, identifiers, network or files from the solver. No family-specific or seed-specific policies. One thread. Raw numeric input only.
+
+## Protocol
+wave4.json freezes SINTEF full Solomon 100 references and six families, two dev maps per family with two seeds; three other maps per family with three sealed seeds. Binary64 Euclidean edges; service start no later than due, waiting and service consume time but not distance. Absolute time tolerance 1e-9. Original fleet limit, capacity and depot closing. Measure from parsed input through returned plan, preprocessing included, reject elapsed >=1000ms. Primary = total vehicles + D/(D+R), where D is total verified distance and R is the sum of matching published distances with the same multiplicities. Lower is better, no fleet-distance tradeoff across integer totals. Only compute distance gaps at equal published fleet; preserve signs. Measurements, schedules, per-map vehicle changes and paired replays under target/tw/<run>. Candidate must improve again against the previous native keep in a counterbalanced panel. .auto/checks.sh checks the Python oracle against incremental insertion on randomized fixtures, CVRP regression, release tests, Clippy and the paired veto. Keep hypotheses, paired evidence and failures in the native log.
+
+## Completion
+At #200 the native after hook only starts a final evaluation, never another experiment. Check target/tw/final.log, live process and report/wave4/lock. Do not launch another evaluator. A journal entry counts as issued even without a result. Only after confirming interruption and unchanged metadata, use python3 bench/tw_final.py --continue-unissued. No issued key may run twice. Offline report generation: python3 bench/tw_report.py. Preserve errors and incomplete panels. Commit artifacts locally and pause. No Wave 5.

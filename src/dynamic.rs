@@ -1,0 +1,273 @@
+//! Online delivery dispatch. Plans contain a locked-cargo suffix followed by depot trips.
+use std::time::{Duration, Instant};
+pub type Trip = Vec<usize>;
+pub type Plan = Vec<Vec<Trip>>;
+pub struct Request {
+    pub x: f64,
+    pub y: f64,
+    pub release: f64,
+    pub open: f64,
+    pub due: f64,
+    pub service: f64,
+    pub demand: usize,
+}
+pub struct Truck {
+    pub node: usize,
+    pub available: f64,
+    pub load: usize,
+    pub lock: usize,
+    pub until: f64,
+    pub onboard: Trip,
+}
+pub struct Snapshot {
+    pub now: f64,
+    pub close: f64,
+    pub reload: f64,
+    pub capacity: usize,
+    pub jobs: Vec<Request>,
+    pub trucks: Vec<Truck>,
+    pub new: Trip,
+    pub canceled: Trip,
+    pub plan: Plan,
+}
+pub struct Decision {
+    pub plan: Plan,
+    pub accepted: Trip,
+    pub rejected: Trip,
+}
+const EPS: f64 = 1e-9;
+struct Model<'a> {
+    state: &'a Snapshot,
+    d: Vec<Vec<f64>>,
+    end: Instant,
+}
+impl<'a> Model<'a> {
+    fn new(state: &'a Snapshot, end: Instant) -> Self {
+        let d = state
+            .jobs
+            .iter()
+            .map(|a| {
+                state
+                    .jobs
+                    .iter()
+                    .map(|b| (a.x - b.x).hypot(a.y - b.y))
+                    .collect()
+            })
+            .collect();
+        Self { state, d, end }
+    }
+    fn done(&self) -> bool {
+        Instant::now() >= self.end
+    }
+    // Return distance from projected lock endpoint and return time. No new
+    // manifests may be inserted into the current (index zero) trip.
+    fn route(&self, i: usize, trips: &[Trip]) -> Option<(f64, f64)> {
+        let truck = &self.state.trucks[i];
+        let mut last = truck.node;
+        let mut time = truck.available;
+        let mut cost = 0.;
+        for (k, r) in trips.iter().enumerate() {
+            if k == 0 && last == 0 {
+                if !r.is_empty() {
+                    return None;
+                }
+                continue;
+            }
+            if k > 0 && r.is_empty() {
+                return None;
+            }
+            if k > 0
+                && r.iter().map(|&v| self.state.jobs[v].demand).sum::<usize>() > self.state.capacity
+            {
+                return None;
+            }
+            for &v in r {
+                let job = &self.state.jobs[v];
+                let edge = self.d[last][v];
+                cost += edge;
+                time = (time + edge).max(job.open);
+                if time > job.due + EPS {
+                    return None;
+                }
+                time += job.service;
+                last = v;
+            }
+            time += self.d[last][0];
+            cost += self.d[last][0];
+            last = 0;
+            if time > self.state.close + EPS {
+                return None;
+            }
+            if k + 1 < trips.len() {
+                time += self.state.reload;
+            }
+        }
+        Some((cost, time))
+    }
+    fn slots(&self, plan: &mut Plan, v: usize) -> Vec<Slot> {
+        let mut result = vec![];
+        for (i, trips) in plan.iter_mut().enumerate() {
+            let (base, _) = self.route(i, trips).unwrap();
+            for k in 1..=trips.len() {
+                let fresh = k == trips.len();
+                if fresh {
+                    trips.push(vec![]);
+                }
+                for j in 0..=trips[k].len() {
+                    trips[k].insert(j, v);
+                    if let Some((cost, finish)) = self.route(i, trips) {
+                        result.push(Slot {
+                            extra: cost - base,
+                            finish,
+                            i,
+                            k,
+                            j,
+                        });
+                    }
+                    trips[k].remove(j);
+                }
+                if fresh {
+                    trips.pop();
+                }
+            }
+        }
+        result.sort_by(|a, b| {
+            a.extra
+                .total_cmp(&b.extra)
+                .then(a.finish.total_cmp(&b.finish))
+        });
+        result
+    }
+}
+#[derive(Clone, Copy)]
+struct Slot {
+    extra: f64,
+    finish: f64,
+    i: usize,
+    k: usize,
+    j: usize,
+}
+impl Slot {
+    fn put(self, plan: &mut Plan, v: usize) {
+        let r = &mut plan[self.i];
+        if self.k == r.len() {
+            r.push(vec![]);
+        }
+        r[self.k].insert(self.j, v);
+    }
+}
+fn admit(m: &Model, plan: &mut Plan, order: &[usize]) -> Trip {
+    let mut accepted = vec![];
+    for &v in order {
+        if m.done() {
+            break;
+        }
+        if let Some(slot) = m.slots(plan, v).first() {
+            slot.put(plan, v);
+            accepted.push(v);
+        }
+    }
+    accepted
+}
+fn policy(m: &Model, _seed: u64) -> (Plan, Trip) {
+    let mut plan = m.state.plan.clone();
+    let accepted = admit(m, &mut plan, &m.state.new);
+    (plan, accepted)
+}
+
+// Rebuild every unladen trip and reorder the onboard suffix on its original
+// truck. Mandatory work is placed first. Fall back to the previous suffix
+// if no complete reconstruction can be made.
+fn replan(m: &Model, seed: u64) -> (Plan, Trip) {
+    let mut best = None;
+    let mut random = seed.max(1);
+    for round in 0..32 {
+        if m.done() {
+            break;
+        }
+        let mut plan = vec![vec![vec![]]; m.state.trucks.len()];
+        let mut old = vec![];
+        for (i, trips) in m.state.plan.iter().enumerate() {
+            let mut cargo = trips[0].clone();
+            cargo.sort_by(|&a, &b| m.state.jobs[a].due.total_cmp(&m.state.jobs[b].due));
+            for v in cargo {
+                let mut slot = None;
+                for k in 0..=plan[i][0].len() {
+                    plan[i][0].insert(k, v);
+                    if let Some((cost, _)) = m.route(i, &plan[i]) {
+                        if slot.is_none_or(|(c, _)| cost < c) {
+                            slot = Some((cost, k));
+                        }
+                    }
+                    plan[i][0].remove(k);
+                }
+                if let Some((_, k)) = slot {
+                    plan[i][0].insert(k, v);
+                } else {
+                    plan[i][0].clone_from(&trips[0]);
+                    break;
+                }
+            }
+            old.extend(trips[1..].iter().flatten().copied());
+        }
+        let mut new = m.state.new.clone();
+        for order in [&mut old, &mut new] {
+            if round == 0 {
+                order.sort_by(|&a, &b| m.state.jobs[a].due.total_cmp(&m.state.jobs[b].due));
+            } else {
+                for i in 1..order.len() {
+                    random ^= random << 13;
+                    random ^= random >> 7;
+                    random ^= random << 17;
+                    order.swap(i, random as usize % (i + 1));
+                }
+            }
+        }
+        if admit(m, &mut plan, &old).len() != old.len() {
+            continue;
+        }
+        let a = admit(m, &mut plan, &new);
+        let cost = plan
+            .iter()
+            .enumerate()
+            .map(|(i, t)| m.route(i, t).unwrap().0)
+            .sum::<f64>();
+        if best
+            .as_ref()
+            .is_none_or(|(n, c, _, _)| a.len() > *n || (a.len() == *n && cost < *c))
+        {
+            best = Some((a.len(), cost, plan, a));
+        }
+    }
+    if let Some((_, _, p, a)) = best {
+        (p, a)
+    } else {
+        let mut fallback = m.state.plan.clone();
+        let a = admit(m, &mut fallback, &m.state.new);
+        (fallback, a)
+    }
+}
+
+pub fn solve(state: &Snapshot, seed: u64, budget: Duration, control: bool) -> Decision {
+    let start = Instant::now();
+    let m = Model::new(
+        state,
+        start + budget.saturating_sub(Duration::from_millis(8)),
+    );
+    let (plan, accepted) = if control {
+        replan(&m, seed)
+    } else {
+        policy(&m, seed)
+    };
+    let rejected = state
+        .new
+        .iter()
+        .copied()
+        .filter(|v| !accepted.contains(v))
+        .collect();
+    Decision {
+        plan,
+        accepted,
+        rejected,
+    }
+}
