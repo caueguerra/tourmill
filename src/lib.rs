@@ -486,9 +486,11 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         s.limit -= limit / 300;
     }
     let mut penalty = (best / (routes.len().max(1) as i32 * p.capacity)).max(1);
+    let mut excursion: Option<(Routes, i32, usize)> = None;
     while !s.done() && d.len() >= 3 {
         let previous = s.moves;
-        let mut trial = routes.clone();
+        let source = excursion.as_ref().map_or(&routes, |x| &x.0);
+        let mut trial = source.clone();
         let soften = rng.pick(4) == 0;
         if soften {
             // Allow overloaded insertions, then route excess to the least-cost
@@ -552,13 +554,20 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         } else if !perturb(&mut trial, p, &d, &mut s, &mut rng, &neighbors) {
             break;
         }
-        descent(&mut trial, p, &d, &mut s, &routes, &nearby);
+        descent(&mut trial, p, &d, &mut s, source, &nearby);
         let value = total(&trial, &d);
         if value < best + best / 50 {
             pool.record(&trial, &d);
         }
         if value <= best {
             routes = trial;
+            excursion = None;
+        } else if let Some((other,cost,ttl)) = &mut excursion {
+            if value < *cost { *other = trial; *cost = value; }
+            *ttl -= 1;
+            if *ttl == 0 {excursion = None;}
+        } else if soften && value - best < best / routes.len() as i32 / 10 {
+            excursion = Some((trial,value,5));
         }
         pool.record(&routes, &d);
         pool.recombine(&mut routes, &d, &mut s);
