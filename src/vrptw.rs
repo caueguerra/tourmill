@@ -192,98 +192,257 @@ fn rescue(m: &Model, s: &mut Search, mut plan: Plan, mut left: Route) -> Option<
     Some(plan)
 }
 // Regret is measured across trucks, not neighboring positions on one truck.
-fn repair(m:&Model,s:&mut Search,plan:&mut Plan,mut left:Route)->bool {
-    let mut labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
-    while !left.is_empty(){
-        let mut pick=(f64::INFINITY,0,0,0);
-        for (k,&v) in left.iter().enumerate(){
-            let mut best=(f64::INFINITY,0,0);let mut second=f64::INFINITY;
-            for (j,r) in plan.iter().enumerate(){
-                let mut slot=(f64::INFINITY,0);
-                for i in 0..=r.len(){
-                    if !s.tick(){return false;}
-                    if let Some((c,_))=m.insert(r,&labels[j],v,i){if c<slot.0{slot=(c,i);}}
+fn repair(m: &Model, s: &mut Search, plan: &mut Plan, mut left: Route) -> bool {
+    let mut labels: Vec<_> = plan.iter().map(|r| m.labels(r)).collect();
+    while !left.is_empty() {
+        let mut pick = (f64::INFINITY, 0, 0, 0);
+        for (k, &v) in left.iter().enumerate() {
+            let mut best = (f64::INFINITY, 0, 0);
+            let mut second = f64::INFINITY;
+            for (j, r) in plan.iter().enumerate() {
+                let mut slot = (f64::INFINITY, 0);
+                for i in 0..=r.len() {
+                    if !s.tick() {
+                        return false;
+                    }
+                    if let Some((c, _)) = m.insert(r, &labels[j], v, i) {
+                        if c < slot.0 {
+                            slot = (c, i);
+                        }
+                    }
                 }
-                if slot.0<best.0 {second=best.0;best=(slot.0,j,slot.1);} else {second=second.min(slot.0);}
+                if slot.0 < best.0 {
+                    second = best.0;
+                    best = (slot.0, j, slot.1);
+                } else {
+                    second = second.min(slot.0);
+                }
             }
-            if !best.0.is_finite(){return false;}
-            let priority=best.0-second.min(1e6);
-            if priority<pick.0{pick=(priority,k,best.1,best.2);}
+            if !best.0.is_finite() {
+                return false;
+            }
+            let priority = best.0 - second.min(1e6);
+            if priority < pick.0 {
+                pick = (priority, k, best.1, best.2);
+            }
         }
-        let (_,k,j,i)=pick;plan[j].insert(i,left.swap_remove(k));labels[j]=m.labels(&plan[j]);
+        let (_, k, j, i) = pick;
+        plan[j].insert(i, left.swap_remove(k));
+        labels[j] = m.labels(&plan[j]);
     }
     true
 }
-fn eject(m:&Model,s:&mut Search,plan:&mut Plan,v:usize,blocked:usize,depth:usize)->bool {
-    let mut direct=(f64::INFINITY,0,0);
-    for (j,r) in plan.iter().enumerate() {
-        if j==blocked {continue;}
-        let l=m.labels(r);
-        for i in 0..=r.len(){if !s.tick(){return false;}
-            if let Some((c,_))=m.insert(r,&l,v,i){if c<direct.0 {direct=(c,j,i);}}
+fn eject(
+    m: &Model,
+    s: &mut Search,
+    plan: &mut Plan,
+    v: usize,
+    blocked: usize,
+    depth: usize,
+) -> bool {
+    let mut direct = (f64::INFINITY, 0, 0);
+    for (j, r) in plan.iter().enumerate() {
+        if j == blocked {
+            continue;
         }
-    }
-    if direct.0.is_finite(){plan[direct.1].insert(direct.2,v);return true;}
-    if depth==0{return false;}
-    let mut options=vec![];
-    for (j,r) in plan.iter().enumerate(){if j==blocked {continue;}
-        for k in 0..r.len(){let mut rest=r.clone();let u=rest.remove(k);let l=m.labels(&rest);
-            for i in 0..=rest.len(){if !s.tick(){return false;}
-                if let Some((c,_))=m.insert(&rest,&l,v,i){options.push((c+m.d[u][v],j,k,i));}
+        let l = m.labels(r);
+        for i in 0..=r.len() {
+            if !s.tick() {
+                return false;
+            }
+            if let Some((c, _)) = m.insert(r, &l, v, i) {
+                if c < direct.0 {
+                    direct = (c, j, i);
+                }
             }
         }
     }
-    options.sort_by(|a,b|a.0.total_cmp(&b.0));
-    for (_,j,k,i) in options.into_iter().take(6){let u=plan[j].remove(k);plan[j].insert(i,v);
-        if eject(m,s,plan,u,j,depth-1){return true;}
-        plan[j].remove(i);plan[j].insert(k,u);
+    if direct.0.is_finite() {
+        plan[direct.1].insert(direct.2, v);
+        return true;
+    }
+    if depth == 0 {
+        return false;
+    }
+    let mut options = vec![];
+    for (j, r) in plan.iter().enumerate() {
+        if j == blocked {
+            continue;
+        }
+        for k in 0..r.len() {
+            let mut rest = r.clone();
+            let u = rest.remove(k);
+            let l = m.labels(&rest);
+            for i in 0..=rest.len() {
+                if !s.tick() {
+                    return false;
+                }
+                if let Some((c, _)) = m.insert(&rest, &l, v, i) {
+                    options.push((c + m.d[u][v], j, k, i));
+                }
+            }
+        }
+    }
+    options.sort_by(|a, b| a.0.total_cmp(&b.0));
+    for (_, j, k, i) in options.into_iter().take(6) {
+        let u = plan[j].remove(k);
+        plan[j].insert(i, v);
+        if eject(m, s, plan, u, j, depth - 1) {
+            return true;
+        }
+        plan[j].remove(i);
+        plan[j].insert(k, u);
     }
     false
 }
-fn reduce(m:&Model,s:&mut Search,plan:&mut Plan){
-    'again: while plan.len()>1 && !s.done(){
-        let mut order:Vec<_>=(0..plan.len()).collect();order.sort_by_key(|&i|plan[i].len());
+fn reduce(m: &Model, s: &mut Search, plan: &mut Plan) {
+    'again: while plan.len() > 1 && !s.done() {
+        let mut order: Vec<_> = (0..plan.len()).collect();
+        order.sort_by_key(|&i| plan[i].len());
         for i in order {
-            let mut trial=plan.clone();let left=trial.remove(i);
-            if repair(m,s,&mut trial,left.clone()){*plan=trial;continue 'again;}
-            let mut trial=plan.clone();trial.remove(i);
-            if left.iter().all(|&v|eject(m,s,&mut trial,v,usize::MAX,2)){*plan=trial;continue 'again;}
+            let mut trial = plan.clone();
+            let left = trial.remove(i);
+            if repair(m, s, &mut trial, left.clone()) {
+                *plan = trial;
+                continue 'again;
+            }
+            let mut trial = plan.clone();
+            trial.remove(i);
+            if left
+                .iter()
+                .all(|&v| eject(m, s, &mut trial, v, usize::MAX, 2))
+            {
+                *plan = trial;
+                continue 'again;
+            }
         }
         break;
     }
 }
-fn relocate(m:&Model,s:&mut Search,plan:&mut Plan){
+fn relocate(m: &Model, s: &mut Search, plan: &mut Plan) {
     loop {
-        if s.done(){return;}
-        let labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
-        let mut best=(-EPS,0,0,0,0);
-        for (i,r) in plan.iter().enumerate(){
-            for (k,&v) in r.iter().enumerate(){
-                let mut shorter=r.clone();shorter.remove(k);
-                let base=length(m,&shorter)-length(m,r);
-                if base>=best.0 {continue;}
-                let after=m.labels(&shorter);
-                for (j,dest) in plan.iter().enumerate(){
-                    let (to,l)=if i==j {(&shorter,&after)}else{(dest,&labels[j])};
-                    if l.load+m.p.stops[v].q>m.p.capacity {continue;}
-                    for pos in 0..=to.len(){if !s.tick(){return;}
-                        if let Some((c,_))=m.insert(to,l,v,pos){if base+c<best.0 {best=(base+c,i,k,j,pos);}}
+        if s.done() {
+            return;
+        }
+        let labels: Vec<_> = plan.iter().map(|r| m.labels(r)).collect();
+        let mut best = (-EPS, 0, 0, 0, 0);
+        for (i, r) in plan.iter().enumerate() {
+            for (k, &v) in r.iter().enumerate() {
+                let mut shorter = r.clone();
+                shorter.remove(k);
+                let base = length(m, &shorter) - length(m, r);
+                if base >= best.0 {
+                    continue;
+                }
+                let after = m.labels(&shorter);
+                for (j, dest) in plan.iter().enumerate() {
+                    let (to, l) = if i == j {
+                        (&shorter, &after)
+                    } else {
+                        (dest, &labels[j])
+                    };
+                    if l.load + m.p.stops[v].q > m.p.capacity {
+                        continue;
+                    }
+                    for pos in 0..=to.len() {
+                        if !s.tick() {
+                            return;
+                        }
+                        if let Some((c, _)) = m.insert(to, l, v, pos) {
+                            if base + c < best.0 {
+                                best = (base + c, i, k, j, pos);
+                            }
+                        }
                     }
                 }
             }
         }
-        let (delta,i,k,j,pos)=best;if delta>= -EPS{return;}
-        let v=plan[i].remove(k);plan[j].insert(pos,v);plan.retain(|r|!r.is_empty());
+        let (delta, i, k, j, pos) = best;
+        if delta >= -EPS {
+            return;
+        }
+        let v = plan[i].remove(k);
+        plan[j].insert(pos, v);
+        plan.retain(|r| !r.is_empty());
     }
 }
-fn length(m:&Model,r:&[usize])->f64 {
-    let mut last=0;let mut cost=0.0;
-    for &v in r {cost+=m.d[last][v];last=v;}
-    cost+m.d[last][0]
+// Concatenate a feasible prefix and suffix at the chosen cuts.
+fn joins(
+    m: &Model,
+    a: &[usize],
+    i: usize,
+    b: &[usize],
+    j: usize,
+    la: &Labels,
+    lb: &Labels,
+) -> bool {
+    let x = if i == 0 { 0 } else { a[i - 1] };
+    let y = b.get(j).copied().unwrap_or(0);
+    la.depart[i] + m.d[x][y] <= lb.latest[j] + EPS
 }
-fn distance(m:&Model,p:&Plan)->f64 {p.iter().map(|r|length(m,r)).sum()}
-fn better(m:&Model,a:&Plan,b:&Plan)->bool {
-    a.len()<b.len() || (a.len()==b.len() && distance(m,a)+EPS<distance(m,b))
+fn tails(m: &Model, s: &mut Search, p: &mut Plan) {
+    'restart: while !s.done() {
+        let labels: Vec<_> = p.iter().map(|r| m.labels(r)).collect();
+        for i in 0..p.len() {
+            for j in 0..i {
+                let (a, b) = (&p[i], &p[j]);
+                let (la, lb) = (&labels[i], &labels[j]);
+                let mut qa = 0;
+                for k in 0..=a.len() {
+                    if k > 0 {
+                        qa += m.p.stops[a[k - 1]].q;
+                    }
+                    let mut qb = 0;
+                    for l in 0..=b.len() {
+                        if !s.tick() {
+                            return;
+                        }
+                        if l > 0 {
+                            qb += m.p.stops[b[l - 1]].q;
+                        }
+                        if qa + lb.load - qb > m.p.capacity || qb + la.load - qa > m.p.capacity {
+                            continue;
+                        }
+                        let (x, y) = (
+                            if k > 0 { a[k - 1] } else { 0 },
+                            a.get(k).copied().unwrap_or(0),
+                        );
+                        let (u, v) = (
+                            if l > 0 { b[l - 1] } else { 0 },
+                            b.get(l).copied().unwrap_or(0),
+                        );
+                        if m.d[x][v] + m.d[u][y] + EPS >= m.d[x][y] + m.d[u][v] {
+                            continue;
+                        }
+                        if joins(m, a, k, b, l, la, lb) && joins(m, b, l, a, k, lb, la) {
+                            let t = p[i].split_off(k);
+                            let w = p[j].split_off(l);
+                            p[i].extend(w);
+                            p[j].extend(t);
+                            p.retain(|r| !r.is_empty());
+                            continue 'restart;
+                        }
+                    }
+                }
+            }
+        }
+        break;
+    }
+}
+fn length(m: &Model, r: &[usize]) -> f64 {
+    let mut last = 0;
+    let mut cost = 0.0;
+    for &v in r {
+        cost += m.d[last][v];
+        last = v;
+    }
+    cost + m.d[last][0]
+}
+fn distance(m: &Model, p: &Plan) -> f64 {
+    p.iter().map(|r| length(m, r)).sum()
+}
+fn better(m: &Model, a: &Plan, b: &Plan) -> bool {
+    a.len() < b.len() || (a.len() == b.len() && distance(m, a) + EPS < distance(m, b))
 }
 pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     let start = Instant::now();
@@ -294,23 +453,84 @@ pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     let m = Model::new(p);
     let mut routes = (0..3).find_map(|policy| construct(&m, &mut s, policy))?;
     let first = start.elapsed();
-    reduce(&m,&mut s,&mut routes);
-    relocate(&m,&mut s,&mut routes);
-    reduce(&m,&mut s,&mut routes);
+    reduce(&m, &mut s, &mut routes);
+    relocate(&m, &mut s, &mut routes);
+    reduce(&m, &mut s, &mut routes);
     for policy in 1..=2 {
-        if let Some(mut trial)=construct(&m,&mut s,policy){
-            reduce(&m,&mut s,&mut trial);
-            relocate(&m,&mut s,&mut trial);
-            reduce(&m,&mut s,&mut trial);
-            if better(&m,&trial,&routes){routes=trial;}
+        if let Some(mut trial) = construct(&m, &mut s, policy) {
+            reduce(&m, &mut s, &mut trial);
+            relocate(&m, &mut s, &mut trial);
+            reduce(&m, &mut s, &mut trial);
+            if better(&m, &trial, &routes) {
+                routes = trial;
+            }
         }
     }
-    relocate(&m,&mut s,&mut routes);
-    reduce(&m,&mut s,&mut routes);
-    relocate(&m,&mut s,&mut routes);
+    relocate(&m, &mut s, &mut routes);
+    reduce(&m, &mut s, &mut routes);
+    relocate(&m, &mut s, &mut routes);
+    tails(&m, &mut s, &mut routes);
+    relocate(&m, &mut s, &mut routes);
     Some(Report {
         routes,
         first,
         moves: s.moves,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn random_cut_labels_match_forward_replay() {
+        let mut state = 337u64;
+        let mut rand = || {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+            ((state >> 32) % 20) as f64
+        };
+        for _ in 0..60 {
+            let mut stops = vec![Stop {
+                x: 0.,
+                y: 0.,
+                q: 0,
+                open: 1.,
+                close: 400.,
+                service: 0.,
+            }];
+            for i in 0..12 {
+                let open = 40. * (i % 6) as f64 + rand();
+                stops.push(Stop {
+                    x: rand(),
+                    y: rand(),
+                    q: 1,
+                    open,
+                    close: open + 55.,
+                    service: rand() / 4.,
+                });
+            }
+            let p = Instance {
+                fleet: 4,
+                capacity: 20,
+                stops,
+            };
+            let m = Model::new(&p);
+            let a: Route = (1..=6).collect();
+            let b: Route = (7..=12).collect();
+            for i in 0..=6 {
+                for j in 0..=6 {
+                    let mut now = 1.;
+                    let mut prev = 0;
+                    let mut valid = true;
+                    for &v in a[..i].iter().chain(&b[j..]).chain(&[0]) {
+                        let node = &p.stops[v];
+                        now = (now + m.d[prev][v]).max(node.open);
+                        valid &= now <= node.close + EPS;
+                        now += node.service;
+                        prev = v;
+                    }
+                    assert_eq!(joins(&m, &a, i, &b, j, &m.labels(&a), &m.labels(&b)), valid);
+                }
+            }
+        }
+    }
 }
