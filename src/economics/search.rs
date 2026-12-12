@@ -35,5 +35,18 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
         let trial=finish(m,q,t,left);
         if value(m,q,&trial)>value(m,q,&best)+EPS {best=trial;}
     }
+    for &v in &m.state.new {
+        if best.internal.contains(&v){continue;}
+        for u in best.internal.clone().into_iter().chain([0]) {
+            let mut t=best.plan.clone();if u!=0 {remove(&mut t,u);}
+            for slot in m.slots(&mut t,v){
+                let mut p=t.clone();slot.put(&mut p,v);
+                let mut left:Trip=best.internal.iter().copied().filter(|&w|w!=u).collect();left.push(v);
+                let trial=finish(m,q,p,left);
+                if value(m,q,&trial)>value(m,q,&best)+EPS {best=trial;break;}
+            }
+            if best.internal.contains(&v){break;}
+        }
+    }
     best
 }
