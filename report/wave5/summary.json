@@ -1,0 +1,879 @@
+{
+  "errors": [],
+  "methods": {
+    "insertion": {
+      "valid_days": 72,
+      "expected_days": 72,
+      "requests_offered": 6090,
+      "accepted": 4119,
+      "rejected": 1971,
+      "completed": 4059,
+      "canceled_after_accept": 60,
+      "initial_completed": 3600,
+      "initial_canceled": 144,
+      "disrupted_stops": 0,
+      "active_vehicles": 504,
+      "distance": 152290.67078094158,
+      "dispatch_score": 1971.0000073791032,
+      "p50_ms": 0.034354,
+      "p95_ms": 0.0545,
+      "max_ms": 0.185916,
+      "deadline_misses": 0,
+      "acceptance_pct": 67.63546798029557
+    },
+    "replan": {
+      "valid_days": 72,
+      "expected_days": 72,
+      "requests_offered": 6090,
+      "accepted": 4471,
+      "rejected": 1619,
+      "completed": 4412,
+      "canceled_after_accept": 59,
+      "initial_completed": 3598,
+      "initial_canceled": 146,
+      "disrupted_stops": 4749,
+      "active_vehicles": 504,
+      "distance": 144399.17615706084,
+      "dispatch_score": 1619.0482984202886,
+      "p50_ms": 0.2620625,
+      "p95_ms": 0.518917,
+      "max_ms": 1.915542,
+      "deadline_misses": 0,
+      "acceptance_pct": 73.41543513957308
+    },
+    "champion": {
+      "valid_days": 72,
+      "expected_days": 72,
+      "requests_offered": 6090,
+      "accepted": 4684,
+      "rejected": 1406,
+      "completed": 4616,
+      "canceled_after_accept": 68,
+      "initial_completed": 3604,
+      "initial_canceled": 140,
+      "disrupted_stops": 2265,
+      "active_vehicles": 504,
+      "distance": 142613.1619625038,
+      "dispatch_score": 1406.0230393468282,
+      "p50_ms": 1.2638125,
+      "p95_ms": 2.126542,
+      "max_ms": 5.15725,
+      "deadline_misses": 0,
+      "acceptance_pct": 76.91297208538587
+    }
+  },
+  "comparisons": {
+    "insertion": {
+      "pairs": [
+        72,
+        0,
+        0
+      ],
+      "effects": {
+        "accepted": {
+          "mean": 7.847222222222222,
+          "ci95": [
+            6.375,
+            9.402777777777777
+          ]
+        },
+        "completed": {
+          "mean": 7.736111111111111,
+          "ci95": [
+            6.291666666666667,
+            9.26388888888889
+          ]
+        },
+        "disrupted_stops": {
+          "mean": 31.458333333333332,
+          "ci95": [
+            28.01388888888889,
+            34.61111111111111
+          ]
+        },
+        "distance": {
+          "mean": -134.4098447005251,
+          "ci95": [
+            -170.833628005747,
+            -101.68346454833426
+          ]
+        },
+        "active_vehicles": {
+          "mean": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "days": [
+        {
+          "day": "holdout-01",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 1,
+            "completed": 1,
+            "disrupted_stops": 16,
+            "distance": -61.54274667602499,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-02",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4,
+            "completed": 4,
+            "disrupted_stops": 30,
+            "distance": -26.6080526085597,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-03",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4.333333333333333,
+            "completed": 4.333333333333333,
+            "disrupted_stops": 31.333333333333332,
+            "distance": -28.926652859065598,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-04",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 15.666666666666666,
+            "completed": 15,
+            "disrupted_stops": 43.666666666666664,
+            "distance": -194.37436739239374,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-05",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 8.666666666666666,
+            "completed": 8.666666666666666,
+            "disrupted_stops": 28.333333333333332,
+            "distance": -164.84001664229854,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-06",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 14,
+            "completed": 14,
+            "disrupted_stops": 40.333333333333336,
+            "distance": -200.77652900945205,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-07",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 8.666666666666666,
+            "completed": 9,
+            "disrupted_stops": 23.333333333333332,
+            "distance": -128.46479806344072,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-08",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 10,
+            "completed": 8,
+            "disrupted_stops": 17.666666666666668,
+            "distance": -66.81062425571538,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-09",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 6,
+            "completed": 6,
+            "disrupted_stops": 38.333333333333336,
+            "distance": -1.7296214862281734,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-10",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 6,
+            "completed": 6.333333333333333,
+            "disrupted_stops": 30.666666666666668,
+            "distance": -252.79694883911725,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-11",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 10,
+            "completed": 10,
+            "disrupted_stops": 32.333333333333336,
+            "distance": -50.902333907110766,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-12",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 5.333333333333333,
+            "completed": 5.333333333333333,
+            "disrupted_stops": 31.333333333333332,
+            "distance": -63.08773415226415,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-13",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 11.666666666666666,
+            "completed": 11.666666666666666,
+            "disrupted_stops": 18,
+            "distance": -178.55619065850138,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-14",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 12,
+            "completed": 12,
+            "disrupted_stops": 40.666666666666664,
+            "distance": -161.30077929599278,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-15",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 15,
+            "completed": 15,
+            "disrupted_stops": 37,
+            "distance": -109.60719157608362,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-16",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4,
+            "completed": 3,
+            "disrupted_stops": 35,
+            "distance": -361.7251557229287,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-17",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 7.666666666666667,
+            "completed": 7.666666666666667,
+            "disrupted_stops": 41.666666666666664,
+            "distance": -136.85367630957663,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-18",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 5.333333333333333,
+            "completed": 5.333333333333333,
+            "disrupted_stops": 40.333333333333336,
+            "distance": -77.19105898967025,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-19",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 11.333333333333334,
+            "completed": 11.333333333333334,
+            "disrupted_stops": 28,
+            "distance": -218.68660921457544,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-20",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 5.333333333333333,
+            "completed": 5.333333333333333,
+            "disrupted_stops": 30,
+            "distance": -73.02383356348658,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-21",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 7,
+            "completed": 7,
+            "disrupted_stops": 16.333333333333332,
+            "distance": -104.61901373733637,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-22",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 7,
+            "completed": 7.333333333333333,
+            "disrupted_stops": 29.333333333333332,
+            "distance": -259.5364192227241,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-23",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4,
+            "completed": 4,
+            "disrupted_stops": 35,
+            "distance": -178.28409473843703,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-24",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4.333333333333333,
+            "completed": 4.333333333333333,
+            "disrupted_stops": 40.333333333333336,
+            "distance": -125.59182389161849,
+            "active_vehicles": 0
+          }
+        }
+      ]
+    },
+    "replan": {
+      "pairs": [
+        66,
+        0,
+        6
+      ],
+      "effects": {
+        "accepted": {
+          "mean": 2.9583333333333335,
+          "ci95": [
+            2.1527777777777777,
+            3.861111111111111
+          ]
+        },
+        "completed": {
+          "mean": 2.8333333333333335,
+          "ci95": [
+            2.013888888888889,
+            3.7083333333333335
+          ]
+        },
+        "disrupted_stops": {
+          "mean": -34.5,
+          "ci95": [
+            -38.55555555555556,
+            -30.48611111111111
+          ]
+        },
+        "distance": {
+          "mean": -24.805752702181334,
+          "ci95": [
+            -40.88417587415485,
+            -8.38269277342768
+          ]
+        },
+        "active_vehicles": {
+          "mean": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "days": [
+        {
+          "day": "holdout-01",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 3,
+            "completed": 3,
+            "disrupted_stops": -35,
+            "distance": 41.88180690298319,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-02",
+          "wtl": [
+            2,
+            0,
+            1
+          ],
+          "changes": {
+            "accepted": 0.3333333333333333,
+            "completed": 0.3333333333333333,
+            "disrupted_stops": -24.333333333333332,
+            "distance": 21.25382177262001,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-03",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 1.6666666666666667,
+            "completed": 1.6666666666666667,
+            "disrupted_stops": -23.666666666666668,
+            "distance": -47.23062375966242,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-04",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 0.3333333333333333,
+            "completed": -0.3333333333333333,
+            "disrupted_stops": -49,
+            "distance": -86.62019723133001,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-05",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4,
+            "completed": 4,
+            "disrupted_stops": -38.333333333333336,
+            "distance": -89.37873097835313,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-06",
+          "wtl": [
+            2,
+            0,
+            1
+          ],
+          "changes": {
+            "accepted": -0.3333333333333333,
+            "completed": -0.3333333333333333,
+            "disrupted_stops": -27.333333333333332,
+            "distance": -76.90957551097176,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-07",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 9,
+            "completed": 8.333333333333334,
+            "disrupted_stops": -40,
+            "distance": -24.65662955358918,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-08",
+          "wtl": [
+            2,
+            0,
+            1
+          ],
+          "changes": {
+            "accepted": 4,
+            "completed": 4,
+            "disrupted_stops": -43,
+            "distance": -24.432066603474293,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-09",
+          "wtl": [
+            2,
+            0,
+            1
+          ],
+          "changes": {
+            "accepted": 1,
+            "completed": 1,
+            "disrupted_stops": -24.666666666666668,
+            "distance": 5.443541028021097,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-10",
+          "wtl": [
+            2,
+            0,
+            1
+          ],
+          "changes": {
+            "accepted": 3.6666666666666665,
+            "completed": 3.6666666666666665,
+            "disrupted_stops": -47.666666666666664,
+            "distance": -34.09661798717252,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-11",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 7.333333333333333,
+            "completed": 7.333333333333333,
+            "disrupted_stops": -50.333333333333336,
+            "distance": 8.450871026369441,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-12",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 2.3333333333333335,
+            "completed": 2.3333333333333335,
+            "disrupted_stops": -38.333333333333336,
+            "distance": 11.060302192097728,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-13",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 1.6666666666666667,
+            "completed": 1.6666666666666667,
+            "disrupted_stops": -48,
+            "distance": -2.2172469626572515,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-14",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 5,
+            "completed": 5,
+            "disrupted_stops": -13.333333333333334,
+            "distance": -41.28778771237777,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-15",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4.333333333333333,
+            "completed": 4.333333333333333,
+            "disrupted_stops": -26.333333333333332,
+            "distance": -43.96319122057139,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-16",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 2.3333333333333335,
+            "completed": 1.3333333333333333,
+            "disrupted_stops": -42.333333333333336,
+            "distance": -20.166933430154057,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-17",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 2.3333333333333335,
+            "completed": 2.3333333333333335,
+            "disrupted_stops": -26.333333333333332,
+            "distance": -92.24077318969262,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-18",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 2.3333333333333335,
+            "completed": 2.3333333333333335,
+            "disrupted_stops": -35.666666666666664,
+            "distance": 45.40441681336316,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-19",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 2.6666666666666665,
+            "completed": 3,
+            "disrupted_stops": -30,
+            "distance": -24.260717037486756,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-20",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4,
+            "completed": 3.6666666666666665,
+            "disrupted_stops": -18,
+            "distance": 1.5657999828382951,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-21",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 3.6666666666666665,
+            "completed": 3.6666666666666665,
+            "disrupted_stops": -28.333333333333332,
+            "distance": 41.9915468190743,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-22",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 4,
+            "completed": 4.333333333333333,
+            "disrupted_stops": -41,
+            "distance": -61.52505749942262,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-23",
+          "wtl": [
+            3,
+            0,
+            0
+          ],
+          "changes": {
+            "accepted": 2.6666666666666665,
+            "completed": 1.6666666666666667,
+            "disrupted_stops": -30.333333333333332,
+            "distance": -51.94582333772875,
+            "active_vehicles": 0
+          }
+        },
+        {
+          "day": "holdout-24",
+          "wtl": [
+            2,
+            0,
+            1
+          ],
+          "changes": {
+            "accepted": -0.3333333333333333,
+            "completed": -0.3333333333333333,
+            "disrupted_stops": -46.666666666666664,
+            "distance": -51.458199375074706,
+            "active_vehicles": 0
+          }
+        }
+      ]
+    }
+  }
+}

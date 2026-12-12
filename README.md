@@ -1,6 +1,14 @@
 # Tourmill
 
-A single-threaded Rust solver for capacitated vehicle routing (CVRP) and vehicle routing with time windows (VRPTW). Four research waves are complete. The experiment log stops at #200.
+A single-threaded Rust solver for capacitated routing, time windows and dynamic delivery dispatch. Five research waves are complete. The experiment log stops at #250.
+
+## Wave 5 · dynamic dispatch
+
+On 24 synthetic holdout days × three policy seeds, Tourmill accepted **4,684 of 6,090** new requests and delivered **4,616** after cancellations. That’s 557 more deliveries than cheapest insertion and 204 more than constrained replanning, with the same 504 active truck-days. The tradeoff: 2,265 disrupted stops versus zero for insertion and 4,749 for replanning. All 2,160 decisions across the three policies passed the simulator; the champion’s slowest decision took 5.16 ms against a 100 ms limit.
+
+[Wave 5 report](report/wave5/README.md) · [Protocol](.auto/prompt.md) · [Offline Playground replay and schema](replay/README.md) · [Frozen manifest](wave5.json)
+
+`python3 bench/dynamic/final.py audit` verifies saved decisions without running a policy. Build `dispatch` with `cargo build --release --locked`; `python3 bench/dynamic/checks.py` checks the physical model, causality and development replay. The separate `dispatch policy` and `dispatch replan` entry points consume numeric snapshots from the simulator, not a live API. No prior CLI format changed.
 
 ## Wave 4 · Solomon 100 with time windows
 

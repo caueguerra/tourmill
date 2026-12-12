@@ -1,3 +1,9 @@
+# Closed at #250 · Wave 5
+
+All 216 one-shot episodes completed and were audited. This panel is spent. Do not resume, run another segment or issue any more keys. Use `python3 bench/dynamic/final.py audit` to reproduce the report offline. See report/wave5/README.md and replay/README.md.
+
+The first passing control was #202 (#201 failed a test import). Regret and permuted insertions gained admissions with no old-stop changes. Escalation to a constrained rebuild improved admissions at a cost in churn; local successor pricing and restoring onboard order limited this. Label precomputation was slower than direct replay for short suffixes. #236 reached the best score, #242 added fail-closed fallback, #246 cached policy cost and #247 added tests at the same score. Terminal repeats #248–250 reproduced all development totals. The following instructions describe the original run.
+
 # Dynamic dispatch · Wave 5
 
 Native pi-autoresearch tourmill-dynamic-wave5, global #201–250 only. maxIterations applies to this 50-attempt segment; never reset the log. Local worktree only, no publish or demo changes. Use run_experiment with default .auto/measure.sh and .auto/checks.sh; both run from repository root. Previous files under .auto/archive/wave4. After baseline, only optimize src/dynamic.rs and add tests. No external IO, clocks except deadline, instance IDs, future information, seeds as features, persisted answers or background work. No previous holdout executions. Controls are frozen binaries from the first passing run. Never change data, timing, controls, simulator, scoring or old CLIs to improve results.
