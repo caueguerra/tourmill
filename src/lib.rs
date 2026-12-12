@@ -1,4 +1,5 @@
 //! Single-threaded CVRP solver. Routes contain customer IDs; depot 0 is implicit.
+mod pool;
 use std::time::{Duration, Instant};
 
 pub struct Problem {
@@ -476,6 +477,7 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut routes = construct(p, &d, &mut s);
     descent(&mut routes, p, &d, &mut s, &[], &nearby);
     let mut rng = Rng(seed.max(1));
+    let mut pool = pool::Pool::default();
     let mut best = total(&routes, &d);
     let finish = s.until;
     s.until = finish.map(|t| t - Duration::from_millis(3));
@@ -491,10 +493,15 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         }
         descent(&mut trial, p, &d, &mut s, &routes, &nearby);
         let value = total(&trial, &d);
+        if value < best + best / 50 {
+            pool.record(&trial, &d);
+        }
         if value <= best {
             routes = trial;
-            best = value;
         }
+        pool.record(&routes, &d);
+        pool.recombine(&mut routes, &d, &mut s);
+        best = total(&routes, &d);
         if previous == s.moves && !s.tick() {
             break;
         }
