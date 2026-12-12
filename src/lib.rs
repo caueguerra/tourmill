@@ -248,15 +248,15 @@ fn improve(
     let mut qa = p.capacity - room;
     for i in 0..=a.len() {
         let mut qb = p.capacity - spare;
+        let mut prefix_load=0;
         for j in 0..=b.len() {
-            if !s.tick() {
-                return false;
-            }
-            if qa - qb <= spare && qb - qa <= room {
+            if qa - qb > spare {break;}
+            if qb - qa <= room {
+                if !s.tick() {return false;}
                 tail = tail.min((cross(a, i, b, j, d), i, j));
             }
             if let Some(&v) = b.get(j) {
-                qb -= p.demand[v];
+                prefix_load+=p.demand[v];qb=p.capacity-spare-prefix_load;
             }
         }
         if let Some(&u) = a.get(i) {
