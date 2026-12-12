@@ -358,7 +358,11 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
             todo.swap(k, random as usize % (k + 1));
         }
         jobs.extend(admit(m, &mut trial, &todo));
-        let price = |p: &Plan| cost(m, p) + 2. * changes(m, p) as f64;
+        let price = |p: &Plan| {
+            let mut next:Vec<_>=p.iter().enumerate().map(|(i,t)|m.route(i,t).unwrap().1).collect();
+            next.sort_by(f64::total_cmp);
+            cost(m,p)+2.*changes(m,p) as f64+2.*(next[0]-m.state.now)
+        };
         if jobs.len() > accepted.len()
             || (jobs.len() == accepted.len() && price(&trial) + EPS < price(&plan))
         {
