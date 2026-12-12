@@ -212,26 +212,25 @@ pub(super) fn choose(m: &Model, q: &Market, seed: u64) -> Answer {
         }
     }
     for &(i, k, j) in &slots {
-        if j + 1 >= base[i][k].len() {
-            continue;
-        }
-        let (u, v) = (base[i][k][j], base[i][k][j + 1]);
-        let mut reduced = base.clone();
-        remove(&mut reduced, u);
-        remove(&mut reduced, v);
-        for (u, v) in [(u, v), (v, u)] {
-            for s in m.slots(&mut reduced, u) {
-                let mut p = reduced.clone();
-                s.put(&mut p, u);
-                p[s.i][s.k].insert(s.j + 1, v);
-                if m.route(s.i, &p[s.i]).is_none() {
-                    continue;
-                }
-                let x = finish(m, q, p, best.internal.clone());
-                let score = value(m, q, &x);
-                if score > gain + EPS {
-                    gain = score;
-                    winner = Some(x);
+        for &v in &base[i][k][j + 1..] {
+            let u = base[i][k][j];
+            let mut reduced = base.clone();
+            remove(&mut reduced, u);
+            remove(&mut reduced, v);
+            for (u, v) in [(u, v), (v, u)] {
+                for s in m.slots(&mut reduced, u) {
+                    let mut p = reduced.clone();
+                    s.put(&mut p, u);
+                    p[s.i][s.k].insert(s.j + 1, v);
+                    if m.route(s.i, &p[s.i]).is_none() {
+                        continue;
+                    }
+                    let x = finish(m, q, p, best.internal.clone());
+                    let score = value(m, q, &x);
+                    if score > gain + EPS {
+                        gain = score;
+                        winner = Some(x);
+                    }
                 }
             }
         }
