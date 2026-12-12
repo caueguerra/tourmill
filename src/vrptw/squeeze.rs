@@ -8,6 +8,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
         return;
     }
     let mut count = vec![1usize; m.d.len()];
+    let deficit_for=|r:&Route,v:usize|(r.iter().map(|&x|m.p.stops[x].q).sum::<usize>()+m.p.stops[v].q).saturating_sub(m.p.capacity);
     for attempt in 0..8 {
         if s.done() || inc.len() < 2 {
             return;
@@ -72,8 +73,9 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
                 if j == last {
                     continue;
                 }
+                let deficit=deficit_for(r,v);
                 for (h, &u) in r.iter().enumerate() {
-                    if count[u] > best {
+                    if count[u] > best || m.p.stops[u].q < deficit {
                         continue;
                     }
                     let mut rest = r.clone();
@@ -100,8 +102,10 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
                     if j == last {
                         continue;
                     }
+                    let deficit=deficit_for(r,v);
                     for h in 0..r.len() {
                         for g in 0..h {
+                            if m.p.stops[r[h]].q+m.p.stops[r[g]].q < deficit {continue;}
                             let price = count[r[h]] + count[r[g]];
                             if price > best {
                                 continue;
