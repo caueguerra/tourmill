@@ -751,50 +751,104 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     }
     // Explore small order changes after closing assignment search. Exact
     // service labels permit the best feasible position, not only reversal.
-    let mut polish_round=0usize;
+    let mut polish_round = 0usize;
     while !s.done() {
-        polish_round+=1;
+        polish_round += 1;
         let mut t = routes.clone();
-        let center = 1+rng.pick(m.d.len()-1);
-        let mut left:Route=(1..m.d.len()).collect();
+        let center = 1 + rng.pick(m.d.len() - 1);
+        let mut left: Route = (1..m.d.len()).collect();
         if polish_round.is_multiple_of(3) {
-            let mut clock=vec![0.;m.d.len()];
-            for r in &t {let labels=m.labels(r);for (i,&v) in r.iter().enumerate(){clock[v]=labels.depart[i+1];}}
-            left.sort_by(|&a,&b|(clock[a]-clock[center]).abs().total_cmp(&(clock[b]-clock[center]).abs()));
-        }else{left.sort_by(|&a,&b|m.d[center][a].total_cmp(&m.d[center][b]));}
-        left.truncate(2+rng.pick(8));
-        for r in &mut t {r.retain(|v| !left.contains(v));}
+            let mut clock = vec![0.; m.d.len()];
+            for r in &t {
+                let labels = m.labels(r);
+                for (i, &v) in r.iter().enumerate() {
+                    clock[v] = labels.depart[i + 1];
+                }
+            }
+            left.sort_by(|&a, &b| {
+                (clock[a] - clock[center])
+                    .abs()
+                    .total_cmp(&(clock[b] - clock[center]).abs())
+            });
+        } else {
+            left.sort_by(|&a, &b| m.d[center][a].total_cmp(&m.d[center][b]));
+        }
+        left.truncate(2 + rng.pick(8));
+        for r in &mut t {
+            r.retain(|v| !left.contains(v));
+        }
         if polish_round.is_multiple_of(5) {
             // Price scarce destination slots by incremental delay, not just travel.
-            let mut complete=true;
+            let mut complete = true;
             while !left.is_empty() {
-                let u=left.swap_remove(rng.pick(left.len()));
-                let mut choice=(f64::INFINITY,0,0);
-                for (i,r) in t.iter().enumerate(){let l=m.labels(r);
-                    for k in 0..=r.len(){
-                        if !s.tick(){complete=false;break;}
-                        if let Some((c,h))=m.insert(r,&l,u,k){
-                            let score=c+0.15*h;
-                            if score<choice.0 {choice=(score,i,k);}
+                let u = left.swap_remove(rng.pick(left.len()));
+                let mut choice = (f64::INFINITY, 0, 0);
+                for (i, r) in t.iter().enumerate() {
+                    let l = m.labels(r);
+                    for k in 0..=r.len() {
+                        if !s.tick() {
+                            complete = false;
+                            break;
+                        }
+                        if let Some((c, h)) = m.insert(r, &l, u, k) {
+                            let score = c + 0.15 * h;
+                            if score < choice.0 {
+                                choice = (score, i, k);
+                            }
                         }
                     }
                 }
-                if !complete || !choice.0.is_finite() {complete=false;break;}
-                t[choice.1].insert(choice.2,u);
+                if !complete || !choice.0.is_finite() {
+                    complete = false;
+                    break;
+                }
+                t[choice.1].insert(choice.2, u);
             }
-            if complete {t.retain(|r|!r.is_empty());tails(&m,&mut s,&mut t);if better(&m,&t,&routes){routes=t;}}
+            if complete {
+                t.retain(|r| !r.is_empty());
+                tails(&m, &mut s, &mut t);
+                if better(&m, &t, &routes) {
+                    routes = t;
+                }
+            }
             continue;
         }
-        let mut complete=true;
-        while !left.is_empty(){
-            let v=left.swap_remove(rng.pick(left.len()));let mut best=(f64::INFINITY,0,0);
-            for (j,r) in t.iter().enumerate(){let l=m.labels(r);
-                for i in 0..=r.len(){if let Some((c,_))=m.insert(r,&l,v,i){if c<best.0 {best=(c,j,i);}}}
+        // Reuse labels until a route changes; one complete set per micro-repair.
+        let mut labels: Vec<_> = t.iter().map(|r| m.labels(r)).collect();
+        let mut complete = true;
+        while !left.is_empty() {
+            let v = left.swap_remove(rng.pick(left.len()));
+            let mut best = (f64::INFINITY, 0, 0);
+            for (j, r) in t.iter().enumerate() {
+                if labels[j].load + p.stops[v].q > p.capacity {
+                    continue;
+                }
+                for i in 0..=r.len() {
+                    if !s.tick() {
+                        complete = false;
+                        break;
+                    }
+                    if let Some((c, _)) = m.insert(r, &labels[j], v, i) {
+                        if c < best.0 {
+                            best = (c, j, i);
+                        }
+                    }
+                }
             }
-            if !best.0.is_finite(){complete=false;break;}
-            t[best.1].insert(best.2,v);
+            if !complete || !best.0.is_finite() {
+                complete = false;
+                break;
+            }
+            t[best.1].insert(best.2, v);
+            labels[best.1] = m.labels(&t[best.1]);
         }
-        if complete {t.retain(|r|!r.is_empty());relocate(&m,&mut s,&mut t);if better(&m,&t,&routes){routes=t;}}
+        if complete {
+            t.retain(|r| !r.is_empty());
+            relocate(&m, &mut s, &mut t);
+            if better(&m, &t, &routes) {
+                routes = t;
+            }
+        }
     }
     Some(Report {
         routes,

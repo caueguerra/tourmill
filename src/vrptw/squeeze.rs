@@ -20,19 +20,21 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
         let mut order: Vec<_> = (0..plan.len()).collect();
         order.sort_by_key(|&i| plan[i].len());
         let mut left = plan.remove(order[attempt % order.len()]);
-        if steps==1200 && attempt%2==1 {
+        if steps == 1200 && attempt % 2 == 1 {
             // Partition the backlog by scarcity using route-specific slack.
-            let labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
+            let labels: Vec<_> = plan.iter().map(|r| m.labels(r)).collect();
             left.sort_by_cached_key(|&v| {
-                let mut slots=0;
-                for (j,r) in plan.iter().enumerate(){
-                    for k in 0..=r.len(){slots+=usize::from(m.insert(r,&labels[j],v,k).is_some());}
+                let mut slots = 0;
+                for (j, r) in plan.iter().enumerate() {
+                    for k in 0..=r.len() {
+                        slots += usize::from(m.insert(r, &labels[j], v, k).is_some());
+                    }
                 }
                 std::cmp::Reverse(slots)
             });
         }
         let mut last = usize::MAX;
-        let mut displaced=0usize;
+        let mut displaced = 0usize;
         for step in 0..steps {
             if step > 0 && step % 8 == 0 {
                 // Change the assignment graph without abandoning a nearly complete repair.
@@ -58,18 +60,29 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
                 return;
             }
             // At a large backlog, insert the stop with fewest remaining slots.
-            if steps==1200 && left.len()>3 && step%4==0 {
-                let mut tight=(usize::MAX,0);
-                let labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
-                for (idx,&v) in left.iter().enumerate(){
-                    let mut slots=0;
-                    for (r,l) in plan.iter().zip(&labels){
-                        for k in 0..=r.len(){if m.insert(r,l,v,k).is_some(){slots+=1;}}
-                        if slots>=tight.0{break;}
+            if steps == 1200 && left.len() > 3 && step % 4 == 0 {
+                let mut tight = (usize::MAX, 0);
+                let labels: Vec<_> = plan.iter().map(|r| m.labels(r)).collect();
+                for (idx, &v) in left.iter().enumerate() {
+                    let mut slots = 0;
+                    for (r, l) in plan.iter().zip(&labels) {
+                        for k in 0..=r.len() {
+                            if m.insert(r, l, v, k).is_some() {
+                                slots += 1;
+                            }
+                        }
+                        if slots >= tight.0 {
+                            break;
+                        }
                     }
-                    if slots>0 {tight=tight.min((slots,idx));}
+                    if slots > 0 {
+                        tight = tight.min((slots, idx));
+                    }
                 }
-                if tight.0!=usize::MAX {let end=left.len()-1;left.swap(tight.1,end);}
+                if tight.0 != usize::MAX {
+                    let end = left.len() - 1;
+                    left.swap(tight.1, end);
+                }
             }
             let v = left.pop().unwrap();
             let mut direct = vec![];
@@ -99,12 +112,13 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
             let mut best = usize::MAX;
             let mut opts = vec![];
             for (j, r) in plan.iter().enumerate() {
-                if j == last && !(steps==1200 && plan.len()<=4) {
+                if j == last && !(steps == 1200 && plan.len() <= 4) {
                     continue;
                 }
                 let deficit = deficit_for(r, v);
                 for (h, &u) in r.iter().enumerate() {
-                    if (j==last && u==displaced) || count[u] > best || m.p.stops[u].q < deficit {
+                    if (j == last && u == displaced) || count[u] > best || m.p.stops[u].q < deficit
+                    {
                         continue;
                     }
                     let mut rest = r.clone();
@@ -128,7 +142,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
             if best > 2 {
                 let mut pairs = Vec::new();
                 for (j, r) in plan.iter().enumerate() {
-                    if j == last && !(steps==1200 && plan.len()<=4) {
+                    if j == last && !(steps == 1200 && plan.len() <= 4) {
                         continue;
                     }
                     let deficit = deficit_for(r, v);
@@ -137,7 +151,9 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
                             if m.p.stops[r[h]].q + m.p.stops[r[g]].q < deficit {
                                 continue;
                             }
-                            if j==last && (r[h]==displaced || r[g]==displaced) {continue;}
+                            if j == last && (r[h] == displaced || r[g] == displaced) {
+                                continue;
+                            }
                             let price = count[r[h]] + count[r[g]];
                             if price > best {
                                 continue;
@@ -163,7 +179,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
                 }
                 if !pairs.is_empty() {
                     let (j, h, g, k) = pairs[rng.pick(pairs.len())];
-                    displaced=v;
+                    displaced = v;
                     left.push(plan[j].remove(h));
                     left.push(plan[j].remove(g));
                     plan[j].insert(k, v);
@@ -176,7 +192,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
             }
             let (j, h, k) = opts[rng.pick(opts.len())];
             last = j;
-            displaced=v;
+            displaced = v;
             left.push(plan[j].remove(h));
             plan[j].insert(k, v);
         }
