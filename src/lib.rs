@@ -255,7 +255,7 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         if !perturb(&mut trial,p,&d,&mut s,&mut rng){break;}
         descent(&mut trial,p,&d,&mut s,&routes);
         let value=total(&trial,&d);
-        if value<best {routes=trial;best=value;}
+        if value<=best {routes=trial;best=value;}
     }
     (routes, s.moves)
 }
