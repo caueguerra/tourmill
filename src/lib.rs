@@ -138,6 +138,10 @@ fn remove_cost(r:&[usize],i:usize,d:&Dist)->i32 {
     let (a,v)=edge(r,i); let b=edge(r,i+1).1;
     d[a][b]-d[a][v]-d[v][b]
 }
+fn replace(r:&[usize],i:usize,v:usize,d:&Dist)->i32 {
+    let (l,u)=edge(r,i); let h=edge(r,i+1).1;
+    d[l][v]+d[v][h]-d[l][u]-d[u][h]
+}
 fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)->bool {
     let spare=p.capacity-load(b,p);
     let mut best=(0,0,0);
@@ -149,6 +153,14 @@ fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)
             best=best.min((base+insert_cost(b,j,v,d),i,j));
         }
     }
+    let room=p.capacity-load(a,p);
+    let mut swap=(0,0,0);
+    for (i,&u) in a.iter().enumerate(){for (j,&v) in b.iter().enumerate(){
+        if !s.tick(){return false;}
+        let diff=p.demand[u]-p.demand[v];
+        if diff<=spare && -diff<=room {swap=swap.min((replace(a,i,v,d)+replace(b,j,u,d),i,j));}
+    }}
+    if swap.0<best.0 {std::mem::swap(&mut a[swap.1],&mut b[swap.2]);return true;}
     if best.0>=0 {return false;}
     b.insert(best.2,a.remove(best.1));
     true
@@ -188,6 +200,7 @@ mod tests {
         let p=Problem{capacity:10,demand:vec![0,1,2,3,2,1],xy:vec![(0,0),(4,1),(7,3),(0,7),(3,2),(1,8)]};
         let d=distances(&p); let a=vec![1,2,3]; let b=vec![4,5];
         for i in 0..a.len(){for j in 0..=b.len(){
+            if j<b.len(){let mut z=a.clone(); z[i]=b[j]; assert_eq!(cost(&z,&d)-cost(&a,&d),replace(&a,i,b[j],&d));}
             let (mut x,mut y)=(a.clone(),b.clone()); y.insert(j,x.remove(i));
             assert_eq!(cost(&x,&d)+cost(&y,&d)-cost(&a,&d)-cost(&b,&d),remove_cost(&a,i,&d)+insert_cost(&b,j,a[i],&d));
         }}
