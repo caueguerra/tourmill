@@ -64,7 +64,8 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
     for &v in &m.state.new {
         if jobs.contains(&v)||m.done(){continue;}
         let mut near:Trip=plan.iter().flat_map(|t|t[1..].iter().flatten().copied()).collect();
-        near.sort_by(|&a,&b|m.d[v][a].min(m.d[a][v]).total_cmp(&m.d[v][b].min(m.d[b][v])));
+        let saving=|w:usize|(m.d[w][0]+m.d[0][v]-m.d[w][v]).max(m.d[v][0]+m.d[0][w]-m.d[v][w]);
+        near.sort_by(|&a,&b|saving(b).total_cmp(&saving(a)));
         near.truncate(5);
         let mut tmp=plan.clone();
         for t in &mut tmp {for k in (1..t.len()).rev(){t[k].retain(|x|!near.contains(x));if t[k].is_empty(){t.remove(k);}}}
