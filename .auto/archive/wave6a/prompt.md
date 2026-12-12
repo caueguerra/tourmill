@@ -1,0 +1,11 @@
+# Closed at #300 · Wave 6A
+
+All 216 journaled episodes were verified. Do not issue further trials or start another segment. Offline audit only: `python3 bench/road/final.py audit`. See [findings](../report/wave6/CLOSEOUT.md). The original research instructions below are historical.
+
+# Wave 6A · static road dispatch
+
+Native `tourmill-road-wave6`, runs #251–300 inclusive, failures count. No further segment, pushes, external routing, prior holdout runs or changes to earlier drivers or CLI protocols. Wave 5 files archived in .auto/archive/wave5. Use native run_experiment only with .auto/measure.sh, .auto/checks.sh. After first passing baseline only edit src/road/candidate.rs and additive tests. No future state, ID/seed specialization, network, filesystem or cross-run information in policy. One fresh process per decision, one thread. Controls are the first passing road binary in modes insertion and wave5. Pair all proposed keeps against the previous keep on identical full development keys, alternating order; reject reversals or ties.
+
+Read bench/road/README.md for the frozen workload. 12 development days × 2 seeds. Holdout locked until #300, 24 days × 3 seeds × 3 policies. Each policy sees only released requests, current locks, onboard and previous plans and the square of revealed directed pairs. Shared transport outside clock, per-policy matrix decoding/copying, planning and fallback inside a monotonic <100ms limit, parent watchdog. Preserve the Wave 5 physical ledger and cancellation semantics. Score = R+(C+D/(D+D0))/(K+1); R rejected offers, C disrupted pending stops, D executed meters. K sums all generated customer counts times batch counts, D0 sums verified initial meters, with trial multiplicity. This is lexicographic, not percentage savings. Count actual dynamic completions separately.
+
+At #300 inspect target/road/final.log and report/wave6/lock before doing anything. A detached finalizer only issues unseen comparison keys. Never retry issued keys. If interrupted and only after checking lock and hashes, `python3 bench/road/final.py --continue-unissued`. Offline audit only: `python3 bench/road/final.py audit`. Commit evidence and replay locally then pause. No Wave 7.

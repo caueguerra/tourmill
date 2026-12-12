@@ -1,0 +1,3 @@
+- Directed access vs return regret, route slack, reserve pricing and reload opportunities.
+- Traffic-free reachability and bridge detours. Bounded repair and competing continuations.
+- Compare completed jobs and stability by area, not just total admissions.

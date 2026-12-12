@@ -1,0 +1,9 @@
+[package]
+name = "tourmill-economic"
+version = "0.1.0"
+edition = "2021"
+build = "../road/build.rs"
+
+[[bin]]
+name = "economic_dispatch"
+path = "main.rs"

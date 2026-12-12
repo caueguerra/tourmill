@@ -1,0 +1,964 @@
+{
+  "version": 1,
+  "currency": "USD cents",
+  "roads": {
+    "dc": "d927c00ff8deb76adce39be6733d1a4181e87daa5cb7363fb40d7083d91b4cde",
+    "bremen": "db7b428ee79015f5b14a79a2a662b3b8c341689f1470f8a8cd8de874e70a965c",
+    "luxembourg": "bf8d853e2e5781bc14e1eb3fbc46dce1803b75be7e96843d04b108a79bf27331",
+    "vaduz": "a1fb167ae451b73163f5d2b24e1bb2098f5501d028a81e92cef2f0b6ebcd8e81"
+  },
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 via Geofabrik; reused geography, synthetic demand and costs",
+  "budget_ms": 100,
+  "profile_min": {
+    "urgent": 0.76,
+    "dense": 0.65,
+    "expensive": 0.72
+  },
+  "low_margin_max": 1250,
+  "low_min": 0.6,
+  "relative_floor_pp": 4,
+  "protocol": {
+    "bench/road/ledger.py": "dab394b2cb29c94238a3dc4f1af0ad107750fe5bdf855695ed634c524158a8fc",
+    "bench/road/days.py": "7a598a523ed64a1853a34b9a00ee3ae7a7c0f9d0f40a71b866374b50923a6b15",
+    "bench/dynamic/sim.py": "8479d41494264bd9405c857901218ead66eef57bc22387255cfabf3dc3f041ee",
+    "bench/dynamic/run.py": "5efd186962c8df8e98eb7f80dfffadd146ef7cbbc1103ccf6d5bc08ca5b55894",
+    "src/road/build.rs": "548477b14a60870c5799363b140db5d500829283873560ea5deb9d4651c05f95",
+    "src/road/candidate.rs": "d2fa49cd5be99cedcd95cb7d889702cfe648ffbe8cda7897f03237c1b822e975",
+    "src/dynamic.rs": "045799bd11c5c3af02ec7311a4fb376ead3fa3be3d5f55d3c0787f2c0a6db1c4",
+    "bench/economics/scenarios.py": "d26c0d34ac81d082c1a6d0eb615f7c6ee5db6e5129fc7c1362a6356fab61e46a",
+    "bench/economics/oracle.py": "8074e9e3e0b74df7c39974042d27d5738eb845e0ce50a02ecccc483f62619834",
+    "bench/economics/panel.py": "911319c42ad92c63b6809d730797a4fce2b7062a6bc25c47c1c47cff3c81c1e6",
+    "src/economics/main.rs": "b815ee4efd809a6ccbffe3749708f5672cd96a7e0029f2eee602a0bdc1001e51",
+    "src/economics/controls.rs": "057445d301dc43ac4496fbc97e4f7acd2e5f3b8694e43969254bf4fe540f9383"
+  },
+  "example": [
+    "econ-dev-04",
+    10831
+  ],
+  "episodes": [
+    {
+      "id": "econ-dev-00",
+      "area": "dc",
+      "profile": "urgent",
+      "rates": {
+        "km": 65,
+        "hour": 3600,
+        "sunk_until": 165,
+        "churn": 275,
+        "base_fee": 576,
+        "quote_km": 88,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "split": "dev",
+      "demand_seed": 1300010,
+      "cost_seed": 2300010,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "5d35fc5f6f2c3b14a22dabd02f2008bde470c97b27a6e7cd0efe1e173d79492f"
+    },
+    {
+      "id": "econ-dev-01",
+      "area": "bremen",
+      "profile": "urgent",
+      "rates": {
+        "km": 47,
+        "hour": 2700,
+        "sunk_until": 165,
+        "churn": 75,
+        "base_fee": 432,
+        "quote_km": 62,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 8,
+      "split": "dev",
+      "demand_seed": 1300011,
+      "cost_seed": 2300011,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "bbaee1986ae4973ae1ca593d28c1c3048da6cbc26841c143b166e6c5f93955bc"
+    },
+    {
+      "id": "econ-dev-02",
+      "area": "luxembourg",
+      "profile": "urgent",
+      "rates": {
+        "km": 65,
+        "hour": 2700,
+        "sunk_until": 185,
+        "churn": 175,
+        "base_fee": 623,
+        "quote_km": 77,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 5,
+      "split": "dev",
+      "demand_seed": 1300012,
+      "cost_seed": 2300012,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "f30cd7120f1badd5e72bb74b7e4cdb537609c4fecb2117c35fd5ddcd8a9b45ec"
+    },
+    {
+      "id": "econ-dev-03",
+      "area": "vaduz",
+      "profile": "urgent",
+      "rates": {
+        "km": 84,
+        "hour": 3600,
+        "sunk_until": 205,
+        "churn": 75,
+        "base_fee": 424,
+        "quote_km": 85,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 0,
+      "split": "dev",
+      "demand_seed": 1300013,
+      "cost_seed": 2300013,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "47e040d9e00d73e20d73b50b115d15ed161d39b045b545217cf25dd64828acae"
+    },
+    {
+      "id": "econ-dev-04",
+      "area": "dc",
+      "profile": "dense",
+      "rates": {
+        "km": 65,
+        "hour": 3600,
+        "sunk_until": 165,
+        "churn": 275,
+        "base_fee": 662,
+        "quote_km": 116,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 1,
+      "slack": 6,
+      "split": "dev",
+      "demand_seed": 1300014,
+      "cost_seed": 2300014,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "5cddff35522cd9f0739dc14288d675afda843edf440e7f8812ef4578f1f59819"
+    },
+    {
+      "id": "econ-dev-05",
+      "area": "bremen",
+      "profile": "dense",
+      "rates": {
+        "km": 65,
+        "hour": 2700,
+        "sunk_until": 205,
+        "churn": 75,
+        "base_fee": 661,
+        "quote_km": 70,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 2,
+      "slack": 8,
+      "split": "dev",
+      "demand_seed": 1300015,
+      "cost_seed": 2300015,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "591bd7bb33eebb3562290ad55d4918950670df391b6f51cafe8f2be576492728"
+    },
+    {
+      "id": "econ-dev-06",
+      "area": "luxembourg",
+      "profile": "dense",
+      "rates": {
+        "km": 65,
+        "hour": 3600,
+        "sunk_until": 205,
+        "churn": 175,
+        "base_fee": 449,
+        "quote_km": 62,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 1,
+      "slack": 2,
+      "split": "dev",
+      "demand_seed": 1300016,
+      "cost_seed": 2300016,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "cf955f67e3c30bb612d90a004f0a01725818c5daa44a8577cf702bd38c806524"
+    },
+    {
+      "id": "econ-dev-07",
+      "area": "vaduz",
+      "profile": "dense",
+      "rates": {
+        "km": 65,
+        "hour": 3600,
+        "sunk_until": 205,
+        "churn": 275,
+        "base_fee": 518,
+        "quote_km": 64,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 2,
+      "slack": 0,
+      "split": "dev",
+      "demand_seed": 1300017,
+      "cost_seed": 2300017,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "0a6f5b1afbfc551f57ccd0c8efdc451cc23451c1de5f52d35c5541bfb9b90cc0"
+    },
+    {
+      "id": "econ-dev-08",
+      "area": "dc",
+      "profile": "expensive",
+      "rates": {
+        "km": 65,
+        "hour": 2700,
+        "sunk_until": 185,
+        "churn": 75,
+        "base_fee": 1529,
+        "quote_km": 199,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "split": "dev",
+      "demand_seed": 1300018,
+      "cost_seed": 2300018,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "597ca37c9866f89688ea4c58a61b06cb5969d5775a9ebf063a32e923cd278bee"
+    },
+    {
+      "id": "econ-dev-09",
+      "area": "bremen",
+      "profile": "expensive",
+      "rates": {
+        "km": 84,
+        "hour": 3600,
+        "sunk_until": 205,
+        "churn": 75,
+        "base_fee": 1469,
+        "quote_km": 161,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 3,
+      "split": "dev",
+      "demand_seed": 1300019,
+      "cost_seed": 2300019,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "98d39bb25902d228e7f39ea9ed20b66221a461b4bea7bf574522879188bd47fa"
+    },
+    {
+      "id": "econ-dev-10",
+      "area": "luxembourg",
+      "profile": "expensive",
+      "rates": {
+        "km": 84,
+        "hour": 2700,
+        "sunk_until": 165,
+        "churn": 175,
+        "base_fee": 1354,
+        "quote_km": 201,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "split": "dev",
+      "demand_seed": 1300020,
+      "cost_seed": 2300020,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "81fbf63477f769b3716c968a3a72346cb246806928c6e5db3f4f9888aec3b8ba"
+    },
+    {
+      "id": "econ-dev-11",
+      "area": "vaduz",
+      "profile": "expensive",
+      "rates": {
+        "km": 84,
+        "hour": 3600,
+        "sunk_until": 205,
+        "churn": 275,
+        "base_fee": 1282,
+        "quote_km": 158,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 0,
+      "split": "dev",
+      "demand_seed": 1300021,
+      "cost_seed": 2300021,
+      "policy_seeds": [
+        10831,
+        18133
+      ],
+      "hash": "bcd1a3d6b5de2d5b7b03dd402fcf776efb2c63440a8d21f75132746f3ff24f01"
+    },
+    {
+      "id": "econ-sealed-00",
+      "area": "dc",
+      "profile": "urgent",
+      "rates": {
+        "km": 56,
+        "hour": 3900,
+        "sunk_until": 185,
+        "churn": 275,
+        "base_fee": 532,
+        "quote_km": 64,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "split": "sealed",
+      "demand_seed": 1301010,
+      "cost_seed": 2301010,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "be9cab8eafec6f73194fa5e88050448dfc1802d48a8681977ad2a2b2418bf47f"
+    },
+    {
+      "id": "econ-sealed-01",
+      "area": "bremen",
+      "profile": "urgent",
+      "rates": {
+        "km": 74,
+        "hour": 3150,
+        "sunk_until": 165,
+        "churn": 75,
+        "base_fee": 557,
+        "quote_km": 99,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 6,
+      "split": "sealed",
+      "demand_seed": 1301011,
+      "cost_seed": 2301011,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "2ee201d460fce2fe7c77b6626487556ec33c0fbf6713e44ed4ea1bc1e6870b1b"
+    },
+    {
+      "id": "econ-sealed-02",
+      "area": "luxembourg",
+      "profile": "urgent",
+      "rates": {
+        "km": 94,
+        "hour": 2400,
+        "sunk_until": 205,
+        "churn": 275,
+        "base_fee": 566,
+        "quote_km": 62,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 5,
+      "split": "sealed",
+      "demand_seed": 1301012,
+      "cost_seed": 2301012,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "969b0adf9e62bce6f8389ff29eaadff30cce5c3603f041c7858bcfbd174ca035"
+    },
+    {
+      "id": "econ-sealed-03",
+      "area": "vaduz",
+      "profile": "urgent",
+      "rates": {
+        "km": 42,
+        "hour": 2400,
+        "sunk_until": 185,
+        "churn": 75,
+        "base_fee": 372,
+        "quote_km": 106,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 1,
+      "split": "sealed",
+      "demand_seed": 1301013,
+      "cost_seed": 2301013,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "87fab39b17eeaf94f87c3e49242518897a57e6abfd5c198a63e1a0d18b84c367"
+    },
+    {
+      "id": "econ-sealed-04",
+      "area": "dc",
+      "profile": "dense",
+      "rates": {
+        "km": 56,
+        "hour": 3900,
+        "sunk_until": 185,
+        "churn": 175,
+        "base_fee": 387,
+        "quote_km": 72,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 1,
+      "slack": 2,
+      "split": "sealed",
+      "demand_seed": 1301014,
+      "cost_seed": 2301014,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "0d62f21669febb77e834e8291af8336de482129ef7f664c92efc9f851577841c"
+    },
+    {
+      "id": "econ-sealed-05",
+      "area": "bremen",
+      "profile": "dense",
+      "rates": {
+        "km": 74,
+        "hour": 2400,
+        "sunk_until": 205,
+        "churn": 175,
+        "base_fee": 666,
+        "quote_km": 67,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 2,
+      "slack": 8,
+      "split": "sealed",
+      "demand_seed": 1301015,
+      "cost_seed": 2301015,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "a24e20a8e6ddd47ba404520ebff162d9eafa16c7a4051dd560cf828d0ffe78bd"
+    },
+    {
+      "id": "econ-sealed-06",
+      "area": "luxembourg",
+      "profile": "dense",
+      "rates": {
+        "km": 42,
+        "hour": 3900,
+        "sunk_until": 205,
+        "churn": 275,
+        "base_fee": 562,
+        "quote_km": 108,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 1,
+      "slack": 0,
+      "split": "sealed",
+      "demand_seed": 1301016,
+      "cost_seed": 2301016,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "0101885f963d79fb83cf2a760de7532f2ce4f1fb2da487f35a1631da5327a287"
+    },
+    {
+      "id": "econ-sealed-07",
+      "area": "vaduz",
+      "profile": "dense",
+      "rates": {
+        "km": 56,
+        "hour": 3150,
+        "sunk_until": 205,
+        "churn": 75,
+        "base_fee": 537,
+        "quote_km": 117,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 2,
+      "slack": 1,
+      "split": "sealed",
+      "demand_seed": 1301017,
+      "cost_seed": 2301017,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "636af8b2ffe63d8bc75008833f1eff6093fa8f8b2d381cf21380f7f8b89ac350"
+    },
+    {
+      "id": "econ-sealed-08",
+      "area": "dc",
+      "profile": "expensive",
+      "rates": {
+        "km": 94,
+        "hour": 2400,
+        "sunk_until": 185,
+        "churn": 75,
+        "base_fee": 1470,
+        "quote_km": 196,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 1,
+      "split": "sealed",
+      "demand_seed": 1301018,
+      "cost_seed": 2301018,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "8b24d63d746e0a12716b4101c9fa7f59ba10500095c1612cba34c0eacf9bf8b3"
+    },
+    {
+      "id": "econ-sealed-09",
+      "area": "bremen",
+      "profile": "expensive",
+      "rates": {
+        "km": 74,
+        "hour": 3150,
+        "sunk_until": 165,
+        "churn": 275,
+        "base_fee": 1459,
+        "quote_km": 197,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 8,
+      "split": "sealed",
+      "demand_seed": 1301019,
+      "cost_seed": 2301019,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "7c3defbae40b7a2231989a845d67830ecafe6983ec00487dfba7f9fd0f1e312c"
+    },
+    {
+      "id": "econ-sealed-10",
+      "area": "luxembourg",
+      "profile": "expensive",
+      "rates": {
+        "km": 94,
+        "hour": 3900,
+        "sunk_until": 185,
+        "churn": 175,
+        "base_fee": 1363,
+        "quote_km": 204,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "split": "sealed",
+      "demand_seed": 1301020,
+      "cost_seed": 2301020,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "73ffab11b4c3d3594069dbf72311ed5696446bfaa689ff6ab2b585db7de1b1ee"
+    },
+    {
+      "id": "econ-sealed-11",
+      "area": "vaduz",
+      "profile": "expensive",
+      "rates": {
+        "km": 74,
+        "hour": 3900,
+        "sunk_until": 165,
+        "churn": 175,
+        "base_fee": 1491,
+        "quote_km": 143,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 5,
+      "split": "sealed",
+      "demand_seed": 1301021,
+      "cost_seed": 2301021,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "c0bbdc67cbe65cd9d0078e0a3771e66dd1ba0fe792d2d6f9f47ffa8f898f9f0e"
+    },
+    {
+      "id": "econ-sealed-12",
+      "area": "dc",
+      "profile": "urgent",
+      "rates": {
+        "km": 74,
+        "hour": 3900,
+        "sunk_until": 205,
+        "churn": 275,
+        "base_fee": 527,
+        "quote_km": 95,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 3,
+      "split": "sealed",
+      "demand_seed": 1301022,
+      "cost_seed": 2301022,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "1c1e14cc74f52b07d0860a443b485b669e9ebf26f12a4411203eabf254a8492c"
+    },
+    {
+      "id": "econ-sealed-13",
+      "area": "bremen",
+      "profile": "urgent",
+      "rates": {
+        "km": 42,
+        "hour": 3900,
+        "sunk_until": 185,
+        "churn": 175,
+        "base_fee": 626,
+        "quote_km": 66,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "split": "sealed",
+      "demand_seed": 1301023,
+      "cost_seed": 2301023,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "1972cdc7b278e1c5e5c14429d41bf70060a0fd7514c8d9d65a691cf8bb542558"
+    },
+    {
+      "id": "econ-sealed-14",
+      "area": "luxembourg",
+      "profile": "urgent",
+      "rates": {
+        "km": 74,
+        "hour": 3900,
+        "sunk_until": 185,
+        "churn": 75,
+        "base_fee": 402,
+        "quote_km": 104,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 8,
+      "split": "sealed",
+      "demand_seed": 1301024,
+      "cost_seed": 2301024,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "a2b20c83a3b4fabbaa0692d93169b68434114908ccea43476c53157b268c6fdb"
+    },
+    {
+      "id": "econ-sealed-15",
+      "area": "vaduz",
+      "profile": "urgent",
+      "rates": {
+        "km": 74,
+        "hour": 2400,
+        "sunk_until": 205,
+        "churn": 175,
+        "base_fee": 540,
+        "quote_km": 68,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 6,
+      "split": "sealed",
+      "demand_seed": 1301025,
+      "cost_seed": 2301025,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "3eb03194aa8eb9147401ec2e16a54ea5428cd807462b047b0ffc9e75c4fecb33"
+    },
+    {
+      "id": "econ-sealed-16",
+      "area": "dc",
+      "profile": "dense",
+      "rates": {
+        "km": 42,
+        "hour": 3150,
+        "sunk_until": 165,
+        "churn": 275,
+        "base_fee": 647,
+        "quote_km": 80,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 2,
+      "slack": 3,
+      "split": "sealed",
+      "demand_seed": 1301026,
+      "cost_seed": 2301026,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "1a8f4fd557f822a6121e8480fc1c7ab78da46ead4ae56f281f2a95fbcfc84f7a"
+    },
+    {
+      "id": "econ-sealed-17",
+      "area": "bremen",
+      "profile": "dense",
+      "rates": {
+        "km": 74,
+        "hour": 3150,
+        "sunk_until": 165,
+        "churn": 175,
+        "base_fee": 514,
+        "quote_km": 66,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 1,
+      "slack": 7,
+      "split": "sealed",
+      "demand_seed": 1301027,
+      "cost_seed": 2301027,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "281f33b006bf777df0857465f7e41f4585ad01b71e66cd098e016625d3679957"
+    },
+    {
+      "id": "econ-sealed-18",
+      "area": "luxembourg",
+      "profile": "dense",
+      "rates": {
+        "km": 74,
+        "hour": 3900,
+        "sunk_until": 185,
+        "churn": 75,
+        "base_fee": 586,
+        "quote_km": 109,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 2,
+      "slack": 8,
+      "split": "sealed",
+      "demand_seed": 1301028,
+      "cost_seed": 2301028,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "0456ad3159ec91866f4d677c6db7191dab75a27cf8048c7170efcd0a54b433cd"
+    },
+    {
+      "id": "econ-sealed-19",
+      "area": "vaduz",
+      "profile": "dense",
+      "rates": {
+        "km": 42,
+        "hour": 2400,
+        "sunk_until": 205,
+        "churn": 75,
+        "base_fee": 392,
+        "quote_km": 62,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 1,
+      "slack": 3,
+      "split": "sealed",
+      "demand_seed": 1301029,
+      "cost_seed": 2301029,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "04948b13d41823d105169d7ead6b2ee7a8db730c4e4d04fbb3fc5137692c4625"
+    },
+    {
+      "id": "econ-sealed-20",
+      "area": "dc",
+      "profile": "expensive",
+      "rates": {
+        "km": 74,
+        "hour": 3900,
+        "sunk_until": 205,
+        "churn": 275,
+        "base_fee": 1269,
+        "quote_km": 204,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 3,
+      "split": "sealed",
+      "demand_seed": 1301030,
+      "cost_seed": 2301030,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "6244ce8362bc849465af019fbd7853776087e81e853db7a4d5f1ea3c443e7eac"
+    },
+    {
+      "id": "econ-sealed-21",
+      "area": "bremen",
+      "profile": "expensive",
+      "rates": {
+        "km": 74,
+        "hour": 3150,
+        "sunk_until": 185,
+        "churn": 275,
+        "base_fee": 1676,
+        "quote_km": 167,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 2,
+      "split": "sealed",
+      "demand_seed": 1301031,
+      "cost_seed": 2301031,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "14689a2762c0843e64eb53ab54611fde43d171543c80f3778306f1b469b52495"
+    },
+    {
+      "id": "econ-sealed-22",
+      "area": "luxembourg",
+      "profile": "expensive",
+      "rates": {
+        "km": 42,
+        "hour": 2400,
+        "sunk_until": 185,
+        "churn": 275,
+        "base_fee": 1491,
+        "quote_km": 170,
+        "cutoff": 228
+      },
+      "active": 6,
+      "reserve": 2,
+      "slack": 6,
+      "split": "sealed",
+      "demand_seed": 1301032,
+      "cost_seed": 2301032,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "bc77f3699080efb90671e468b9fcc573077cb8daba57f47790b0588f138e5cc4"
+    },
+    {
+      "id": "econ-sealed-23",
+      "area": "vaduz",
+      "profile": "expensive",
+      "rates": {
+        "km": 56,
+        "hour": 2400,
+        "sunk_until": 185,
+        "churn": 275,
+        "base_fee": 1725,
+        "quote_km": 187,
+        "cutoff": 228
+      },
+      "active": 5,
+      "reserve": 1,
+      "slack": 4,
+      "split": "sealed",
+      "demand_seed": 1301033,
+      "cost_seed": 2301033,
+      "policy_seeds": [
+        27239,
+        37423,
+        46703
+      ],
+      "hash": "4dccb7421f1fdf121204fb4bc8e005a1af7cc58f75e8b73f49248d3b50d4fbe3"
+    }
+  ]
+}
