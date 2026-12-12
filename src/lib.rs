@@ -475,13 +475,22 @@ pub struct Report {
 
 pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
     let start = Instant::now();
+    let fast = matches!(budget, Budget::Wall(t) if t <= Duration::from_millis(250));
     let mut s = Search::new(budget);
     let d = distances(p);
+    let mut routes = construct(p, &d, &mut s);
+    let first_time = start.elapsed();
     let mut neighbors = vec![Vec::new(); d.len()];
     let mut nearby = vec![vec![false; d.len()]; d.len()];
     for (i, row) in d.iter().enumerate().skip(1) {
         let mut list: Vec<_> = (1..d.len()).collect();
-        list.sort_unstable_by_key(|&v| row[v]);
+        if fast && list.len()>28 {
+            list.select_nth_unstable_by_key(28, |&v| (row[v],v));
+            list.truncate(28);
+            list.sort_unstable_by_key(|&v| (row[v],v));
+        } else {
+            list.sort_unstable_by_key(|&v| row[v]);
+        }
         for &v in list.iter().take(20) {
             nearby[i][v] = true;
             nearby[v][i] = true;
@@ -489,8 +498,6 @@ pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
         list.truncate(28);
         neighbors[i] = list;
     }
-    let mut routes = construct(p, &d, &mut s);
-    let first_time = start.elapsed();
     let initial = routes.clone();
     let mut record = total(&routes, &d);
     let mut best_time = first_time;
