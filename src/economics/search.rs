@@ -38,7 +38,14 @@ fn regret(m:&Model,q:&Market)->Answer {
             if accepted.contains(&v){continue;}
             let o=q.offers[v];
             let mut cap=if o.must {f64::INFINITY} else {(o.margin+o.penalty) as f64};
-            if q.feasible(m,v){cap=cap.min(o.fee as f64);}
+            if q.feasible(m,v){
+                let mut rivals:Vec<_>=m.state.new.iter().copied().filter(|&w|w!=v && !accepted.contains(&w) && q.feasible(m,w)).map(|w|{
+                    let r=q.offers[w];if r.must {i64::MAX} else {r.margin+r.penalty-r.fee}
+                }).collect();
+                rivals.sort_unstable_by(|a,b|b.cmp(a));
+                let shadow=rivals.get(q.slots-1).copied().unwrap_or(0).max(0);
+                cap=cap.min(o.fee as f64+shadow as f64);
+            }
             let mut choices:Vec<_>=m.slots(&mut plan,v).into_iter().map(|s|{
                 let (d,end)=m.route(s.i,&plan[s.i]).unwrap();
                 (q.truck(d+s.extra,s.finish)-q.truck(d,end),s)
