@@ -171,7 +171,20 @@ fn admit(m: &Model, plan: &mut Plan, order: &[usize]) -> Trip {
 }
 fn policy(m: &Model, _seed: u64) -> (Plan, Trip) {
     let mut plan = m.state.plan.clone();
-    let accepted = admit(m, &mut plan, &m.state.new);
+    let mut pending=m.state.new.clone();let mut accepted=vec![];
+    while !pending.is_empty() && !m.done(){
+        let mut pick=None;
+        for (k,&v) in pending.iter().enumerate(){
+            let options=m.slots(&mut plan,v);
+            if let Some(&slot)=options.first(){
+                let second=options.iter().find(|x|x.i!=slot.i).map_or(1000.,|x|x.extra);
+                let rank=slot.extra-second;
+                if pick.is_none_or(|(c,_,_)|rank<c){pick=Some((rank,k,slot));}
+            }
+        }
+        let Some((_,k,slot))=pick else {break;};
+        let v=pending.remove(k);slot.put(&mut plan,v);accepted.push(v);
+    }
     (plan, accepted)
 }
 
