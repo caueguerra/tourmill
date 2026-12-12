@@ -15,5 +15,24 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
     let (mut plan,mut jobs)=policy(m,seed);
     let (alt,a)=policy(m,seed.wrapping_mul(0x9e3779b97f4a7c15));
     if a.len()>jobs.len() || (a.len()==jobs.len() && price(m,&alt)+EPS<price(m,&plan)){plan=alt;jobs=a;}
+    // Reinsert depot jobs on a randomized priority order. Price the full
+    // directed time increment rather than distance alone.
+    let mut random=seed.max(1);
+    for _ in 0..96 {
+        if m.done(){break;}
+        let mut trial=m.state.plan.clone();let mut accepted=vec![];
+        let mut order=m.state.new.clone();
+        for k in 1..order.len(){random^=random<<13;random^=random>>7;random^=random<<17;order.swap(k,random as usize%(k+1));}
+        for v in order {
+            let mut best=None;
+            for slot in m.slots(&mut trial,v){
+                let end=m.route(slot.i,&trial[slot.i]).unwrap().1;
+                let val=slot.extra+2.*(slot.finish-end);
+                if best.is_none_or(|(p,_)|val<p){best=Some((val,slot));}
+            }
+            if let Some((_,slot))=best{slot.put(&mut trial,v);accepted.push(v);}
+        }
+        if accepted.len()>jobs.len() || (accepted.len()==jobs.len() && price(m,&trial)+EPS<price(m,&plan)){plan=trial;jobs=accepted;}
+    }
     (plan,jobs)
 }
