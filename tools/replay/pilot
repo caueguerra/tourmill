@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+umask 077
+here=$(cd "$(dirname "$0")" && pwd)
+if ! command -v cargo >/dev/null; then PATH="/opt/homebrew/opt/rustup/bin:$PATH"; export PATH; fi
+if [ ! -x "$here/.venv/bin/python" ]; then python3 -m venv --without-pip "$here/.venv"; fi
+exec "$here/.venv/bin/python" -EBs "$here/cli.py" "$@"

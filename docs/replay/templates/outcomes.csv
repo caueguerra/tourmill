@@ -1,0 +1,5 @@
+day,id,status,service_start_ms,van
+2026-02-02,A,completed,300000,V1
+2026-02-02,B,completed,480000,
+2026-02-02,C,completed,540000,
+2026-02-02,D,completed,2820000,V1
