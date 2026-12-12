@@ -1,4 +1,5 @@
 //! Single-threaded CVRP solver. Routes contain customer IDs; depot 0 is implicit.
+pub mod vrptw;
 mod pool;
 mod window;
 use std::time::{Duration, Instant};

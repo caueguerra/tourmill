@@ -3,7 +3,12 @@ use std::io::{self, Read, Write};
 use std::time::{Duration, Instant};
 use tourmill::{Budget, Problem};
 
+mod tw_cli;
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("vrptw") {
+        return tw_cli::run();
+    }
     let mut args = std::env::args().skip(1);
     let seed = args.next().unwrap().parse().unwrap();
     let mode = args.next().unwrap();

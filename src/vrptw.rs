@@ -1,0 +1,208 @@
+//! Solomon VRPTW. Each route stores only customers; depot 0 is implicit.
+use std::time::{Duration, Instant};
+
+const EPS: f64 = 1e-9;
+type Route = Vec<usize>;
+type Plan = Vec<Route>;
+
+pub struct Stop {
+    pub x: f64,
+    pub y: f64,
+    pub q: usize,
+    pub open: f64,
+    pub close: f64,
+    pub service: f64,
+}
+pub struct Instance {
+    pub fleet: usize,
+    pub capacity: usize,
+    pub stops: Vec<Stop>,
+}
+pub struct Report {
+    pub routes: Plan,
+    pub first: Duration,
+    pub moves: u64,
+}
+struct Search {
+    deadline: Instant,
+    moves: u64,
+}
+impl Search {
+    fn done(&self) -> bool {
+        Instant::now() >= self.deadline
+    }
+    fn tick(&mut self) -> bool {
+        self.moves += 1;
+        !self.moves.is_multiple_of(256) || !self.done()
+    }
+}
+struct Model<'a> {
+    p: &'a Instance,
+    d: Vec<Vec<f64>>,
+}
+struct Labels {
+    load: usize,
+    depart: Vec<f64>,
+    latest: Vec<f64>,
+}
+impl<'a> Model<'a> {
+    fn new(p: &'a Instance) -> Self {
+        let d = p
+            .stops
+            .iter()
+            .map(|a| {
+                p.stops
+                    .iter()
+                    .map(|b| (a.x - b.x).hypot(a.y - b.y))
+                    .collect()
+            })
+            .collect();
+        Self { p, d }
+    }
+    // depart[i] follows prefix length i. latest[i] is the last service start
+    // at suffix node i consistent with every later window, including depot.
+    fn labels(&self, r: &[usize]) -> Labels {
+        let mut depart = Vec::with_capacity(r.len() + 1);
+        depart.push(self.p.stops[0].open);
+        let mut load = 0;
+        let mut prev = 0;
+        for (i, &v) in r.iter().enumerate() {
+            let node = &self.p.stops[v];
+            load += node.q;
+            depart.push((depart[i] + self.d[prev][v]).max(node.open) + node.service);
+            prev = v;
+        }
+        let mut latest = vec![self.p.stops[0].close; r.len() + 1];
+        let mut next = 0;
+        for i in (0..r.len()).rev() {
+            let v = r[i];
+            let node = &self.p.stops[v];
+            latest[i] = node
+                .close
+                .min(latest[i + 1] - node.service - self.d[v][next]);
+            next = v;
+        }
+        Labels {
+            load,
+            depart,
+            latest,
+        }
+    }
+    fn insert(&self, r: &[usize], l: &Labels, v: usize, i: usize) -> Option<(f64, f64)> {
+        let node = &self.p.stops[v];
+        if l.load + node.q > self.p.capacity {
+            return None;
+        }
+        let a = if i == 0 { 0 } else { r[i - 1] };
+        let b = r.get(i).copied().unwrap_or(0);
+        let start = (l.depart[i] + self.d[a][v]).max(node.open);
+        let arrive = start + node.service + self.d[v][b];
+        if start > node.close + EPS || arrive > l.latest[i] + EPS {
+            return None;
+        }
+        let wait = self.p.stops[b].open;
+        let shift = arrive.max(wait) - (l.depart[i] + self.d[a][b]).max(wait);
+        Some((self.d[a][v] + self.d[v][b] - self.d[a][b], shift))
+    }
+}
+pub fn probe(p: &Instance, r: &[usize]) -> Vec<(usize, usize, bool)> {
+    let m = Model::new(p);
+    let l = m.labels(r);
+    let mut result = Vec::new();
+    for v in 1..p.stops.len() {
+        if !r.contains(&v) {
+            for i in 0..=r.len() {
+                result.push((v, i, m.insert(r, &l, v, i).is_some()));
+            }
+        }
+    }
+    result
+}
+
+// Deterministic sequential I1: score distance and push-forward at the next
+// stop, then compare that best slot with a direct trip from the depot.
+fn construct(m: &Model, s: &mut Search, policy: usize) -> Option<Plan> {
+    let mut left: Vec<_> = (1..m.p.stops.len()).collect();
+    let mut plan = vec![];
+    while !left.is_empty() {
+        if s.done() {
+            return None;
+        }
+        if plan.len() == m.p.fleet {
+            return rescue(m, s, plan, left);
+        }
+        let priority = |v: usize| match policy {
+            0 => m.d[0][v],
+            1 => -m.p.stops[v].close,
+            _ => m.p.stops[v].open,
+        };
+        let k = (0..left.len())
+            .max_by(|&i, &j| priority(left[i]).total_cmp(&priority(left[j])))
+            .unwrap();
+        let first = left.remove(k);
+        m.insert(&[], &m.labels(&[]), first, 0)?;
+        let mut r = vec![first];
+        loop {
+            let l = m.labels(&r);
+            let mut best = (f64::INFINITY, 0, 0);
+            for (k, &v) in left.iter().enumerate() {
+                for i in 0..=r.len() {
+                    if !s.tick() {
+                        return None;
+                    }
+                    if let Some((travel, delay)) = m.insert(&r, &l, v, i) {
+                        let score = 0.7 * travel + 0.3 * delay - 2.0 * m.d[0][v];
+                        if score < best.0 {
+                            best = (score, k, i);
+                        }
+                    }
+                }
+            }
+            if !best.0.is_finite() {
+                break;
+            }
+            r.insert(best.2, left.remove(best.1));
+        }
+        plan.push(r);
+    }
+    Some(plan)
+}
+fn rescue(m: &Model, s: &mut Search, mut plan: Plan, mut left: Route) -> Option<Plan> {
+    left.sort_by(|&a, &b| m.p.stops[b].close.total_cmp(&m.p.stops[a].close));
+    while let Some(v) = left.pop() {
+        let mut best = (f64::INFINITY, 0, 0);
+        for (k, r) in plan.iter().enumerate() {
+            let l = m.labels(r);
+            for i in 0..=r.len() {
+                if !s.tick() {
+                    return None;
+                }
+                if let Some((c, _)) = m.insert(r, &l, v, i) {
+                    if c < best.0 {
+                        best = (c, k, i);
+                    }
+                }
+            }
+        }
+        if !best.0.is_finite() {
+            return None;
+        }
+        plan[best.1].insert(best.2, v);
+    }
+    Some(plan)
+}
+pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
+    let start = Instant::now();
+    let mut s = Search {
+        deadline: start + budget.saturating_sub(Duration::from_millis(30)),
+        moves: 0,
+    };
+    let m = Model::new(p);
+    let routes = (0..3).find_map(|policy| construct(&m, &mut s, policy))?;
+    let first = start.elapsed();
+    Some(Report {
+        routes,
+        first,
+        moves: s.moves,
+    })
+}

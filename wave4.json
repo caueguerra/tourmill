@@ -1,0 +1,427 @@
+{
+  "retrieved_utc": "2026-12-12",
+  "overview": "https://www.sintef.no/projectweb/top/vrptw/solomon-benchmark/",
+  "source": "https://www.sintef.no/projectweb/top/vrptw/100-customers/",
+  "table_sha256": "2b70836ff859e449275c06cc61c3bf1c185bce439f306a7fcef381ca638bc00f",
+  "zip_url": "https://www.sintef.no/globalassets/project/top/vrptw/solomon/solomon-100.zip",
+  "zip_sha256": "8a0a72cbe6b7f8f9988ace4ebde0378ec34943acaaac47f2c408915e41887747",
+  "rule": "Family suffixes 02,07 dev; 03,04,06 holdout. Other instances unused.",
+  "objective": "V + D/(D+R), panel totals, R repeats published distance once per trial",
+  "distance": "unrounded Euclidean binary64 for distance and travel time; service-start deadlines, depot close",
+  "tolerance": 1e-09,
+  "limit_ms": 1000,
+  "example": [
+    "RC103",
+    75679
+  ],
+  "instances": [
+    {
+      "id": "C102",
+      "family": "C1",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/c102.txt",
+      "sha256": "f89a0e2a760cc7448a4ca72b88e5b29b94d64b5548f3320f42a6230025ead653",
+      "vehicles": 10,
+      "distance": 828.94
+    },
+    {
+      "id": "C107",
+      "family": "C1",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/c107.txt",
+      "sha256": "cb3cdc10d812fa17370eb52cb753b6b0574426dc6fabeb8b9076ed750ddf05ca",
+      "vehicles": 10,
+      "distance": 828.94
+    },
+    {
+      "id": "C103",
+      "family": "C1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/c103.txt",
+      "sha256": "a55cabf15e0da9d65696a5fb45c9852889479893f76f772a428ca15d1b415a51",
+      "vehicles": 10,
+      "distance": 828.06
+    },
+    {
+      "id": "C104",
+      "family": "C1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/c104.txt",
+      "sha256": "fe333e81625ee5a75bb2ce98c2c9f356d07289237865b62a23ba2f32f0de5ee2",
+      "vehicles": 10,
+      "distance": 824.78
+    },
+    {
+      "id": "C106",
+      "family": "C1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/c106.txt",
+      "sha256": "ec9b419bed53e9c607cce76e8c6bc59feb6e4d17646905601f008a4141ec7b40",
+      "vehicles": 10,
+      "distance": 828.94
+    },
+    {
+      "id": "C202",
+      "family": "C2",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/c202.txt",
+      "sha256": "dfc8ecad79f6c7ffb096cd36994143569f0babe284d5ad194683271d81063772",
+      "vehicles": 3,
+      "distance": 591.56
+    },
+    {
+      "id": "C207",
+      "family": "C2",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/c207.txt",
+      "sha256": "a33f03570a944c8a6d185fd6a173e66c68e67c399a4958b2d5b6d49533ace4a4",
+      "vehicles": 3,
+      "distance": 588.29
+    },
+    {
+      "id": "C203",
+      "family": "C2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/c203.txt",
+      "sha256": "2b79eea2962a848cb29f6153d4fb4ae725d35507686d937da6643b33fcd85062",
+      "vehicles": 3,
+      "distance": 591.17
+    },
+    {
+      "id": "C204",
+      "family": "C2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/c204.txt",
+      "sha256": "4331b2744d34e32c2987e3fe8a82b782a2039d757d2aac818f7e0fd21117bfb4",
+      "vehicles": 3,
+      "distance": 590.6
+    },
+    {
+      "id": "C206",
+      "family": "C2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/c206.txt",
+      "sha256": "745b6c7042707ffbbfc4d681ee02a84431425f1dfb3c8aa85ecf003fec8f7e53",
+      "vehicles": 3,
+      "distance": 588.49
+    },
+    {
+      "id": "R102",
+      "family": "R1",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/r102.txt",
+      "sha256": "eeb23171b7e4fbfc80bf000ca770329109900fbd7273fa8b9d1f95b7dfe683c3",
+      "vehicles": 17,
+      "distance": 1486.12
+    },
+    {
+      "id": "R107",
+      "family": "R1",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/r107.txt",
+      "sha256": "dba2b257a1d43d7c78d5e3a9f09091a2b125d3fbec78c0c8a1782add669a1275",
+      "vehicles": 10,
+      "distance": 1104.66
+    },
+    {
+      "id": "R103",
+      "family": "R1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/r103.txt",
+      "sha256": "1f833e8648ba39e0edc76754fb49e81777a7175cf7b084c3f60a12607bfb3991",
+      "vehicles": 13,
+      "distance": 1292.68
+    },
+    {
+      "id": "R104",
+      "family": "R1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/r104.txt",
+      "sha256": "dd087124311d91facd81736debbfc7d0f351d27942917e2d76cbafd01e6183b7",
+      "vehicles": 9,
+      "distance": 1007.31
+    },
+    {
+      "id": "R106",
+      "family": "R1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/r106.txt",
+      "sha256": "31b8783d177f0fbe1c84b8f085fbf28b1989a80e4c00f49f5654ebef99835e97",
+      "vehicles": 12,
+      "distance": 1252.03
+    },
+    {
+      "id": "R202",
+      "family": "R2",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/r202.txt",
+      "sha256": "1f7761bb33e9dd0c94837b32c72280296ffc283dba997379c7ad75ce00dffc8d",
+      "vehicles": 3,
+      "distance": 1191.7
+    },
+    {
+      "id": "R207",
+      "family": "R2",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/r207.txt",
+      "sha256": "52dc8eebba43fdc67ca9aadab228b75a297acb55a87db3e4748e82f623e3cbe6",
+      "vehicles": 2,
+      "distance": 890.61
+    },
+    {
+      "id": "R203",
+      "family": "R2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/r203.txt",
+      "sha256": "38c484db31bd7452a94d533e26a2348ef598df600b79d061d9ddc1c61466a731",
+      "vehicles": 3,
+      "distance": 939.5
+    },
+    {
+      "id": "R204",
+      "family": "R2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/r204.txt",
+      "sha256": "5349e37d8df99bcbee1efa2e970d2662b5265e5f82fc609343a6af0a60257abf",
+      "vehicles": 2,
+      "distance": 825.52
+    },
+    {
+      "id": "R206",
+      "family": "R2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/r206.txt",
+      "sha256": "c8754a0319264d076c038b1bf023c8c4710e8895fe3e03f485e9ae249f32fe43",
+      "vehicles": 3,
+      "distance": 906.14
+    },
+    {
+      "id": "RC102",
+      "family": "RC1",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/rc102.txt",
+      "sha256": "36acd349d34a577c7fadd61f78517c2cb74bd06a490273800c288f341e5785a4",
+      "vehicles": 12,
+      "distance": 1554.75
+    },
+    {
+      "id": "RC107",
+      "family": "RC1",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/rc107.txt",
+      "sha256": "fff3fd68d110671ed442575f07cc547291586f30b00c5f73934d521d31311582",
+      "vehicles": 11,
+      "distance": 1230.48
+    },
+    {
+      "id": "RC103",
+      "family": "RC1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/rc103.txt",
+      "sha256": "00f384138274d5d2bff5c41601db17cc4ad0cfc6315c27e223d4477bf435cc2d",
+      "vehicles": 11,
+      "distance": 1261.67
+    },
+    {
+      "id": "RC104",
+      "family": "RC1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/rc104.txt",
+      "sha256": "d150b2d61049a488fb89a2320c197d81a7ef9a1864abbbaea1d13a2b451253ee",
+      "vehicles": 10,
+      "distance": 1135.48
+    },
+    {
+      "id": "RC106",
+      "family": "RC1",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/rc106.txt",
+      "sha256": "bf016ffc567af2d108570357daf1d0cabb7f680c0bd977d2e4366787683fdbaf",
+      "vehicles": 11,
+      "distance": 1424.73
+    },
+    {
+      "id": "RC202",
+      "family": "RC2",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/rc202.txt",
+      "sha256": "5a1dee2017ab0ca4fe280b392678c96e8b5bc71f22d02c8058fbde7c4cfebcf4",
+      "vehicles": 3,
+      "distance": 1365.65
+    },
+    {
+      "id": "RC207",
+      "family": "RC2",
+      "split": "dev",
+      "seeds": [
+        937,
+        65539
+      ],
+      "member": "In/rc207.txt",
+      "sha256": "5cab65f99b350cdb8fb1c4d0a12dde85eb4ff6a6d6daf292b182cb73de9a8b63",
+      "vehicles": 3,
+      "distance": 1061.14
+    },
+    {
+      "id": "RC203",
+      "family": "RC2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/rc203.txt",
+      "sha256": "4adcb362c23df91f14b828d4964e9383ffb02ee74217afc2d84571f83ed91f8b",
+      "vehicles": 3,
+      "distance": 1049.62
+    },
+    {
+      "id": "RC204",
+      "family": "RC2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/rc204.txt",
+      "sha256": "11e827eab51a959ebab66344e7b7cfd1aeed895287653b36a72c86a4440ecd77",
+      "vehicles": 3,
+      "distance": 798.46
+    },
+    {
+      "id": "RC206",
+      "family": "RC2",
+      "split": "holdout",
+      "seeds": [
+        75679,
+        91367,
+        121001
+      ],
+      "member": "In/rc206.txt",
+      "sha256": "5203aecf67c84df49e152645312a837ffefde529314ff892ca061538816e43a9",
+      "vehicles": 3,
+      "distance": 1146.32
+    }
+  ]
+}
