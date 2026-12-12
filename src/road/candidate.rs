@@ -405,3 +405,83 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
     }
     (plan, jobs)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fixture() -> Snapshot {
+        let jobs = (0..4)
+            .map(|i| Request {
+                x: i as f64,
+                y: 0.,
+                release: 0.,
+                open: 0.,
+                due: 60.,
+                service: 1.,
+                demand: 1,
+            })
+            .collect();
+        Snapshot {
+            now: 2.,
+            close: 60.,
+            reload: 4.,
+            capacity: 3,
+            jobs,
+            trucks: vec![Truck {
+                node: 1,
+                available: 5.,
+                load: 1,
+                lock: 1,
+                until: 5.,
+                onboard: vec![1],
+            }],
+            new: vec![3],
+            canceled: vec![],
+            plan: vec![vec![vec![1], vec![2]]],
+            minutes: vec![
+                vec![0., 3., 6., 9.],
+                vec![9., 0., 3., 6.],
+                vec![6., 9., 0., 3.],
+                vec![3., 6., 9., 0.],
+            ],
+            distance: vec![
+                vec![0., 2., 9., 10.],
+                vec![10., 0., 7., 8.],
+                vec![3., 5., 0., 1.],
+                vec![2., 4., 11., 0.],
+            ],
+        }
+    }
+    #[test]
+    fn asymmetric_return_and_insertion() {
+        let mut state = fixture();
+        for limit in [28., 32., 33., 60.] {
+            state.close = limit;
+            let m = Model::new(&state, Instant::now() + Duration::from_secs(1));
+            // Serve at 5, depot at 15, reload until 19, then 6+1+6 minutes.
+            let Some(base) = m.route(0, &state.plan[0]) else {
+                assert!(limit < 32.);
+                continue;
+            };
+            assert_eq!(base, (22., 32.));
+            let mut plan = state.plan.clone();
+            let slots = placement(&m, &mut plan, 3, &[base], 1.);
+            let exact = m.slots(&mut plan, 3);
+            assert_eq!(exact.len(), slots.len());
+            for (slot, _) in slots {
+                let mut trial = plan.clone();
+                slot.put(&mut trial, 3);
+                let (cost, time) = m.route(0, &trial[0]).unwrap();
+                assert_eq!(cost - base.0, slot.extra);
+                assert_eq!(time, slot.finish);
+                if trial[0][1] == [2, 3] {
+                    assert_eq!((cost, time), (22., 33.));
+                }
+                if trial[0][1] == [3, 2] {
+                    assert_eq!((cost, time), (34., 45.));
+                }
+            }
+        }
+    }
+}
