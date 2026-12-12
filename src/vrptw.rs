@@ -654,6 +654,12 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
         if distance(&m,&trial)<=history[step%24] || better(&m,&trial,&current){current=trial;}
         history[step%24]=distance(&m,&current);
     }
+    s.deadline=start+budget.saturating_sub(Duration::from_millis(100));
+    squeeze::squeeze(&m,&mut s,&mut rng,&mut routes,2500);
+    s.deadline=start+budget.saturating_sub(Duration::from_millis(30));
+    tails(&m,&mut s,&mut routes);
+    relocate(&m,&mut s,&mut routes);
+    swap_star(&m,&mut s,&mut routes);
     Some(Report {
         routes,
         first,
