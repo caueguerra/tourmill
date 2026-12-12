@@ -80,11 +80,22 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
             if score>gain+EPS {gain=score;winner=Some(x);}
         }
     }
+    for &(i,k,j) in &slots {
+        if j+1>=base[i][k].len(){continue;}
+        let (u,v)=(base[i][k][j],base[i][k][j+1]);
+        let mut reduced=base.clone();remove(&mut reduced,u);remove(&mut reduced,v);
+        for s in m.slots(&mut reduced,u){
+            let mut p=reduced.clone();s.put(&mut p,u);p[s.i][s.k].insert(s.j+1,v);
+            if m.route(s.i,&p[s.i]).is_none(){continue;}
+            let x=finish(m,q,p,best.internal.clone());let score=value(m,q,&x);
+            if score>gain+EPS {gain=score;winner=Some(x);}
+        }
+    }
     let best=winner.unwrap_or(best);
     let mut score=value(m,q,&best);let mut next=None;
     for &v in best.declined.iter().chain(&best.external){
-        for &(i,k,j) in &slots {
-            let mut reduced=best.plan.clone();let u=reduced[i][k][j];remove(&mut reduced,u);
+        for (i,t) in best.plan.iter().enumerate(){for &u in t[1..].iter().flatten(){
+            let mut reduced=best.plan.clone();remove(&mut reduced,u);
             for here in m.slots(&mut reduced,v).into_iter().filter(|s|s.i==i){
             let mut plan=reduced.clone();here.put(&mut plan,v);
             for s in m.slots(&mut plan,u){
@@ -93,7 +104,7 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
                 let x=finish(m,q,p,inside);let gain=value(m,q,&x);
                 if gain>score+EPS {score=gain;next=Some(x);}
             }}
-        }
+        }}
     }
     next.unwrap_or(best)
 }
