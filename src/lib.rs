@@ -235,14 +235,13 @@ impl Rng {
 fn total(routes:&Routes,d:&Dist)->i32 {
     routes.iter().map(|r| (0..=r.len()).map(|k|{let (a,b)=edge(r,k); d[a][b]}).sum::<i32>()).sum()
 }
-fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng)->bool {
+fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng,neighbors:&[Vec<usize>])->bool {
     let center=1+rng.pick(d.len()-1);
-    let mut ids:Vec<_>=(1..d.len()).collect();
-    ids.sort_unstable_by_key(|&i|d[center][i]);
+    let mut ids=Vec::new();
     if rng.pick(3)==0 {
         let chosen=routes.iter().find(|r|r.contains(&center)).unwrap();
         ids.clone_from(chosen);
-    } else {ids.truncate(5+rng.pick(24));}
+    } else {let list=&neighbors[center];ids.extend_from_slice(&list[..(5+rng.pick(24)).min(list.len())]);}
     let mut gone=vec![false;d.len()]; for &v in &ids {gone[v]=true;}
     for r in routes.iter_mut(){r.retain(|&v|!gone[v]);}
     routes.retain(|r|!r.is_empty());
@@ -265,11 +264,13 @@ fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng)->bo
 pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut s = Search::new(budget);
     let d = distances(p);
+    let mut neighbors=vec![Vec::new();d.len()];
     let mut nearby=vec![vec![false;d.len()];d.len()];
     for (i,row) in d.iter().enumerate().skip(1){
         let mut list:Vec<_>=(1..d.len()).collect();
         list.sort_unstable_by_key(|&v|row[v]);
         for &v in list.iter().take(20){nearby[i][v]=true;nearby[v][i]=true;}
+        list.truncate(28); neighbors[i]=list;
     }
     let mut routes = construct(p, &d, &mut s);
     descent(&mut routes,p,&d,&mut s,&[],&nearby);
@@ -277,7 +278,7 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     while !s.done() && d.len()>=3 {
         let previous=s.moves;
         let mut trial=routes.clone();
-        if !perturb(&mut trial,p,&d,&mut s,&mut rng){break;}
+        if !perturb(&mut trial,p,&d,&mut s,&mut rng,&neighbors){break;}
         descent(&mut trial,p,&d,&mut s,&routes,&nearby);
         let value=total(&trial,&d);
         if value<=best {routes=trial;best=value;}
