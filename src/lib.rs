@@ -1,3 +1,4 @@
+//! Single-threaded CVRP solver. Routes contain customer IDs; depot 0 is implicit.
 use std::time::{Duration, Instant};
 
 pub struct Problem {
@@ -130,217 +131,439 @@ fn two_opt(r: &mut [usize], d: &Dist, s: &mut Search) {
     }
 }
 
-fn load(r:&[usize],p:&Problem)->i32 { r.iter().map(|&v|p.demand[v]).sum() }
-fn insert_cost(r:&[usize],i:usize,v:usize,d:&Dist)->i32 {
-    let (a,b)=edge(r,i); d[a][v]+d[v][b]-d[a][b]
+fn load(r: &[usize], p: &Problem) -> i32 {
+    r.iter().map(|&v| p.demand[v]).sum()
 }
-fn remove_cost(r:&[usize],i:usize,d:&Dist)->i32 {
-    let (a,v)=edge(r,i); let b=edge(r,i+1).1;
-    d[a][b]-d[a][v]-d[v][b]
+fn insert_cost(r: &[usize], i: usize, v: usize, d: &Dist) -> i32 {
+    let (a, b) = edge(r, i);
+    d[a][v] + d[v][b] - d[a][b]
 }
-fn replace(r:&[usize],i:usize,v:usize,d:&Dist)->i32 {
-    let (l,u)=edge(r,i); let h=edge(r,i+1).1;
-    d[l][v]+d[v][h]-d[l][u]-d[u][h]
+fn remove_cost(r: &[usize], i: usize, d: &Dist) -> i32 {
+    let (a, v) = edge(r, i);
+    let b = edge(r, i + 1).1;
+    d[a][b] - d[a][v] - d[v][b]
 }
-fn reinsert(r:&[usize],i:usize,v:usize,d:&Dist)->(i32,usize){
-    let mut best=(replace(r,i,v,d),i);
-    let base=remove_cost(r,i,d);
-    for k in 0..=r.len(){if k!=i && k!=i+1 {best=best.min((base+insert_cost(r,k,v,d),k-usize::from(k>i)));}}
+fn replace(r: &[usize], i: usize, v: usize, d: &Dist) -> i32 {
+    let (l, u) = edge(r, i);
+    let h = edge(r, i + 1).1;
+    d[l][v] + d[v][h] - d[l][u] - d[u][h]
+}
+fn reinsert(r: &[usize], i: usize, v: usize, d: &Dist) -> (i32, usize) {
+    let mut best = (replace(r, i, v, d), i);
+    let base = remove_cost(r, i, d);
+    for k in 0..=r.len() {
+        if k != i && k != i + 1 {
+            best = best.min((base + insert_cost(r, k, v, d), k - usize::from(k > i)));
+        }
+    }
     best
 }
-fn cheapest(r:&[usize],v:usize,d:&Dist)->(i32,usize){
-    (0..=r.len()).map(|k|(insert_cost(r,k,v,d),k)).min().unwrap()
+fn cheapest(r: &[usize], v: usize, d: &Dist) -> (i32, usize) {
+    (0..=r.len())
+        .map(|k| (insert_cost(r, k, v, d), k))
+        .min()
+        .unwrap()
 }
-fn cached(r:&[usize],i:usize,v:usize,d:&Dist,(cost,k):(i32,usize))->i32{
-    if k==i || k==i+1 {reinsert(r,i,v,d).0}
-    else {replace(r,i,v,d).min(remove_cost(r,i,d)+cost)}
+// A removal destroys just two edges. When the cheapest edge survives,
+// it competes only with the new edge created across the gap.
+fn cached(r: &[usize], i: usize, v: usize, d: &Dist, (cost, k): (i32, usize)) -> i32 {
+    if k == i || k == i + 1 {
+        reinsert(r, i, v, d).0
+    } else {
+        replace(r, i, v, d).min(remove_cost(r, i, d) + cost)
+    }
 }
-fn cross(a:&[usize],i:usize,b:&[usize],j:usize,d:&Dist)->i32 {
-    let (u,v)=edge(a,i);let (x,y)=edge(b,j);d[u][y]+d[x][v]-d[u][v]-d[x][y]
+fn cross(a: &[usize], i: usize, b: &[usize], j: usize, d: &Dist) -> i32 {
+    let (u, v) = edge(a, i);
+    let (x, y) = edge(b, j);
+    d[u][y] + d[x][v] - d[u][v] - d[x][y]
 }
-fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search,both:bool)->bool {
-    let spare=p.capacity-load(b,p);
-    let mut best=(0,0,0);
-    for (i,&v) in a.iter().enumerate() {
-        if p.demand[v]>spare {continue;}
-        let base=remove_cost(a,i,d);
+fn improve(
+    a: &mut Vec<usize>,
+    b: &mut Vec<usize>,
+    p: &Problem,
+    d: &Dist,
+    s: &mut Search,
+    both: bool,
+) -> bool {
+    let spare = p.capacity - load(b, p);
+    let mut best = (0, 0, 0);
+    for (i, &v) in a.iter().enumerate() {
+        if p.demand[v] > spare {
+            continue;
+        }
+        let base = remove_cost(a, i, d);
         for j in 0..=b.len() {
-            if !s.tick(){return false;}
-            best=best.min((base+insert_cost(b,j,v,d),i,j));
+            if !s.tick() {
+                return false;
+            }
+            best = best.min((base + insert_cost(b, j, v, d), i, j));
         }
     }
     if !both {
-        if best.0>=0 {return false;}
-        b.insert(best.2,a.remove(best.1)); return true;
-    }
-    let room=p.capacity-load(a,p);
-    let mut swap=(0,0,0);
-    let mut incoming=vec![None;b.len()];
-    for (i,&u) in a.iter().enumerate(){let mut outgoing=None;for (j,&v) in b.iter().enumerate(){
-        if !s.tick(){return false;}
-        let diff=p.demand[u]-p.demand[v];
-        if diff<=spare && -diff<=room {let x=*incoming[j].get_or_insert_with(||cheapest(a,v,d));let y=*outgoing.get_or_insert_with(||cheapest(b,u,d));
-            swap=swap.min((cached(a,i,v,d,x)+cached(b,j,u,d,y),i,j));}
-    }}
-    let mut tail=(0,0,0);
-    let mut qa=p.capacity-room;
-    for i in 0..=a.len(){
-        let mut qb=p.capacity-spare;
-        for j in 0..=b.len(){
-            if !s.tick(){return false;}
-            if qa-qb<=spare && qb-qa<=room {tail=tail.min((cross(a,i,b,j,d),i,j));}
-            if let Some(&v)=b.get(j){qb-=p.demand[v];}
+        if best.0 >= 0 {
+            return false;
         }
-        if let Some(&u)=a.get(i){qa-=p.demand[u];}
+        b.insert(best.2, a.remove(best.1));
+        return true;
     }
-    if tail.0<best.0.min(swap.0){let x=a.split_off(tail.1);a.extend(b.split_off(tail.2));b.extend(x);return true;}
-    if swap.0<best.0 {let (u,v)=(a[swap.1],b[swap.2]);let ia=reinsert(a,swap.1,v,d).1;let ib=reinsert(b,swap.2,u,d).1;
-        a.remove(swap.1);b.remove(swap.2);a.insert(ia,v);b.insert(ib,u);return true;}
-    if best.0>=0 {return false;}
-    b.insert(best.2,a.remove(best.1));
+    let room = p.capacity - load(a, p);
+    let mut swap = (0, 0, 0);
+    let mut incoming = vec![None; b.len()];
+    for (i, &u) in a.iter().enumerate() {
+        let mut outgoing = None;
+        for (j, &v) in b.iter().enumerate() {
+            if !s.tick() {
+                return false;
+            }
+            let diff = p.demand[u] - p.demand[v];
+            if diff <= spare && -diff <= room {
+                let x = *incoming[j].get_or_insert_with(|| cheapest(a, v, d));
+                let y = *outgoing.get_or_insert_with(|| cheapest(b, u, d));
+                swap = swap.min((cached(a, i, v, d, x) + cached(b, j, u, d, y), i, j));
+            }
+        }
+    }
+    let mut tail = (0, 0, 0);
+    let mut qa = p.capacity - room;
+    for i in 0..=a.len() {
+        let mut qb = p.capacity - spare;
+        for j in 0..=b.len() {
+            if !s.tick() {
+                return false;
+            }
+            if qa - qb <= spare && qb - qa <= room {
+                tail = tail.min((cross(a, i, b, j, d), i, j));
+            }
+            if let Some(&v) = b.get(j) {
+                qb -= p.demand[v];
+            }
+        }
+        if let Some(&u) = a.get(i) {
+            qa -= p.demand[u];
+        }
+    }
+    if tail.0 < best.0.min(swap.0) {
+        let x = a.split_off(tail.1);
+        a.extend(b.split_off(tail.2));
+        b.extend(x);
+        return true;
+    }
+    if swap.0 < best.0 {
+        let (u, v) = (a[swap.1], b[swap.2]);
+        let ia = reinsert(a, swap.1, v, d).1;
+        let ib = reinsert(b, swap.2, u, d).1;
+        a.remove(swap.1);
+        b.remove(swap.2);
+        a.insert(ia, v);
+        b.insert(ib, u);
+        return true;
+    }
+    if best.0 >= 0 {
+        return false;
+    }
+    b.insert(best.2, a.remove(best.1));
     true
 }
-fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,prior:&[Vec<usize>],nearby:&[Vec<bool>]) {
-    let mut active=Vec::with_capacity(routes.len());
-    for r in routes.iter_mut(){
-        let changed=!prior.contains(r);
-        if changed {two_opt(r,d,s);}
+fn descent(
+    routes: &mut Routes,
+    p: &Problem,
+    d: &Dist,
+    s: &mut Search,
+    prior: &[Vec<usize>],
+    nearby: &[Vec<bool>],
+) {
+    let mut active = Vec::with_capacity(routes.len());
+    for r in routes.iter_mut() {
+        let changed = !prior.contains(r);
+        if changed {
+            two_opt(r, d, s);
+        }
         active.push(changed);
     }
-    let n=routes.len();
-    let mut dirty=vec![false;n*n];
-    for (i,&changed) in active.iter().enumerate(){if changed {
-        dirty[i*n..(i+1)*n].fill(true);
-        for j in 0..n {dirty[j*n+i]=true;}
-    }}
-    let mut changed=true;
+    let n = routes.len();
+    let mut dirty = vec![false; n * n];
+    for (i, &changed) in active.iter().enumerate() {
+        if changed {
+            dirty[i * n..(i + 1) * n].fill(true);
+            for j in 0..n {
+                dirty[j * n + i] = true;
+            }
+        }
+    }
+    let mut changed = true;
     while changed && !s.done() {
-        changed=false;
-        for i in 0..routes.len(){
-            for j in 0..routes.len(){
-                if i==j || !dirty[i*n+j] {continue;}
-                dirty[i*n+j]=false;
-                let (left,right)=routes.split_at_mut(i.max(j));
-                let (a,b)=if i<j {(&mut left[i],&mut right[0])} else {(&mut right[0],&mut left[j])};
-                if !prior.is_empty() && !a.iter().any(|&u|b.iter().any(|&v|nearby[u][v])) {continue;}
-                if improve(a,b,p,d,s,dirty[j*n+i]) {
-                    for k in 0..n {dirty[i*n+k]=true;dirty[j*n+k]=true;dirty[k*n+i]=true;dirty[k*n+j]=true;}
-                    two_opt(a,d,s); two_opt(b,d,s); changed=true;
+        changed = false;
+        for i in 0..routes.len() {
+            for j in 0..routes.len() {
+                if i == j || !dirty[i * n + j] {
+                    continue;
+                }
+                dirty[i * n + j] = false;
+                let (left, right) = routes.split_at_mut(i.max(j));
+                let (a, b) = if i < j {
+                    (&mut left[i], &mut right[0])
+                } else {
+                    (&mut right[0], &mut left[j])
+                };
+                if !prior.is_empty() && !a.iter().any(|&u| b.iter().any(|&v| nearby[u][v])) {
+                    continue;
+                }
+                if improve(a, b, p, d, s, dirty[j * n + i]) {
+                    for k in 0..n {
+                        dirty[i * n + k] = true;
+                        dirty[j * n + k] = true;
+                        dirty[k * n + i] = true;
+                        dirty[k * n + j] = true;
+                    }
+                    two_opt(a, d, s);
+                    two_opt(b, d, s);
+                    changed = true;
                 }
             }
         }
     }
-    routes.retain(|r|!r.is_empty());
+    routes.retain(|r| !r.is_empty());
 }
 struct Rng(u64);
 impl Rng {
-    fn pick(&mut self,n:usize)->usize {
-        self.0 ^= self.0<<13; self.0 ^= self.0>>7; self.0 ^= self.0<<17;
-        (self.0 as usize)%n
+    fn pick(&mut self, n: usize) -> usize {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        (self.0 as usize) % n
     }
 }
-fn total(routes:&Routes,d:&Dist)->i32 {
-    routes.iter().map(|r| (0..=r.len()).map(|k|{let (a,b)=edge(r,k); d[a][b]}).sum::<i32>()).sum()
+fn total(routes: &Routes, d: &Dist) -> i32 {
+    routes
+        .iter()
+        .map(|r| {
+            (0..=r.len())
+                .map(|k| {
+                    let (a, b) = edge(r, k);
+                    d[a][b]
+                })
+                .sum::<i32>()
+        })
+        .sum()
 }
-fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng,neighbors:&[Vec<usize>])->bool {
-    let center=1+rng.pick(d.len()-1);
-    let mut ids=Vec::new();
-    if rng.pick(3)==0 {
-        let chosen=routes.iter().find(|r|r.contains(&center)).unwrap();
+fn perturb(
+    routes: &mut Routes,
+    p: &Problem,
+    d: &Dist,
+    s: &mut Search,
+    rng: &mut Rng,
+    neighbors: &[Vec<usize>],
+) -> bool {
+    let center = 1 + rng.pick(d.len() - 1);
+    let mut ids = Vec::new();
+    if rng.pick(3) == 0 {
+        let chosen = routes.iter().find(|r| r.contains(&center)).unwrap();
         ids.clone_from(chosen);
-    } else {let list=&neighbors[center];ids.extend_from_slice(&list[..(5+rng.pick(24)).min(list.len())]);}
-    let mut gone=vec![false;d.len()]; for &v in &ids {gone[v]=true;}
-    for r in routes.iter_mut(){r.retain(|&v|!gone[v]);}
-    routes.retain(|r|!r.is_empty());
-    let mut loads:Vec<_>=routes.iter().map(|r|load(r,p)).collect();
-    let heavy=rng.pick(4)==0;
-    if heavy {ids.sort_unstable_by_key(|&v|p.demand[v]);}
-    while !ids.is_empty(){
-        let k=if heavy {ids.len()-1}else{rng.pick(ids.len())}; let v=ids.swap_remove(k);
-        let mut best=(2*d[0][v],routes.len(),0);
-        for (i,r) in routes.iter().enumerate(){
-            if loads[i]+p.demand[v]>p.capacity {continue;}
-            for j in 0..=r.len(){if !s.tick(){return false;}best=best.min((insert_cost(r,j,v,d),i,j));}
+    } else {
+        let list = &neighbors[center];
+        ids.extend_from_slice(&list[..(5 + rng.pick(24)).min(list.len())]);
+    }
+    let mut gone = vec![false; d.len()];
+    for &v in &ids {
+        gone[v] = true;
+    }
+    for r in routes.iter_mut() {
+        r.retain(|&v| !gone[v]);
+    }
+    routes.retain(|r| !r.is_empty());
+    let mut loads: Vec<_> = routes.iter().map(|r| load(r, p)).collect();
+    let heavy = rng.pick(4) == 0;
+    if heavy {
+        ids.sort_unstable_by_key(|&v| p.demand[v]);
+    }
+    while !ids.is_empty() {
+        let k = if heavy {
+            ids.len() - 1
+        } else {
+            rng.pick(ids.len())
+        };
+        let v = ids.swap_remove(k);
+        let mut best = (2 * d[0][v], routes.len(), 0);
+        for (i, r) in routes.iter().enumerate() {
+            if loads[i] + p.demand[v] > p.capacity {
+                continue;
+            }
+            for j in 0..=r.len() {
+                if !s.tick() {
+                    return false;
+                }
+                best = best.min((insert_cost(r, j, v, d), i, j));
+            }
         }
-        let (_,i,j)=best;
-        if i==routes.len(){routes.push(vec![]);loads.push(0);}
-        routes[i].insert(j,v);loads[i]+=p.demand[v];
+        let (_, i, j) = best;
+        if i == routes.len() {
+            routes.push(vec![]);
+            loads.push(0);
+        }
+        routes[i].insert(j, v);
+        loads[i] += p.demand[v];
     }
     true
 }
 // A customer is ejected from each of three routes and inserted at the next vacancy.
-fn cycles(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,near:&[Vec<bool>]){
-    let n=d.len();let mut pos=vec![(0,0);n];
-    let mut adj=vec![vec![];n];let mut costs=vec![vec![None;n];n];
-    for (i,r) in routes.iter().enumerate(){for (k,&v) in r.iter().enumerate(){pos[v]=(i,k);}}
-    for (i,r) in routes.iter().enumerate(){
-        let room=p.capacity-load(r,p);
-        for (k,&v) in r.iter().enumerate(){for u in 1..n{
-            if pos[u].0==i || !near[u][v] || p.demand[u]-p.demand[v]>room {continue;}
-            if !s.tick(){return;}
-            adj[u].push(v);costs[u][v]=Some(replace(r,k,u,d));
-        }}
+fn cycles(routes: &mut Routes, p: &Problem, d: &Dist, s: &mut Search, near: &[Vec<bool>]) {
+    let n = d.len();
+    let mut pos = vec![(0, 0); n];
+    let mut adj = vec![vec![]; n];
+    let mut costs = vec![i32::MAX; n * n];
+    for (i, r) in routes.iter().enumerate() {
+        for (k, &v) in r.iter().enumerate() {
+            pos[v] = (i, k);
+        }
     }
-    let mut best=(0,0,0,0);
-    for u in 1..n {for &v in &adj[u]{for &w in &adj[v]{
-        if !s.tick(){return;}
-        if let Some(z)=costs[w][u]{best=best.min((z+costs[u][v].unwrap()+costs[v][w].unwrap(),u,v,w));}
-    }}}
-    let (delta,u,v,w)=best;if delta<0 {
-        for (x,y) in [(u,v),(v,w),(w,u)]{let (i,k)=pos[y];routes[i][k]=x;}
+    for (i, r) in routes.iter().enumerate() {
+        let room = p.capacity - load(r, p);
+        for (k, &v) in r.iter().enumerate() {
+            for u in 1..n {
+                if pos[u].0 == i || !near[u][v] || p.demand[u] - p.demand[v] > room {
+                    continue;
+                }
+                if !s.tick() {
+                    return;
+                }
+                adj[u].push(v);
+                costs[u * n + v] = replace(r, k, u, d);
+            }
+        }
+    }
+    let mut best = (0, 0, 0, 0);
+    for u in 1..n {
+        for &v in &adj[u] {
+            for &w in &adj[v] {
+                if !s.tick() {
+                    return;
+                }
+                if costs[w * n + u] != i32::MAX {
+                    best = best.min((
+                        costs[w * n + u] + costs[u * n + v] + costs[v * n + w],
+                        u,
+                        v,
+                        w,
+                    ));
+                }
+            }
+        }
+    }
+    let (delta, u, v, w) = best;
+    if delta < 0 {
+        for (x, y) in [(u, v), (v, w), (w, u)] {
+            let (i, k) = pos[y];
+            routes[i][k] = x;
+        }
     }
 }
 pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut s = Search::new(budget);
     let d = distances(p);
-    let mut neighbors=vec![Vec::new();d.len()];
-    let mut nearby=vec![vec![false;d.len()];d.len()];
-    for (i,row) in d.iter().enumerate().skip(1){
-        let mut list:Vec<_>=(1..d.len()).collect();
-        list.sort_unstable_by_key(|&v|row[v]);
-        for &v in list.iter().take(20){nearby[i][v]=true;nearby[v][i]=true;}
-        list.truncate(28); neighbors[i]=list;
+    let mut neighbors = vec![Vec::new(); d.len()];
+    let mut nearby = vec![vec![false; d.len()]; d.len()];
+    for (i, row) in d.iter().enumerate().skip(1) {
+        let mut list: Vec<_> = (1..d.len()).collect();
+        list.sort_unstable_by_key(|&v| row[v]);
+        for &v in list.iter().take(20) {
+            nearby[i][v] = true;
+            nearby[v][i] = true;
+        }
+        list.truncate(28);
+        neighbors[i] = list;
     }
     let mut routes = construct(p, &d, &mut s);
-    descent(&mut routes,p,&d,&mut s,&[],&nearby);
-    let mut rng=Rng(seed.max(1)); let mut best=total(&routes,&d);
-    let finish=s.until;s.until=finish.map(|t|t-Duration::from_millis(3));
-    let limit=s.limit;if d.len()>4{s.limit-=limit/300;}
-    while !s.done() && d.len()>=3 {
-        let previous=s.moves;
-        let mut trial=routes.clone();
-        if !perturb(&mut trial,p,&d,&mut s,&mut rng,&neighbors){break;}
-        descent(&mut trial,p,&d,&mut s,&routes,&nearby);
-        let value=total(&trial,&d);
-        if value<=best {routes=trial;best=value;}
-        if previous==s.moves && !s.tick() {break;}
+    descent(&mut routes, p, &d, &mut s, &[], &nearby);
+    let mut rng = Rng(seed.max(1));
+    let mut best = total(&routes, &d);
+    let finish = s.until;
+    s.until = finish.map(|t| t - Duration::from_millis(3));
+    let limit = s.limit;
+    if d.len() > 4 {
+        s.limit -= limit / 300;
     }
-    s.until=finish;s.limit=limit;
-    cycles(&mut routes,p,&d,&mut s,&nearby);
+    while !s.done() && d.len() >= 3 {
+        let previous = s.moves;
+        let mut trial = routes.clone();
+        if !perturb(&mut trial, p, &d, &mut s, &mut rng, &neighbors) {
+            break;
+        }
+        descent(&mut trial, p, &d, &mut s, &routes, &nearby);
+        let value = total(&trial, &d);
+        if value <= best {
+            routes = trial;
+            best = value;
+        }
+        if previous == s.moves && !s.tick() {
+            break;
+        }
+    }
+    s.until = finish;
+    s.limit = limit;
+    cycles(&mut routes, p, &d, &mut s, &nearby);
     (routes, s.moves)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn cost(r:&[usize],d:&Dist)->i32 {(0..=r.len()).map(|k| {let (a,b)=edge(r,k);d[a][b]}).sum()}
-    #[test]
-    fn deltas(){
-        let p=Problem{capacity:10,demand:vec![0,1,2,3,2,1],xy:vec![(0,0),(4,1),(7,3),(0,7),(3,2),(1,8)]};
-        let d=distances(&p); let a=vec![1,2,3]; let b=vec![4,5];
-        for i in 0..a.len(){for j in 0..=b.len(){
-            let (mut l,mut h)=(a.clone(),b.clone()); let t=l.split_off(i); l.extend(h.split_off(j));h.extend(t);
-            assert_eq!(cost(&l,&d)+cost(&h,&d)-cost(&a,&d)-cost(&b,&d),cross(&a,i,&b,j,&d));
-            if j<b.len(){let (diff,pos)=reinsert(&a,i,b[j],&d);assert_eq!(diff,cached(&a,i,b[j],&d,cheapest(&a,b[j],&d)));let mut q=a.clone();q.remove(i);q.insert(pos,b[j]);assert_eq!(cost(&q,&d)-cost(&a,&d),diff);
-            let mut z=a.clone(); z[i]=b[j]; assert_eq!(cost(&z,&d)-cost(&a,&d),replace(&a,i,b[j],&d));}
-            let (mut x,mut y)=(a.clone(),b.clone()); y.insert(j,x.remove(i));
-            assert_eq!(cost(&x,&d)+cost(&y,&d)-cost(&a,&d)-cost(&b,&d),remove_cost(&a,i,&d)+insert_cost(&b,j,a[i],&d));
-        }}
+    fn cost(r: &[usize], d: &Dist) -> i32 {
+        (0..=r.len())
+            .map(|k| {
+                let (a, b) = edge(r, k);
+                d[a][b]
+            })
+            .sum()
     }
     #[test]
-    fn singleton_replay(){
-        let p=Problem{capacity:1,demand:vec![0,1,1],xy:vec![(0,0),(4,1),(7,3)]};
-        assert_eq!(solve(&p,7,Budget::Moves(512)).1,512);
+    fn deltas() {
+        let p = Problem {
+            capacity: 10,
+            demand: vec![0, 1, 2, 3, 2, 1],
+            xy: vec![(0, 0), (4, 1), (7, 3), (0, 7), (3, 2), (1, 8)],
+        };
+        let d = distances(&p);
+        let a = vec![1, 2, 3];
+        let b = vec![4, 5];
+        for i in 0..a.len() {
+            for j in 0..=b.len() {
+                let (mut l, mut h) = (a.clone(), b.clone());
+                let t = l.split_off(i);
+                l.extend(h.split_off(j));
+                h.extend(t);
+                assert_eq!(
+                    cost(&l, &d) + cost(&h, &d) - cost(&a, &d) - cost(&b, &d),
+                    cross(&a, i, &b, j, &d)
+                );
+                if j < b.len() {
+                    let (diff, pos) = reinsert(&a, i, b[j], &d);
+                    assert_eq!(diff, cached(&a, i, b[j], &d, cheapest(&a, b[j], &d)));
+                    let mut q = a.clone();
+                    q.remove(i);
+                    q.insert(pos, b[j]);
+                    assert_eq!(cost(&q, &d) - cost(&a, &d), diff);
+                    let mut z = a.clone();
+                    z[i] = b[j];
+                    assert_eq!(cost(&z, &d) - cost(&a, &d), replace(&a, i, b[j], &d));
+                }
+                let (mut x, mut y) = (a.clone(), b.clone());
+                y.insert(j, x.remove(i));
+                assert_eq!(
+                    cost(&x, &d) + cost(&y, &d) - cost(&a, &d) - cost(&b, &d),
+                    remove_cost(&a, i, &d) + insert_cost(&b, j, a[i], &d)
+                );
+            }
+        }
+    }
+    #[test]
+    fn singleton_replay() {
+        let p = Problem {
+            capacity: 1,
+            demand: vec![0, 1, 1],
+            xy: vec![(0, 0), (4, 1), (7, 3)],
+        };
+        assert_eq!(solve(&p, 7, Budget::Moves(512)).1, 512);
     }
     #[test]
     fn replay() {
@@ -349,7 +572,7 @@ mod tests {
             demand: vec![0, 1, 2, 3],
             xy: vec![(0, 0), (1, 1), (2, 0), (3, 2)],
         };
-        for n in [0, 1, 2, 10] {
+        for n in [0, 1, 2, 10, 10000] {
             let run = || solve(&p, 42, Budget::Moves(n));
             let (r, m) = run();
             assert_eq!(run(), (r.clone(), m));
