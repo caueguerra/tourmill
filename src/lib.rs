@@ -263,13 +263,14 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut routes = construct(p, &d, &mut s);
     descent(&mut routes,p,&d,&mut s,&[],&nearby);
     let mut rng=Rng(seed.max(1)); let mut best=total(&routes,&d);
-    for _ in 0..512 {
-        if s.done() || d.len()<3 {break;}
+    while !s.done() && d.len()>=3 {
+        let previous=s.moves;
         let mut trial=routes.clone();
         if !perturb(&mut trial,p,&d,&mut s,&mut rng){break;}
         descent(&mut trial,p,&d,&mut s,&routes,&nearby);
         let value=total(&trial,&d);
         if value<=best {routes=trial;best=value;}
+        if previous==s.moves {break;}
     }
     (routes, s.moves)
 }
