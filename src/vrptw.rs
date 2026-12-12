@@ -191,6 +191,39 @@ fn rescue(m: &Model, s: &mut Search, mut plan: Plan, mut left: Route) -> Option<
     }
     Some(plan)
 }
+// Regret is measured across trucks, not neighboring positions on one truck.
+fn repair(m:&Model,s:&mut Search,plan:&mut Plan,mut left:Route)->bool {
+    let mut labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
+    while !left.is_empty(){
+        let mut pick=(f64::INFINITY,0,0,0);
+        for (k,&v) in left.iter().enumerate(){
+            let mut best=(f64::INFINITY,0,0);let mut second=f64::INFINITY;
+            for (j,r) in plan.iter().enumerate(){
+                let mut slot=(f64::INFINITY,0);
+                for i in 0..=r.len(){
+                    if !s.tick(){return false;}
+                    if let Some((c,_))=m.insert(r,&labels[j],v,i){if c<slot.0{slot=(c,i);}}
+                }
+                if slot.0<best.0 {second=best.0;best=(slot.0,j,slot.1);} else {second=second.min(slot.0);}
+            }
+            if !best.0.is_finite(){return false;}
+            let priority=best.0-second.min(1e6);
+            if priority<pick.0{pick=(priority,k,best.1,best.2);}
+        }
+        let (_,k,j,i)=pick;plan[j].insert(i,left.swap_remove(k));labels[j]=m.labels(&plan[j]);
+    }
+    true
+}
+fn reduce(m:&Model,s:&mut Search,plan:&mut Plan){
+    'again: while plan.len()>1 && !s.done(){
+        let mut order:Vec<_>=(0..plan.len()).collect();order.sort_by_key(|&i|plan[i].len());
+        for i in order {
+            let mut trial=plan.clone();let left=trial.remove(i);
+            if repair(m,s,&mut trial,left){*plan=trial;continue 'again;}
+        }
+        break;
+    }
+}
 pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     let start = Instant::now();
     let mut s = Search {
@@ -198,8 +231,9 @@ pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
         moves: 0,
     };
     let m = Model::new(p);
-    let routes = (0..3).find_map(|policy| construct(&m, &mut s, policy))?;
+    let mut routes = (0..3).find_map(|policy| construct(&m, &mut s, policy))?;
     let first = start.elapsed();
+    reduce(&m,&mut s,&mut routes);
     Some(Report {
         routes,
         first,
