@@ -1,5 +1,6 @@
 //! Solomon VRPTW. Each route stores only customers; depot 0 is implicit.
 mod squeeze;
+mod warp;
 use std::time::{Duration, Instant};
 
 const EPS: f64 = 1e-9;
@@ -586,29 +587,51 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     relocate(&m, &mut s, &mut routes);
     // Repair the detours from successful eliminations on the new fleet.
     for _ in 0..128 {
-        if s.done() {break;}
-        let mut t=routes.clone();
-        if !ruin(&m,&mut s,&mut rng,&mut t) {continue;}
-        relocate(&m,&mut s,&mut t);tails(&m,&mut s,&mut t);
-        if better(&m,&t,&routes){routes=t;}
+        if s.done() {
+            break;
+        }
+        let mut t = routes.clone();
+        if !ruin(&m, &mut s, &mut rng, &mut t) {
+            continue;
+        }
+        relocate(&m, &mut s, &mut t);
+        tails(&m, &mut s, &mut t);
+        if better(&m, &t, &routes) {
+            routes = t;
+        }
     }
     // Escape a frozen assignment by moving one feasible stop at a time,
     // including uphill moves. Only a fully consolidated branch can return.
     for _ in 0..3 {
-        if s.done() {break;}
-        let mut t=routes.clone();
+        if s.done() {
+            break;
+        }
+        let mut t = routes.clone();
         for _ in 0..40 {
-            let i=rng.pick(t.len());let j=rng.pick(t.len());
-            if i==j || t[i].len()==1 {continue;}
-            let k=rng.pick(t[i].len());let v=t[i][k];let l=m.labels(&t[j]);
-            if let Some(pos)=(0..=t[j].len()).find(|&h|m.insert(&t[j],&l,v,h).is_some()) {
-                t[i].remove(k);t[j].insert(pos,v);
+            let i = rng.pick(t.len());
+            let j = rng.pick(t.len());
+            if i == j || t[i].len() == 1 {
+                continue;
+            }
+            let k = rng.pick(t[i].len());
+            let v = t[i][k];
+            let l = m.labels(&t[j]);
+            if let Some(pos) = (0..=t[j].len()).find(|&h| m.insert(&t[j], &l, v, h).is_some()) {
+                t[i].remove(k);
+                t[j].insert(pos, v);
             }
         }
-        squeeze::squeeze(&m,&mut s,&mut rng,&mut t,150);
-        tails(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);
-        if better(&m,&t,&routes){routes=t;}
+        squeeze::squeeze(&m, &mut s, &mut rng, &mut t, 150);
+        tails(&m, &mut s, &mut t);
+        relocate(&m, &mut s, &mut t);
+        if better(&m, &t, &routes) {
+            routes = t;
+        }
     }
+    warp::search(&m, &mut s, &mut rng, &mut routes);
+    relocate(&m, &mut s, &mut routes);
+    tails(&m, &mut s, &mut routes);
+    swap_star(&m, &mut s, &mut routes);
     Some(Report {
         routes,
         first,

@@ -18,14 +18,23 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
         let mut left = plan.remove(order[attempt % order.len()]);
         let mut last = usize::MAX;
         for step in 0..steps {
-            if step>0 && step%8==0 {
+            if step > 0 && step % 8 == 0 {
                 // Change the assignment graph without abandoning a nearly complete repair.
                 for _ in 0..12 {
-                    let a=rng.pick(plan.len());let b=rng.pick(plan.len());
-                    if a==b || plan[a].len()<2 {continue;}
-                    let k=rng.pick(plan[a].len());let v=plan[a][k];let l=m.labels(&plan[b]);
-                    if let Some(i)=(0..=plan[b].len()).find(|&i|m.insert(&plan[b],&l,v,i).is_some()) {
-                        plan[a].remove(k);plan[b].insert(i,v);break;
+                    let a = rng.pick(plan.len());
+                    let b = rng.pick(plan.len());
+                    if a == b || plan[a].len() < 2 {
+                        continue;
+                    }
+                    let k = rng.pick(plan[a].len());
+                    let v = plan[a][k];
+                    let l = m.labels(&plan[b]);
+                    if let Some(i) =
+                        (0..=plan[b].len()).find(|&i| m.insert(&plan[b], &l, v, i).is_some())
+                    {
+                        plan[a].remove(k);
+                        plan[b].insert(i, v);
+                        break;
                     }
                 }
             }
