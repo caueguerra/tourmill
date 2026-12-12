@@ -220,7 +220,12 @@ fn improve(
     let room = p.capacity - load(a, p);
     let mut swap = (0, 0, 0);
     let mut incoming = vec![None; b.len()];
+    let mut evict = [0i32; 64];
+    if b.len() <= evict.len() {
+        for (j,slot) in evict.iter_mut().take(b.len()).enumerate() { *slot=remove_cost(b,j,d); }
+    }
     for (i, &u) in a.iter().enumerate() {
+        let removal=remove_cost(a,i,d);
         let mut outgoing = None;
         for (j, &v) in b.iter().enumerate() {
             if !s.tick() {
@@ -229,6 +234,11 @@ fn improve(
             let diff = p.demand[u] - p.demand[v];
             if diff <= spare && -diff <= room {
                 let x = *incoming[j].get_or_insert_with(|| cheapest(a, v, d));
+                if b.len()<=evict.len() {
+                    // Any missed improvement must involve a new gap edge.
+                    let bound=replace(a,i,v,d).min(removal+x.0)+evict[j]-1;
+                    if bound>=swap.0.min(best.0) {continue;}
+                }
                 let y = *outgoing.get_or_insert_with(|| cheapest(b, u, d));
                 swap = swap.min((cached(a, i, v, d, x) + cached(b, j, u, d, y), i, j));
             }
