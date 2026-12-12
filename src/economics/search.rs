@@ -221,15 +221,17 @@ pub(super) fn choose(m: &Model, q: &Market, seed: u64) -> Answer {
                 for s in m.slots(&mut reduced, u) {
                     let mut p = reduced.clone();
                     s.put(&mut p, u);
-                    p[s.i][s.k].insert(s.j + 1, v);
-                    if m.route(s.i, &p[s.i]).is_none() {
-                        continue;
-                    }
-                    let x = finish(m, q, p, best.internal.clone());
-                    let score = value(m, q, &x);
-                    if score > gain + EPS {
-                        gain = score;
-                        winner = Some(x);
+                    for pos in s.j + 1..=p[s.i][s.k].len() {
+                        p[s.i][s.k].insert(pos, v);
+                        if m.route(s.i, &p[s.i]).is_some() {
+                            let x = finish(m, q, p.clone(), best.internal.clone());
+                            let score = value(m, q, &x);
+                            if score > gain + EPS {
+                                gain = score;
+                                winner = Some(x);
+                            }
+                        }
+                        p[s.i][s.k].remove(pos);
                     }
                 }
             }
