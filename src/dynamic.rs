@@ -196,6 +196,24 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
         let jobs=admit(m,&mut trial,&order);
         if jobs.len()>accepted.len() || (jobs.len()==accepted.len() && cost(m,&trial)<cost(m,&plan)-EPS){plan=trial;accepted=jobs;}
     }
+    // Try one displaced unladen customer. Never touch cargo already in transit.
+    for &v in &m.state.new {
+        if accepted.contains(&v) || m.done(){continue;}
+        let mut best=None;
+        for i in 0..plan.len(){for k in 1..plan[i].len(){for j in 0..plan[i][k].len(){
+            if m.done(){break;}
+            let mut tmp=plan.clone();let w=tmp[i][k].remove(j);
+            if tmp[i][k].is_empty(){tmp[i].remove(k);}
+            for slot in m.slots(&mut tmp,v).into_iter().take(5){
+                let mut trial=tmp.clone();slot.put(&mut trial,v);
+                if let Some(pos)=m.slots(&mut trial,w).first(){
+                    pos.put(&mut trial,w);let price=cost(m,&trial);
+                    if best.as_ref().is_none_or(|(p,_)|price<*p){best=Some((price,trial));}
+                }
+            }
+        }}}
+        if let Some((_,t))=best {plan=t;accepted.push(v);}
+    }
     (plan, accepted)
 }
 
