@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+<rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" font-size="14" fill="#182c42">
+<text x="28" y="24">Sealed • robust lift (USD/day) vs road</text>
+<path stroke="#94a3b8" d="M50 210H590 M320 40V380"/>
+<text x="140" y="424">Δ completed deliveries per day vs road</text>
+<text x="78" y="401" text-anchor="middle">-5.08</text><text x="12" y="360">-134.2</text>
+<text x="320" y="401" text-anchor="middle">0.00</text><text x="12" y="210">0.0</text>
+<text x="562" y="401" text-anchor="middle">5.08</text><text x="12" y="60">134.2</text>
+<circle cx="320.0" cy="210.0" r="10" fill="#465361"/><text x="597" y="88" fill="#465361">road: +0.00, $+0.00</text>
+<circle cx="286.27868852459017" cy="198.31914728481618" r="9" fill="#b45309"/><text x="597" y="133" fill="#b45309">economic: -0.71, $+10.45</text>
+<circle cx="78.00000000000003" cy="360.0" r="8" fill="#8b5cf6"/><text x="597" y="178" fill="#8b5cf6">myopic: -5.08, $-134.21</text>
+<circle cx="254.54098360655738" cy="340.38128993868526" r="7" fill="#0284c7"/><text x="597" y="223" fill="#0284c7">hybrid: -1.38, $-116.66</text>
+<circle cx="341.8196721311475" cy="193.38416164333947" r="6" fill="#008564"/><text x="597" y="268" fill="#008564">winner: +0.46, $+14.87</text>
+</g></svg>

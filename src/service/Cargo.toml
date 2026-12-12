@@ -1,0 +1,9 @@
+[package]
+name = "tourmill-service"
+version = "0.1.0"
+edition = "2021"
+build = "../road/build.rs"
+
+[[bin]]
+name = "service_dispatch"
+path = "main.rs"

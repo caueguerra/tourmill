@@ -1,0 +1,5 @@
+{
+  "maxIterations": 50,
+  "plateauStopRuns": 0,
+  "compactAtPercent": 70
+}

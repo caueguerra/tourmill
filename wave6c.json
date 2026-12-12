@@ -1,0 +1,1451 @@
+{
+  "version": 1,
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 via Geofabrik; reused geography, synthetic demand and costs",
+  "roads": {
+    "dc": "d927c00ff8deb76adce39be6733d1a4181e87daa5cb7363fb40d7083d91b4cde",
+    "bremen": "db7b428ee79015f5b14a79a2a662b3b8c341689f1470f8a8cd8de874e70a965c",
+    "luxembourg": "bf8d853e2e5781bc14e1eb3fbc46dce1803b75be7e96843d04b108a79bf27331",
+    "vaduz": "a1fb167ae451b73163f5d2b24e1bb2098f5501d028a81e92cef2f0b6ebcd8e81"
+  },
+  "budget_ms": 100,
+  "policy_stride": 104729,
+  "views": [
+    "nominal",
+    "no_disruption",
+    "no_overtime",
+    "neither"
+  ],
+  "profile_min": {
+    "urgent": 0.76,
+    "dense": 0.65,
+    "expensive": 0.72
+  },
+  "low_margin_max": 1250,
+  "low_min": 0.6,
+  "relative_floor_pp": 1,
+  "hybrids": [
+    "hybrid75",
+    "hybrid100",
+    "hybrid125"
+  ],
+  "bootstrap_seed": 7600001,
+  "draws": 10000,
+  "example": [
+    "svc-dev-005",
+    8100050
+  ],
+  "protocol": {
+    "bench/road/ledger.py": "dab394b2cb29c94238a3dc4f1af0ad107750fe5bdf855695ed634c524158a8fc",
+    "bench/road/days.py": "7a598a523ed64a1853a34b9a00ee3ae7a7c0f9d0f40a71b866374b50923a6b15",
+    "bench/dynamic/sim.py": "8479d41494264bd9405c857901218ead66eef57bc22387255cfabf3dc3f041ee",
+    "bench/dynamic/run.py": "5efd186962c8df8e98eb7f80dfffadd146ef7cbbc1103ccf6d5bc08ca5b55894",
+    "src/road/build.rs": "548477b14a60870c5799363b140db5d500829283873560ea5deb9d4651c05f95",
+    "src/road/candidate.rs": "d2fa49cd5be99cedcd95cb7d889702cfe648ffbe8cda7897f03237c1b822e975",
+    "src/dynamic.rs": "045799bd11c5c3af02ec7311a4fb376ead3fa3be3d5f55d3c0787f2c0a6db1c4",
+    "bench/economics/scenarios.py": "d26c0d34ac81d082c1a6d0eb615f7c6ee5db6e5129fc7c1362a6356fab61e46a",
+    "bench/economics/oracle.py": "8074e9e3e0b74df7c39974042d27d5738eb845e0ce50a02ecccc483f62619834",
+    "bench/economics/panel.py": "911319c42ad92c63b6809d730797a4fce2b7062a6bc25c47c1c47cff3c81c1e6",
+    "src/economics/main.rs": "b815ee4efd809a6ccbffe3749708f5672cd96a7e0029f2eee602a0bdc1001e51",
+    "src/economics/controls.rs": "057445d301dc43ac4496fbc97e4f7acd2e5f3b8694e43969254bf4fe540f9383",
+    "wave6b.json": "64b7099120131566ee49efc6092dc08c2045b104667a5d6bda561cf846ca205e",
+    "src/economics/search.rs": "35a0fda90841e92a117f16aabf1e19641b8110661941c531b7107141dbdc5451",
+    "bench/road/data/sources.json": "a5e5a7bdb9d56b389948dc9e7a582289f164ff7895c2c5ce5ef1078237050cc1",
+    "bench/dynamic/generate.py": "01bdd05b872e63b6fe3d66a73e43544ceb5ddc71e7c2df36c89982b1b12c24bd",
+    "wave5.json": "3fc79ca134952ef34d74bb200e33bfcf9f010dc37a756dab5246326155b69248",
+    "src/service/Cargo.toml": "2322f19226669f649ae7b221407ac1944023f938ae84a6b04e7a7c307e1baaaf",
+    "src/service/Cargo.lock": "1f6f2488014c67806f9f1446a97b16882cb1aff77bfee9c011014412a7a7758d",
+    "src/service/main.rs": "cd1051283f3d2dfd2670947638b3792fe4ef44648b779c7fc730dd254cf57678",
+    "src/service/hybrid.rs": "61038b90667220f0a4616578027b24af1f652566fad2849c5fd4c0d50620251b",
+    "bench/service/design.py": "124e992b88f42c0019e69ad60755aa3df91d3795a26891db28e0ea7be79b5e58",
+    "bench/service/score.py": "75e91ff3be26ac5aafd16e58ad958981014b897d34e0deba237b3a303a486b72",
+    "bench/service/measure.py": "152a3ecab8ecba9ab3e34b25bef455e461ae8a84205ba151e5c07652cd3bf7b3",
+    "bench/service/final.py": "de8d2b44fb85c7f3f1e8b5d8b255da531e18c4699fcbb91b4828d0edcdff3646",
+    "bench/service/checks.py": "93fedf97b11f1effef666fc47c708deb9fdb2c7ce87468ce7df73eccd53993f1",
+    ".auto/measure.sh": "72cfc20ad75e6d8ee36791aa967e16114e9b76fdd683d3c04ff548cf7e0b37e8",
+    ".auto/checks.sh": "a69c9527ff7e1450fb41dd1bab612b9851af9f28c48540a29ce109cce1c1f896",
+    ".auto/hooks/after.sh": "875f9fd29c6e0647feaaf772209def91d9b1f0f0fd5154e0778382666ae63576",
+    ".auto/config.json": "8d9a3a5459783a1bc1593cef6b5e5ffbfecc0e7d5fbf514598393318b70e82fa"
+  },
+  "episodes": [
+    {
+      "id": "svc-dev-000",
+      "date": "2027-01-01",
+      "area": "dc",
+      "profile": "urgent",
+      "split": "dev",
+      "rates": {
+        "km": 88,
+        "hour": 3540,
+        "sunk_until": 205,
+        "churn": 280,
+        "base_fee": 415,
+        "quote_km": 120,
+        "cutoff": 228
+      },
+      "rate_seed": 7300000,
+      "demand_seed": 7100000,
+      "cost_seed": 7200000,
+      "reservation_seed": 7400000,
+      "policy_seeds": [
+        8100000,
+        8100001
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 0,
+      "hash": "4c474dbe7f455ec7ad4ba01d5c7dd18feae5df720269f32fc9d07f757e583dd3"
+    },
+    {
+      "id": "svc-dev-001",
+      "date": "2027-01-02",
+      "area": "bremen",
+      "profile": "urgent",
+      "split": "dev",
+      "rates": {
+        "km": 68,
+        "hour": 2640,
+        "sunk_until": 205,
+        "churn": 80,
+        "base_fee": 422,
+        "quote_km": 94,
+        "cutoff": 228
+      },
+      "rate_seed": 7300001,
+      "demand_seed": 7100001,
+      "cost_seed": 7200001,
+      "reservation_seed": 7400001,
+      "policy_seeds": [
+        8100010,
+        8100011
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 5,
+      "hash": "b435dbbaf0011537578a698a7e3d57dbf2b3928fdd72a13a34985148656f5888"
+    },
+    {
+      "id": "svc-dev-002",
+      "date": "2027-01-03",
+      "area": "luxembourg",
+      "profile": "urgent",
+      "split": "dev",
+      "rates": {
+        "km": 68,
+        "hour": 2640,
+        "sunk_until": 185,
+        "churn": 180,
+        "base_fee": 510,
+        "quote_km": 80,
+        "cutoff": 228
+      },
+      "rate_seed": 7300002,
+      "demand_seed": 7100002,
+      "cost_seed": 7200002,
+      "reservation_seed": 7400002,
+      "policy_seeds": [
+        8100020,
+        8100021
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "hash": "3292d063f626e21536e9934e6072b3488561b3fea2f44001f7d6da0bbb44f173"
+    },
+    {
+      "id": "svc-dev-003",
+      "date": "2027-01-04",
+      "area": "vaduz",
+      "profile": "urgent",
+      "split": "dev",
+      "rates": {
+        "km": 88,
+        "hour": 2640,
+        "sunk_until": 185,
+        "churn": 180,
+        "base_fee": 555,
+        "quote_km": 104,
+        "cutoff": 228
+      },
+      "rate_seed": 7300003,
+      "demand_seed": 7100003,
+      "cost_seed": 7200003,
+      "reservation_seed": 7400003,
+      "policy_seeds": [
+        8100030,
+        8100031
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 3,
+      "hash": "e3361d3e1543009d788c032e3914c3c6c4835e03ee664dadc78889a53ead43a8"
+    },
+    {
+      "id": "svc-dev-004",
+      "date": "2027-01-05",
+      "area": "dc",
+      "profile": "dense",
+      "split": "dev",
+      "rates": {
+        "km": 68,
+        "hour": 3540,
+        "sunk_until": 185,
+        "churn": 180,
+        "base_fee": 381,
+        "quote_km": 76,
+        "cutoff": 228
+      },
+      "rate_seed": 7300004,
+      "demand_seed": 7100004,
+      "cost_seed": 7200004,
+      "reservation_seed": 7400004,
+      "policy_seeds": [
+        8100040,
+        8100041
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 6,
+      "hash": "11cab6f689b21b2bd6accf47dbee94aecbeb52190acc17f2e2ef8f98a811156b"
+    },
+    {
+      "id": "svc-dev-005",
+      "date": "2027-01-06",
+      "area": "bremen",
+      "profile": "dense",
+      "split": "dev",
+      "rates": {
+        "km": 88,
+        "hour": 2640,
+        "sunk_until": 165,
+        "churn": 280,
+        "base_fee": 619,
+        "quote_km": 109,
+        "cutoff": 228
+      },
+      "rate_seed": 7300005,
+      "demand_seed": 7100005,
+      "cost_seed": 7200005,
+      "reservation_seed": 7400005,
+      "policy_seeds": [
+        8100050,
+        8100051
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 5,
+      "hash": "e4e74dd772cf1f924fa693831bcac4bc6e9ed5d82b0f47856dc7db4e97203883"
+    },
+    {
+      "id": "svc-dev-006",
+      "date": "2027-01-07",
+      "area": "luxembourg",
+      "profile": "dense",
+      "split": "dev",
+      "rates": {
+        "km": 49,
+        "hour": 3540,
+        "sunk_until": 205,
+        "churn": 280,
+        "base_fee": 451,
+        "quote_km": 95,
+        "cutoff": 228
+      },
+      "rate_seed": 7300006,
+      "demand_seed": 7100006,
+      "cost_seed": 7200006,
+      "reservation_seed": 7400006,
+      "policy_seeds": [
+        8100060,
+        8100061
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 6,
+      "hash": "95b06b8e4088d426278398be25854024f7e8a93e0711cfbce7d6c7a7ae9ca9ce"
+    },
+    {
+      "id": "svc-dev-007",
+      "date": "2027-01-08",
+      "area": "vaduz",
+      "profile": "dense",
+      "split": "dev",
+      "rates": {
+        "km": 49,
+        "hour": 3540,
+        "sunk_until": 165,
+        "churn": 180,
+        "base_fee": 679,
+        "quote_km": 81,
+        "cutoff": 228
+      },
+      "rate_seed": 7300007,
+      "demand_seed": 7100007,
+      "cost_seed": 7200007,
+      "reservation_seed": 7400007,
+      "policy_seeds": [
+        8100070,
+        8100071
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 1,
+      "hash": "9dbc77b63765ea53e544054a3bd84ca2d75124927f9e9f8758c594f29edb289d"
+    },
+    {
+      "id": "svc-dev-008",
+      "date": "2027-01-09",
+      "area": "dc",
+      "profile": "expensive",
+      "split": "dev",
+      "rates": {
+        "km": 68,
+        "hour": 3540,
+        "sunk_until": 165,
+        "churn": 280,
+        "base_fee": 1600,
+        "quote_km": 159,
+        "cutoff": 228
+      },
+      "rate_seed": 7300008,
+      "demand_seed": 7100008,
+      "cost_seed": 7200008,
+      "reservation_seed": 7400008,
+      "policy_seeds": [
+        8100080,
+        8100081
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 7,
+      "hash": "b6fd1d5ae0723858d34b5c37ec8b93df4d0fdcc8d3d25cd17661bec477ccfd9f"
+    },
+    {
+      "id": "svc-dev-009",
+      "date": "2027-01-10",
+      "area": "bremen",
+      "profile": "expensive",
+      "split": "dev",
+      "rates": {
+        "km": 68,
+        "hour": 3540,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 1345,
+        "quote_km": 192,
+        "cutoff": 228
+      },
+      "rate_seed": 7300009,
+      "demand_seed": 7100009,
+      "cost_seed": 7200009,
+      "reservation_seed": 7400009,
+      "policy_seeds": [
+        8100090,
+        8100091
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 7,
+      "hash": "3b06b272f60e877d744f98290e1aacba18db0962e9c88e50102e4e5d9d246cad"
+    },
+    {
+      "id": "svc-dev-010",
+      "date": "2027-01-11",
+      "area": "luxembourg",
+      "profile": "expensive",
+      "split": "dev",
+      "rates": {
+        "km": 68,
+        "hour": 3540,
+        "sunk_until": 165,
+        "churn": 180,
+        "base_fee": 1543,
+        "quote_km": 171,
+        "cutoff": 228
+      },
+      "rate_seed": 7300010,
+      "demand_seed": 7100010,
+      "cost_seed": 7200010,
+      "reservation_seed": 7400010,
+      "policy_seeds": [
+        8100100,
+        8100101
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 6,
+      "hash": "a586ce36c9fc1fb191e62c4f56790047bcc66ede97fc5585caf1bbaa5fdb6b95"
+    },
+    {
+      "id": "svc-dev-011",
+      "date": "2027-01-12",
+      "area": "vaduz",
+      "profile": "expensive",
+      "split": "dev",
+      "rates": {
+        "km": 68,
+        "hour": 2640,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 1289,
+        "quote_km": 158,
+        "cutoff": 228
+      },
+      "rate_seed": 7300011,
+      "demand_seed": 7100011,
+      "cost_seed": 7200011,
+      "reservation_seed": 7400011,
+      "policy_seeds": [
+        8100110,
+        8100111
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 3,
+      "hash": "63c782a9954cc07df37c821b2e6d30885d7d1f9b8cf7edac18e1b13726815057"
+    },
+    {
+      "id": "svc-sealed-100",
+      "date": "2027-04-11",
+      "area": "dc",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 3180,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 703,
+        "quote_km": 113,
+        "cutoff": 228
+      },
+      "rate_seed": 7300100,
+      "demand_seed": 7100100,
+      "cost_seed": 7200100,
+      "reservation_seed": 7400100,
+      "policy_seeds": [
+        8101000,
+        8101001,
+        8101002
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 1,
+      "hash": "b5fcd36bc7f681a56b063d7a3af5ec87a074a0aeb6e3ab4cbd0ecf3eca575dde"
+    },
+    {
+      "id": "svc-sealed-101",
+      "date": "2027-04-12",
+      "area": "bremen",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 3180,
+        "sunk_until": 185,
+        "churn": 180,
+        "base_fee": 481,
+        "quote_km": 112,
+        "cutoff": 228
+      },
+      "rate_seed": 7300101,
+      "demand_seed": 7100101,
+      "cost_seed": 7200101,
+      "reservation_seed": 7400101,
+      "policy_seeds": [
+        8101010,
+        8101011,
+        8101012
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 6,
+      "hash": "cdae7973814df4f036adab4edb849e32da4063880b9e2765b0018e07fc334a4c"
+    },
+    {
+      "id": "svc-sealed-102",
+      "date": "2027-04-13",
+      "area": "luxembourg",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 96,
+        "hour": 2460,
+        "sunk_until": 205,
+        "churn": 180,
+        "base_fee": 389,
+        "quote_km": 106,
+        "cutoff": 228
+      },
+      "rate_seed": 7300102,
+      "demand_seed": 7100102,
+      "cost_seed": 7200102,
+      "reservation_seed": 7400102,
+      "policy_seeds": [
+        8101020,
+        8101021,
+        8101022
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 4,
+      "hash": "03d0844d359f8792431e86c567b1706372317b94a0cdad35aae538de5eea40b4"
+    },
+    {
+      "id": "svc-sealed-103",
+      "date": "2027-04-14",
+      "area": "vaduz",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 44,
+        "hour": 3180,
+        "sunk_until": 165,
+        "churn": 180,
+        "base_fee": 501,
+        "quote_km": 69,
+        "cutoff": 228
+      },
+      "rate_seed": 7300103,
+      "demand_seed": 7100103,
+      "cost_seed": 7200103,
+      "reservation_seed": 7400103,
+      "policy_seeds": [
+        8101030,
+        8101031,
+        8101032
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 2,
+      "hash": "ce239811fe48488487401c6bc1fc223e7e884a7c9b44e1b81a36a7214b7e03fc"
+    },
+    {
+      "id": "svc-sealed-104",
+      "date": "2027-04-15",
+      "area": "dc",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 2460,
+        "sunk_until": 165,
+        "churn": 280,
+        "base_fee": 365,
+        "quote_km": 88,
+        "cutoff": 228
+      },
+      "rate_seed": 7300104,
+      "demand_seed": 7100104,
+      "cost_seed": 7200104,
+      "reservation_seed": 7400104,
+      "policy_seeds": [
+        8101040,
+        8101041,
+        8101042
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 5,
+      "hash": "e154702095c59c838a1c497e6f5105907ebbe3257137514441d6a9cdce008912"
+    },
+    {
+      "id": "svc-sealed-105",
+      "date": "2027-04-16",
+      "area": "bremen",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 2460,
+        "sunk_until": 165,
+        "churn": 280,
+        "base_fee": 691,
+        "quote_km": 84,
+        "cutoff": 228
+      },
+      "rate_seed": 7300105,
+      "demand_seed": 7100105,
+      "cost_seed": 7200105,
+      "reservation_seed": 7400105,
+      "policy_seeds": [
+        8101050,
+        8101051,
+        8101052
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 2,
+      "hash": "46a26c53bf06b279b87fea8c7f2d8dc49f897520f39c3b547a6aca4e226549a7"
+    },
+    {
+      "id": "svc-sealed-106",
+      "date": "2027-04-17",
+      "area": "luxembourg",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 59,
+        "hour": 2460,
+        "sunk_until": 205,
+        "churn": 180,
+        "base_fee": 719,
+        "quote_km": 104,
+        "cutoff": 228
+      },
+      "rate_seed": 7300106,
+      "demand_seed": 7100106,
+      "cost_seed": 7200106,
+      "reservation_seed": 7400106,
+      "policy_seeds": [
+        8101060,
+        8101061,
+        8101062
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 4,
+      "hash": "c64fb26ffb375c9ee082446244fd774aa1d0f78b161ff9d3a5dc93ee793483de"
+    },
+    {
+      "id": "svc-sealed-107",
+      "date": "2027-04-18",
+      "area": "vaduz",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 44,
+        "hour": 3180,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 572,
+        "quote_km": 65,
+        "cutoff": 228
+      },
+      "rate_seed": 7300107,
+      "demand_seed": 7100107,
+      "cost_seed": 7200107,
+      "reservation_seed": 7400107,
+      "policy_seeds": [
+        8101070,
+        8101071,
+        8101072
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 6,
+      "hash": "428f03f00b4700959fe8f4f7167ed84a187ab31f1ed34346356a09b1e90ea1d2"
+    },
+    {
+      "id": "svc-sealed-108",
+      "date": "2027-04-19",
+      "area": "dc",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 2460,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 1376,
+        "quote_km": 208,
+        "cutoff": 228
+      },
+      "rate_seed": 7300108,
+      "demand_seed": 7100108,
+      "cost_seed": 7200108,
+      "reservation_seed": 7400108,
+      "policy_seeds": [
+        8101080,
+        8101081,
+        8101082
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 3,
+      "hash": "84506520507805e2f6790fdae2e3abe5ab048b9e8d7477e0b5a568c9ea8604f9"
+    },
+    {
+      "id": "svc-sealed-109",
+      "date": "2027-04-20",
+      "area": "bremen",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 3180,
+        "sunk_until": 205,
+        "churn": 280,
+        "base_fee": 1630,
+        "quote_km": 192,
+        "cutoff": 228
+      },
+      "rate_seed": 7300109,
+      "demand_seed": 7100109,
+      "cost_seed": 7200109,
+      "reservation_seed": 7400109,
+      "policy_seeds": [
+        8101090,
+        8101091,
+        8101092
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 0,
+      "hash": "5a5e58adf71a3d71719a78051cbaeae805c0bd4607c8b65fe3cdc92ed7c6298a"
+    },
+    {
+      "id": "svc-sealed-110",
+      "date": "2027-04-21",
+      "area": "luxembourg",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 59,
+        "hour": 2460,
+        "sunk_until": 185,
+        "churn": 280,
+        "base_fee": 1436,
+        "quote_km": 154,
+        "cutoff": 228
+      },
+      "rate_seed": 7300110,
+      "demand_seed": 7100110,
+      "cost_seed": 7200110,
+      "reservation_seed": 7400110,
+      "policy_seeds": [
+        8101100,
+        8101101,
+        8101102
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 8,
+      "hash": "24cea991a6ce2b3848ec0e54d0ff35fb974db01494549bbea5a1e3e3a4654c7f"
+    },
+    {
+      "id": "svc-sealed-111",
+      "date": "2027-04-22",
+      "area": "vaduz",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 2460,
+        "sunk_until": 205,
+        "churn": 180,
+        "base_fee": 1753,
+        "quote_km": 150,
+        "cutoff": 228
+      },
+      "rate_seed": 7300111,
+      "demand_seed": 7100111,
+      "cost_seed": 7200111,
+      "reservation_seed": 7400111,
+      "policy_seeds": [
+        8101110,
+        8101111,
+        8101112
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 1,
+      "hash": "6013ecb54d5fc587661a093ef344490c9fd094ded93575b179ad47fad1c17fe2"
+    },
+    {
+      "id": "svc-sealed-112",
+      "date": "2027-04-23",
+      "area": "dc",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 59,
+        "hour": 3180,
+        "sunk_until": 205,
+        "churn": 280,
+        "base_fee": 364,
+        "quote_km": 105,
+        "cutoff": 228
+      },
+      "rate_seed": 7300112,
+      "demand_seed": 7100112,
+      "cost_seed": 7200112,
+      "reservation_seed": 7400112,
+      "policy_seeds": [
+        8101120,
+        8101121,
+        8101122
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 0,
+      "hash": "b8d2c03788c9f8c739e2efd1979e76814dea58d7d9a194f0a0046b8762b86731"
+    },
+    {
+      "id": "svc-sealed-113",
+      "date": "2027-04-24",
+      "area": "bremen",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 96,
+        "hour": 3960,
+        "sunk_until": 205,
+        "churn": 180,
+        "base_fee": 598,
+        "quote_km": 88,
+        "cutoff": 228
+      },
+      "rate_seed": 7300113,
+      "demand_seed": 7100113,
+      "cost_seed": 7200113,
+      "reservation_seed": 7400113,
+      "policy_seeds": [
+        8101130,
+        8101131,
+        8101132
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 3,
+      "hash": "e4582be1a32b668c56002a39a05e878f9700a7b30a851abb58eac9e0ae9a8693"
+    },
+    {
+      "id": "svc-sealed-114",
+      "date": "2027-04-25",
+      "area": "luxembourg",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 96,
+        "hour": 2460,
+        "sunk_until": 185,
+        "churn": 180,
+        "base_fee": 621,
+        "quote_km": 117,
+        "cutoff": 228
+      },
+      "rate_seed": 7300114,
+      "demand_seed": 7100114,
+      "cost_seed": 7200114,
+      "reservation_seed": 7400114,
+      "policy_seeds": [
+        8101140,
+        8101141,
+        8101142
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 1,
+      "hash": "01dfa45d68006d491c905617315393c3fe971c7d7048539338a49e4edf859635"
+    },
+    {
+      "id": "svc-sealed-115",
+      "date": "2027-04-26",
+      "area": "vaduz",
+      "profile": "urgent",
+      "split": "sealed",
+      "rates": {
+        "km": 44,
+        "hour": 2460,
+        "sunk_until": 205,
+        "churn": 280,
+        "base_fee": 633,
+        "quote_km": 86,
+        "cutoff": 228
+      },
+      "rate_seed": 7300115,
+      "demand_seed": 7100115,
+      "cost_seed": 7200115,
+      "reservation_seed": 7400115,
+      "policy_seeds": [
+        8101150,
+        8101151,
+        8101152
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 8,
+      "hash": "e709e7184a439d360ecb4fd5fbc3d3b9943b098b9c541ee4721c752ed0ad83ca"
+    },
+    {
+      "id": "svc-sealed-116",
+      "date": "2027-04-27",
+      "area": "dc",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 77,
+        "hour": 2460,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 662,
+        "quote_km": 93,
+        "cutoff": 228
+      },
+      "rate_seed": 7300116,
+      "demand_seed": 7100116,
+      "cost_seed": 7200116,
+      "reservation_seed": 7400116,
+      "policy_seeds": [
+        8101160,
+        8101161,
+        8101162
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 0,
+      "hash": "aa904d9efcd79cba56a3669b5f12bbbda867eb2127dc99d95b915513494a5383"
+    },
+    {
+      "id": "svc-sealed-117",
+      "date": "2027-04-28",
+      "area": "bremen",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 44,
+        "hour": 2460,
+        "sunk_until": 185,
+        "churn": 280,
+        "base_fee": 519,
+        "quote_km": 66,
+        "cutoff": 228
+      },
+      "rate_seed": 7300117,
+      "demand_seed": 7100117,
+      "cost_seed": 7200117,
+      "reservation_seed": 7400117,
+      "policy_seeds": [
+        8101170,
+        8101171,
+        8101172
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 8,
+      "hash": "15c5ced72bbdd3a41251f10a3321c992a06aa40870d3cf9c5da82a1c07c2e551"
+    },
+    {
+      "id": "svc-sealed-118",
+      "date": "2027-04-29",
+      "area": "luxembourg",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 44,
+        "hour": 3180,
+        "sunk_until": 165,
+        "churn": 280,
+        "base_fee": 467,
+        "quote_km": 105,
+        "cutoff": 228
+      },
+      "rate_seed": 7300118,
+      "demand_seed": 7100118,
+      "cost_seed": 7200118,
+      "reservation_seed": 7400118,
+      "policy_seeds": [
+        8101180,
+        8101181,
+        8101182
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 5,
+      "hash": "2a490bac842d5b2ac4087a8beb5369aa84d635c15fce39d2a98d0e6e10dd96ed"
+    },
+    {
+      "id": "svc-sealed-119",
+      "date": "2027-04-30",
+      "area": "vaduz",
+      "profile": "dense",
+      "split": "sealed",
+      "rates": {
+        "km": 96,
+        "hour": 3180,
+        "sunk_until": 205,
+        "churn": 80,
+        "base_fee": 370,
+        "quote_km": 91,
+        "cutoff": 228
+      },
+      "rate_seed": 7300119,
+      "demand_seed": 7100119,
+      "cost_seed": 7200119,
+      "reservation_seed": 7400119,
+      "policy_seeds": [
+        8101190,
+        8101191,
+        8101192
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 4,
+      "hash": "956aac168ba0ffcafa21f1c2ebde3ad4fa6ef8943a6a0cef531b32b073cec6d4"
+    },
+    {
+      "id": "svc-sealed-120",
+      "date": "2027-05-01",
+      "area": "dc",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 96,
+        "hour": 2460,
+        "sunk_until": 165,
+        "churn": 180,
+        "base_fee": 1294,
+        "quote_km": 180,
+        "cutoff": 228
+      },
+      "rate_seed": 7300120,
+      "demand_seed": 7100120,
+      "cost_seed": 7200120,
+      "reservation_seed": 7400120,
+      "policy_seeds": [
+        8101200,
+        8101201,
+        8101202
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 6,
+      "hash": "fff97c13a07975c636651344e241f68d8054a9d6d970b42353af824c911e252e"
+    },
+    {
+      "id": "svc-sealed-121",
+      "date": "2027-05-02",
+      "area": "bremen",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 44,
+        "hour": 2460,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 1619,
+        "quote_km": 208,
+        "cutoff": 228
+      },
+      "rate_seed": 7300121,
+      "demand_seed": 7100121,
+      "cost_seed": 7200121,
+      "reservation_seed": 7400121,
+      "policy_seeds": [
+        8101210,
+        8101211,
+        8101212
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 1,
+      "hash": "c36727542cbcbe25691dbccb0ffa2154ff33ec320127deb51f9283f019577bb6"
+    },
+    {
+      "id": "svc-sealed-122",
+      "date": "2027-05-03",
+      "area": "luxembourg",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 96,
+        "hour": 3960,
+        "sunk_until": 205,
+        "churn": 80,
+        "base_fee": 1604,
+        "quote_km": 171,
+        "cutoff": 228
+      },
+      "rate_seed": 7300122,
+      "demand_seed": 7100122,
+      "cost_seed": 7200122,
+      "reservation_seed": 7400122,
+      "policy_seeds": [
+        8101220,
+        8101221,
+        8101222
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 5,
+      "hash": "f0d642db7044bf7d0099b72d03c2055b8fdc48afeb019facc05b25d13c938e40"
+    },
+    {
+      "id": "svc-sealed-123",
+      "date": "2027-05-04",
+      "area": "vaduz",
+      "profile": "expensive",
+      "split": "sealed",
+      "rates": {
+        "km": 96,
+        "hour": 3960,
+        "sunk_until": 205,
+        "churn": 80,
+        "base_fee": 1516,
+        "quote_km": 200,
+        "cutoff": 228
+      },
+      "rate_seed": 7300123,
+      "demand_seed": 7100123,
+      "cost_seed": 7200123,
+      "reservation_seed": 7400123,
+      "policy_seeds": [
+        8101230,
+        8101231,
+        8101232
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 4,
+      "hash": "ceece0cb667932fd91e0f41f722a6276198e22beda9158f410f4c8c6739f5051"
+    },
+    {
+      "id": "svc-stress-200",
+      "date": "2027-07-20",
+      "area": "dc",
+      "profile": "urgent",
+      "split": "stress",
+      "rates": {
+        "km": 59,
+        "hour": 3960,
+        "sunk_until": 185,
+        "churn": 280,
+        "base_fee": 473,
+        "quote_km": 69,
+        "cutoff": 228
+      },
+      "rate_seed": 7300200,
+      "demand_seed": 7100200,
+      "cost_seed": 7200200,
+      "reservation_seed": 7400200,
+      "policy_seeds": [
+        8102000,
+        8102001,
+        8102002
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 3,
+      "hash": "93d3bc31106616f6c8dfc71a34fc7ccaa5f58adfb869bfa8f6b04acc3e08824c"
+    },
+    {
+      "id": "svc-stress-201",
+      "date": "2027-07-21",
+      "area": "bremen",
+      "profile": "urgent",
+      "split": "stress",
+      "rates": {
+        "km": 77,
+        "hour": 3180,
+        "sunk_until": 185,
+        "churn": 280,
+        "base_fee": 605,
+        "quote_km": 98,
+        "cutoff": 228
+      },
+      "rate_seed": 7300201,
+      "demand_seed": 7100201,
+      "cost_seed": 7200201,
+      "reservation_seed": 7400201,
+      "policy_seeds": [
+        8102010,
+        8102011,
+        8102012
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 5,
+      "hash": "f24d8b83ff838896dc89f2fdb572151451334a151076b31e22f2654714f0dc31"
+    },
+    {
+      "id": "svc-stress-202",
+      "date": "2027-07-22",
+      "area": "luxembourg",
+      "profile": "urgent",
+      "split": "stress",
+      "rates": {
+        "km": 44,
+        "hour": 3960,
+        "sunk_until": 205,
+        "churn": 80,
+        "base_fee": 542,
+        "quote_km": 89,
+        "cutoff": 228
+      },
+      "rate_seed": 7300202,
+      "demand_seed": 7100202,
+      "cost_seed": 7200202,
+      "reservation_seed": 7400202,
+      "policy_seeds": [
+        8102020,
+        8102021,
+        8102022
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 1,
+      "hash": "0e140c81e5d4e319814dd5546af7c661d9851b167729ad27ed0e5101f01598bd"
+    },
+    {
+      "id": "svc-stress-203",
+      "date": "2027-07-23",
+      "area": "vaduz",
+      "profile": "urgent",
+      "split": "stress",
+      "rates": {
+        "km": 77,
+        "hour": 3180,
+        "sunk_until": 165,
+        "churn": 180,
+        "base_fee": 519,
+        "quote_km": 89,
+        "cutoff": 228
+      },
+      "rate_seed": 7300203,
+      "demand_seed": 7100203,
+      "cost_seed": 7200203,
+      "reservation_seed": 7400203,
+      "policy_seeds": [
+        8102030,
+        8102031,
+        8102032
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 3,
+      "hash": "9a24cda5905300503ff84cdd19872de78b8b64cbc43519fbf1717c6f5aa5ae42"
+    },
+    {
+      "id": "svc-stress-204",
+      "date": "2027-07-24",
+      "area": "dc",
+      "profile": "dense",
+      "split": "stress",
+      "rates": {
+        "km": 77,
+        "hour": 3180,
+        "sunk_until": 205,
+        "churn": 280,
+        "base_fee": 614,
+        "quote_km": 68,
+        "cutoff": 228
+      },
+      "rate_seed": 7300204,
+      "demand_seed": 7100204,
+      "cost_seed": 7200204,
+      "reservation_seed": 7400204,
+      "policy_seeds": [
+        8102040,
+        8102041,
+        8102042
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 5,
+      "hash": "1ae970a336c6e0ed30f8cbaa8be0c20c52245158a6197dc161a93532aec08ae4"
+    },
+    {
+      "id": "svc-stress-205",
+      "date": "2027-07-25",
+      "area": "bremen",
+      "profile": "dense",
+      "split": "stress",
+      "rates": {
+        "km": 96,
+        "hour": 3960,
+        "sunk_until": 205,
+        "churn": 180,
+        "base_fee": 449,
+        "quote_km": 116,
+        "cutoff": 228
+      },
+      "rate_seed": 7300205,
+      "demand_seed": 7100205,
+      "cost_seed": 7200205,
+      "reservation_seed": 7400205,
+      "policy_seeds": [
+        8102050,
+        8102051,
+        8102052
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 4,
+      "hash": "916d25484deb3b15a9d44ee376765d5a1d7418a511beb8ca71b06b3f09741b95"
+    },
+    {
+      "id": "svc-stress-206",
+      "date": "2027-07-26",
+      "area": "luxembourg",
+      "profile": "dense",
+      "split": "stress",
+      "rates": {
+        "km": 59,
+        "hour": 3180,
+        "sunk_until": 165,
+        "churn": 180,
+        "base_fee": 391,
+        "quote_km": 62,
+        "cutoff": 228
+      },
+      "rate_seed": 7300206,
+      "demand_seed": 7100206,
+      "cost_seed": 7200206,
+      "reservation_seed": 7400206,
+      "policy_seeds": [
+        8102060,
+        8102061,
+        8102062
+      ],
+      "active": 6,
+      "reserve": 1,
+      "slack": 7,
+      "hash": "7a866b2a9c6f2b32df729d39fde2e294a4aaec772c227585b2bf5f3b2c85add2"
+    },
+    {
+      "id": "svc-stress-207",
+      "date": "2027-07-27",
+      "area": "vaduz",
+      "profile": "dense",
+      "split": "stress",
+      "rates": {
+        "km": 77,
+        "hour": 3960,
+        "sunk_until": 165,
+        "churn": 180,
+        "base_fee": 643,
+        "quote_km": 107,
+        "cutoff": 228
+      },
+      "rate_seed": 7300207,
+      "demand_seed": 7100207,
+      "cost_seed": 7200207,
+      "reservation_seed": 7400207,
+      "policy_seeds": [
+        8102070,
+        8102071,
+        8102072
+      ],
+      "active": 5,
+      "reserve": 2,
+      "slack": 7,
+      "hash": "cdc1346c7191a92e1bd0b87f59ab629b0efcd41f190b49f04a6bc59972685838"
+    },
+    {
+      "id": "svc-stress-208",
+      "date": "2027-07-28",
+      "area": "dc",
+      "profile": "expensive",
+      "split": "stress",
+      "rates": {
+        "km": 96,
+        "hour": 3180,
+        "sunk_until": 205,
+        "churn": 80,
+        "base_fee": 1316,
+        "quote_km": 179,
+        "cutoff": 228
+      },
+      "rate_seed": 7300208,
+      "demand_seed": 7100208,
+      "cost_seed": 7200208,
+      "reservation_seed": 7400208,
+      "policy_seeds": [
+        8102080,
+        8102081,
+        8102082
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 6,
+      "hash": "8a7e1fb3f713889de6ccfe9d2b4de28c28775a2712de54169a27b47974f62b07"
+    },
+    {
+      "id": "svc-stress-209",
+      "date": "2027-07-29",
+      "area": "bremen",
+      "profile": "expensive",
+      "split": "stress",
+      "rates": {
+        "km": 77,
+        "hour": 3960,
+        "sunk_until": 185,
+        "churn": 280,
+        "base_fee": 1588,
+        "quote_km": 153,
+        "cutoff": 228
+      },
+      "rate_seed": 7300209,
+      "demand_seed": 7100209,
+      "cost_seed": 7200209,
+      "reservation_seed": 7400209,
+      "policy_seeds": [
+        8102090,
+        8102091,
+        8102092
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 0,
+      "hash": "fe27896c6f3b80250e9a53ec0d9323cca374ac9a4bca2f83059b57f83f77c231"
+    },
+    {
+      "id": "svc-stress-210",
+      "date": "2027-07-30",
+      "area": "luxembourg",
+      "profile": "expensive",
+      "split": "stress",
+      "rates": {
+        "km": 77,
+        "hour": 3180,
+        "sunk_until": 185,
+        "churn": 80,
+        "base_fee": 1410,
+        "quote_km": 148,
+        "cutoff": 228
+      },
+      "rate_seed": 7300210,
+      "demand_seed": 7100210,
+      "cost_seed": 7200210,
+      "reservation_seed": 7400210,
+      "policy_seeds": [
+        8102100,
+        8102101,
+        8102102
+      ],
+      "active": 5,
+      "reserve": 1,
+      "slack": 5,
+      "hash": "22a2bc36a490c2df686a08b09c770ba5fc1de4aad43fea940ba81db675070917"
+    },
+    {
+      "id": "svc-stress-211",
+      "date": "2027-07-31",
+      "area": "vaduz",
+      "profile": "expensive",
+      "split": "stress",
+      "rates": {
+        "km": 59,
+        "hour": 2460,
+        "sunk_until": 165,
+        "churn": 80,
+        "base_fee": 1371,
+        "quote_km": 194,
+        "cutoff": 228
+      },
+      "rate_seed": 7300211,
+      "demand_seed": 7100211,
+      "cost_seed": 7200211,
+      "reservation_seed": 7400211,
+      "policy_seeds": [
+        8102110,
+        8102111,
+        8102112
+      ],
+      "active": 6,
+      "reserve": 2,
+      "slack": 5,
+      "hash": "9a78b23ab17cefb857e00d344b05b4ad44fb82c77d8fddeea7b70f452c06f3aa"
+    }
+  ]
+}

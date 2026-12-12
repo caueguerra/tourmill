@@ -1,0 +1,3933 @@
+{
+  "winner": 398,
+  "errors": [],
+  "decision": "Promotion candidate: all sealed service gates passed and the robust lower 95% bound is positive.",
+  "panels": {
+    "sealed": {
+      "road": {
+        "metrics": {
+          "urgent_usd": 2278.4325,
+          "urgent_service": 0.833592534992224,
+          "dense_usd": 953.9679166666667,
+          "dense_service": 0.9018372703412073,
+          "expensive_usd": 1470.3383333333334,
+          "expensive_service": 0.8701431492842536,
+          "low_service": 0.8766745468873128,
+          "internal_completed": 4859,
+          "external_completed": 169,
+          "rejections": 481,
+          "canceled": 281,
+          "fees_usd": 2582.69,
+          "paid_hours": 162.34642,
+          "km": 36468.156178,
+          "churn": 1625,
+          "p95_ms": 6.237292,
+          "max_ms": 8.763084,
+          "deadline_misses": 0,
+          "contribution_per_day": 1567.5795833333334,
+          "completed": 5028,
+          "offered": 5790,
+          "service": 0.8683937823834197,
+          "excluding_requests": 0.9329464861379755,
+          "truck_hours": 1712.0592008333333,
+          "failures": 0,
+          "mandatory": 648,
+          "mandatory_requested": 102,
+          "mandatory_canceled": 25,
+          "mandatory_done": 623,
+          "low_offered": 2538,
+          "low_done": 2225,
+          "low_declines": 171,
+          "mid_offered": 1515,
+          "mid_done": 1338,
+          "mid_declines": 121,
+          "high_offered": 1737,
+          "high_done": 1465,
+          "high_declines": 189,
+          "nominal": 0.0,
+          "no_disruption": 0.0,
+          "no_overtime": 0.0,
+          "neither": 0.0,
+          "robust_lift_usd_day": 0.0,
+          "regressed_days": 0
+        },
+        "flags": [],
+        "days": [
+          {
+            "day": "svc-sealed-100",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-101",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-102",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-103",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-104",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-105",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-106",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-107",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-108",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-109",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-110",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-111",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-112",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-113",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-114",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-115",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-116",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-117",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-118",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-119",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-120",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-121",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-122",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-123",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": 0.0,
+            "no_disruption": 0.0,
+            "no_overtime": 0.0,
+            "neither": 0.0
+          },
+          "robust": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nominal_losses": 0,
+          "losses_by_view": {
+            "nominal": 0,
+            "no_disruption": 0,
+            "no_overtime": 0,
+            "neither": 0
+          },
+          "completion_losses": 0,
+          "low_losses": 0,
+          "completed_per_day": 0
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": 0.0,
+              "no_disruption": 0.0,
+              "no_overtime": 0.0,
+              "neither": 0.0
+            },
+            "robust": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 0,
+              "no_overtime": 0,
+              "neither": 0
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 0
+          },
+          "dense": {
+            "views": {
+              "nominal": 0.0,
+              "no_disruption": 0.0,
+              "no_overtime": 0.0,
+              "neither": 0.0
+            },
+            "robust": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 0,
+              "no_overtime": 0,
+              "neither": 0
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 0
+          },
+          "expensive": {
+            "views": {
+              "nominal": 0.0,
+              "no_disruption": 0.0,
+              "no_overtime": 0.0,
+              "neither": 0.0
+            },
+            "robust": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 0,
+              "no_overtime": 0,
+              "neither": 0
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 0
+          }
+        }
+      },
+      "economic": {
+        "metrics": {
+          "urgent_usd": 2361.8695833333336,
+          "urgent_service": 0.84033177812338,
+          "dense_usd": 994.6279166666667,
+          "dense_service": 0.8818897637795275,
+          "expensive_usd": 1508.8525,
+          "expensive_service": 0.8568507157464212,
+          "low_service": 0.8337273443656422,
+          "internal_completed": 4664,
+          "external_completed": 313,
+          "rejections": 531,
+          "canceled": 282,
+          "fees_usd": 4113.87,
+          "paid_hours": 127.66261972222222,
+          "km": 35563.142716,
+          "churn": 655,
+          "p95_ms": 7.248125,
+          "max_ms": 10.270208,
+          "deadline_misses": 0,
+          "contribution_per_day": 1621.7833333333333,
+          "completed": 4977,
+          "offered": 5790,
+          "service": 0.8595854922279793,
+          "excluding_requests": 0.9200515796260477,
+          "truck_hours": 1665.501772777778,
+          "failures": 0,
+          "mandatory": 648,
+          "mandatory_requested": 102,
+          "mandatory_canceled": 25,
+          "mandatory_done": 623,
+          "low_offered": 2538,
+          "low_done": 2116,
+          "low_declines": 274,
+          "mid_offered": 1515,
+          "mid_done": 1342,
+          "mid_declines": 118,
+          "high_offered": 1737,
+          "high_done": 1519,
+          "high_declines": 139,
+          "nominal": 54.20375,
+          "no_disruption": 24.67597222222222,
+          "no_overtime": 39.979166666666664,
+          "neither": 10.45138888888889,
+          "robust_lift_usd_day": 10.45138888888889,
+          "regressed_days": 13
+        },
+        "flags": [
+          "completed 4977 < 5028",
+          "dense_service 0.881890 < 0.891837",
+          "expensive_service 0.856851 < 0.860143",
+          "low_service 0.833727 < 0.866675"
+        ],
+        "days": [
+          {
+            "day": "svc-sealed-100",
+            "profile": "urgent",
+            "lifts": [
+              7.35,
+              0.6833333333333333,
+              -8.06,
+              -14.726666666666667
+            ],
+            "completed": -0.3333333333333333,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-101",
+            "profile": "urgent",
+            "lifts": [
+              148.20666666666668,
+              135.60666666666665,
+              101.25666666666666,
+              88.65666666666667
+            ],
+            "completed": 1.3333333333333333,
+            "low": -0.6666666666666666
+          },
+          {
+            "day": "svc-sealed-102",
+            "profile": "urgent",
+            "lifts": [
+              163.32,
+              148.32,
+              149.91666666666666,
+              134.91666666666666
+            ],
+            "completed": 2,
+            "low": -2.3333333333333335
+          },
+          {
+            "day": "svc-sealed-103",
+            "profile": "urgent",
+            "lifts": [
+              101.71666666666667,
+              85.51666666666667,
+              68.67666666666666,
+              52.47666666666667
+            ],
+            "completed": 1.6666666666666667,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-104",
+            "profile": "dense",
+            "lifts": [
+              24.24,
+              -22.426666666666666,
+              16.236666666666668,
+              -30.43
+            ],
+            "completed": -2,
+            "low": -2
+          },
+          {
+            "day": "svc-sealed-105",
+            "profile": "dense",
+            "lifts": [
+              105.45,
+              25.183333333333334,
+              53.73,
+              -26.536666666666665
+            ],
+            "completed": -4.333333333333333,
+            "low": -5.333333333333333
+          },
+          {
+            "day": "svc-sealed-106",
+            "profile": "dense",
+            "lifts": [
+              21.13,
+              -28.67,
+              16.69,
+              -33.11
+            ],
+            "completed": -2.6666666666666665,
+            "low": -2.6666666666666665
+          },
+          {
+            "day": "svc-sealed-107",
+            "profile": "dense",
+            "lifts": [
+              5.343333333333334,
+              -3.19,
+              0.3,
+              -8.233333333333333
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-108",
+            "profile": "expensive",
+            "lifts": [
+              11.436666666666667,
+              2.9033333333333333,
+              7.17,
+              -1.3633333333333333
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-109",
+            "profile": "expensive",
+            "lifts": [
+              90.97666666666667,
+              36.843333333333334,
+              81.19666666666667,
+              27.063333333333333
+            ],
+            "completed": -2,
+            "low": -3.3333333333333335
+          },
+          {
+            "day": "svc-sealed-110",
+            "profile": "expensive",
+            "lifts": [
+              109.23,
+              44.83,
+              93.36666666666666,
+              28.966666666666665
+            ],
+            "completed": -4,
+            "low": -5.333333333333333
+          },
+          {
+            "day": "svc-sealed-111",
+            "profile": "expensive",
+            "lifts": [
+              44.67666666666667,
+              21.876666666666665,
+              44.64,
+              21.84
+            ],
+            "completed": 0.6666666666666666,
+            "low": -0.6666666666666666
+          },
+          {
+            "day": "svc-sealed-112",
+            "profile": "urgent",
+            "lifts": [
+              62.48,
+              2.7466666666666666,
+              53.49666666666667,
+              -6.236666666666666
+            ],
+            "completed": 0.6666666666666666,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-113",
+            "profile": "urgent",
+            "lifts": [
+              68.56,
+              66.76,
+              38.2,
+              36.4
+            ],
+            "completed": 1,
+            "low": -2
+          },
+          {
+            "day": "svc-sealed-114",
+            "profile": "urgent",
+            "lifts": [
+              20.12,
+              -12.28,
+              13.506666666666666,
+              -18.893333333333334
+            ],
+            "completed": -1.6666666666666667,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-115",
+            "profile": "urgent",
+            "lifts": [
+              95.74333333333334,
+              40.67666666666667,
+              96.53,
+              41.46333333333333
+            ],
+            "completed": -0.3333333333333333,
+            "low": -2.6666666666666665
+          },
+          {
+            "day": "svc-sealed-116",
+            "profile": "dense",
+            "lifts": [
+              3.4033333333333333,
+              2.3366666666666664,
+              1.53,
+              0.4633333333333333
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-117",
+            "profile": "dense",
+            "lifts": [
+              64.56666666666666,
+              -12.9,
+              56.95666666666666,
+              -20.51
+            ],
+            "completed": 1.3333333333333333,
+            "low": 1.3333333333333333
+          },
+          {
+            "day": "svc-sealed-118",
+            "profile": "dense",
+            "lifts": [
+              68.26666666666667,
+              4.8,
+              47.483333333333334,
+              -15.983333333333333
+            ],
+            "completed": -1.6666666666666667,
+            "low": -1.6666666666666667
+          },
+          {
+            "day": "svc-sealed-119",
+            "profile": "dense",
+            "lifts": [
+              32.88,
+              27.013333333333332,
+              9.13,
+              3.263333333333333
+            ],
+            "completed": -3.3333333333333335,
+            "low": -3.3333333333333335
+          },
+          {
+            "day": "svc-sealed-120",
+            "profile": "expensive",
+            "lifts": [
+              28.906666666666666,
+              13.906666666666666,
+              16.763333333333332,
+              1.7633333333333334
+            ],
+            "completed": 0.6666666666666666,
+            "low": 0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-121",
+            "profile": "expensive",
+            "lifts": [
+              -18.85,
+              -21.25,
+              -18.786666666666665,
+              -21.186666666666667
+            ],
+            "completed": -0.6666666666666666,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-122",
+            "profile": "expensive",
+            "lifts": [
+              -4.92,
+              -8.653333333333334,
+              -5.593333333333334,
+              -9.326666666666666
+            ],
+            "completed": -0.3333333333333333,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-123",
+            "profile": "expensive",
+            "lifts": [
+              46.656666666666666,
+              41.59,
+              25.163333333333334,
+              20.096666666666668
+            ],
+            "completed": -3,
+            "low": -2.3333333333333335
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": 54.20374999999999,
+            "no_disruption": 24.675972222222217,
+            "no_overtime": 39.979166666666664,
+            "neither": 10.45138888888889
+          },
+          "robust": 10.45138888888889,
+          "ci95": [
+            -1.5904166666666664,
+            23.64791666666667
+          ],
+          "nominal_losses": 2,
+          "losses_by_view": {
+            "nominal": 2,
+            "no_disruption": 7,
+            "no_overtime": 3,
+            "neither": 12
+          },
+          "completion_losses": 13,
+          "low_losses": 18,
+          "completed_per_day": -0.7083333333333334
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": 83.43708333333333,
+              "no_disruption": 58.50375,
+              "no_overtime": 64.19041666666666,
+              "neither": 39.257083333333334
+            },
+            "robust": 39.257083333333334,
+            "ci95": [
+              6.364166666666666,
+              75.42666666666666
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 1,
+              "no_overtime": 1,
+              "neither": 3
+            },
+            "completion_losses": 3,
+            "low_losses": 7,
+            "completed_per_day": 0.5416666666666666
+          },
+          "dense": {
+            "views": {
+              "nominal": 40.66,
+              "no_disruption": -0.981666666666667,
+              "no_overtime": 25.257083333333334,
+              "neither": -16.38458333333333
+            },
+            "robust": -16.38458333333333,
+            "ci95": [
+              -25.009999999999998,
+              -7.16
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 4,
+              "no_overtime": 0,
+              "neither": 6
+            },
+            "completion_losses": 5,
+            "low_losses": 5,
+            "completed_per_day": -1.5833333333333333
+          },
+          "expensive": {
+            "views": {
+              "nominal": 38.51416666666667,
+              "no_disruption": 16.50583333333333,
+              "no_overtime": 30.49,
+              "neither": 8.481666666666666
+            },
+            "robust": 8.481666666666666,
+            "ci95": [
+              -4.023333333333333,
+              20.0475
+            ],
+            "nominal_losses": 2,
+            "losses_by_view": {
+              "nominal": 2,
+              "no_disruption": 2,
+              "no_overtime": 2,
+              "neither": 3
+            },
+            "completion_losses": 5,
+            "low_losses": 6,
+            "completed_per_day": -1.0833333333333333
+          }
+        }
+      },
+      "myopic": {
+        "metrics": {
+          "urgent_usd": 2153.35,
+          "urgent_service": 0.776049766718507,
+          "dense_usd": 928.49375,
+          "dense_service": 0.8236220472440945,
+          "expensive_usd": 1390.84,
+          "expensive_service": 0.8159509202453987,
+          "low_service": 0.7777777777777778,
+          "internal_completed": 4260,
+          "external_completed": 402,
+          "rejections": 837,
+          "canceled": 291,
+          "fees_usd": 5264.58,
+          "paid_hours": 121.20996583333333,
+          "km": 38224.932855,
+          "churn": 0,
+          "p95_ms": 0.083959,
+          "max_ms": 0.765916,
+          "deadline_misses": 0,
+          "contribution_per_day": 1490.8945833333332,
+          "completed": 4662,
+          "offered": 5790,
+          "service": 0.805181347150259,
+          "excluding_requests": 0.8665377176015474,
+          "truck_hours": 1692.2623808333333,
+          "failures": 0,
+          "mandatory": 648,
+          "mandatory_requested": 102,
+          "mandatory_canceled": 30,
+          "mandatory_done": 618,
+          "low_offered": 2538,
+          "low_done": 1974,
+          "low_declines": 402,
+          "mid_offered": 1515,
+          "mid_done": 1275,
+          "mid_declines": 201,
+          "high_offered": 1737,
+          "high_done": 1413,
+          "high_declines": 234,
+          "nominal": -76.685,
+          "no_disruption": -117.92111111111112,
+          "no_overtime": -92.97569444444444,
+          "neither": -134.21180555555554,
+          "robust_lift_usd_day": -134.21180555555554,
+          "regressed_days": 24
+        },
+        "flags": [
+          "completed 4662 < 5028",
+          "urgent_service 0.776050 < 0.823593",
+          "dense_service 0.823622 < 0.891837",
+          "expensive_service 0.815951 < 0.860143",
+          "low_service 0.777778 < 0.866675"
+        ],
+        "days": [
+          {
+            "day": "svc-sealed-100",
+            "profile": "urgent",
+            "lifts": [
+              -188.73666666666668,
+              -206.87,
+              -187.61,
+              -205.74333333333334
+            ],
+            "completed": -5,
+            "low": -2
+          },
+          {
+            "day": "svc-sealed-101",
+            "profile": "urgent",
+            "lifts": [
+              -102.47333333333333,
+              -128.87333333333333,
+              -157.18333333333334,
+              -183.58333333333334
+            ],
+            "completed": -4.666666666666667,
+            "low": -1.6666666666666667
+          },
+          {
+            "day": "svc-sealed-102",
+            "profile": "urgent",
+            "lifts": [
+              -62.04666666666667,
+              -106.44666666666667,
+              -74.66,
+              -119.06
+            ],
+            "completed": -3,
+            "low": -3
+          },
+          {
+            "day": "svc-sealed-103",
+            "profile": "urgent",
+            "lifts": [
+              -118.64666666666666,
+              -150.44666666666666,
+              -177.57,
+              -209.37
+            ],
+            "completed": -5.666666666666667,
+            "low": -2
+          },
+          {
+            "day": "svc-sealed-104",
+            "profile": "dense",
+            "lifts": [
+              -29.22,
+              -80.55333333333333,
+              -81.26666666666667,
+              -132.6
+            ],
+            "completed": -8.333333333333334,
+            "low": -9.333333333333334
+          },
+          {
+            "day": "svc-sealed-105",
+            "profile": "dense",
+            "lifts": [
+              22.106666666666666,
+              -65.62666666666667,
+              -48.79,
+              -136.52333333333334
+            ],
+            "completed": -11.666666666666666,
+            "low": -9.666666666666666
+          },
+          {
+            "day": "svc-sealed-106",
+            "profile": "dense",
+            "lifts": [
+              -38.92666666666667,
+              -88.72666666666667,
+              -33.986666666666665,
+              -83.78666666666666
+            ],
+            "completed": -0.6666666666666666,
+            "low": -0.6666666666666666
+          },
+          {
+            "day": "svc-sealed-107",
+            "profile": "dense",
+            "lifts": [
+              -34.88666666666666,
+              -50.88666666666666,
+              -48.82,
+              -64.82
+            ],
+            "completed": -3,
+            "low": -3
+          },
+          {
+            "day": "svc-sealed-108",
+            "profile": "expensive",
+            "lifts": [
+              -105.68333333333334,
+              -128.61666666666667,
+              -75.30666666666667,
+              -98.24
+            ],
+            "completed": -0.3333333333333333,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-109",
+            "profile": "expensive",
+            "lifts": [
+              -37.02333333333333,
+              -113.55666666666667,
+              -49.236666666666665,
+              -125.77
+            ],
+            "completed": -6,
+            "low": -2.3333333333333335
+          },
+          {
+            "day": "svc-sealed-110",
+            "profile": "expensive",
+            "lifts": [
+              -12.953333333333333,
+              -88.55333333333333,
+              -12.75,
+              -88.35
+            ],
+            "completed": -4.666666666666667,
+            "low": -5
+          },
+          {
+            "day": "svc-sealed-111",
+            "profile": "expensive",
+            "lifts": [
+              -122.18666666666667,
+              -165.38666666666666,
+              -114.17,
+              -157.37
+            ],
+            "completed": -4.666666666666667,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-112",
+            "profile": "urgent",
+            "lifts": [
+              -13.26,
+              -72.99333333333334,
+              -23.043333333333333,
+              -82.77666666666667
+            ],
+            "completed": -1.3333333333333333,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-113",
+            "profile": "urgent",
+            "lifts": [
+              -113.86,
+              -137.86,
+              -147.69,
+              -171.69
+            ],
+            "completed": -5.333333333333333,
+            "low": -4
+          },
+          {
+            "day": "svc-sealed-114",
+            "profile": "urgent",
+            "lifts": [
+              -88.92,
+              -139.32,
+              -109.19333333333333,
+              -159.59333333333333
+            ],
+            "completed": -3.6666666666666665,
+            "low": -2
+          },
+          {
+            "day": "svc-sealed-115",
+            "profile": "urgent",
+            "lifts": [
+              -312.71666666666664,
+              -367.78333333333336,
+              -319.21,
+              -374.27666666666664
+            ],
+            "completed": -8.333333333333334,
+            "low": -0.6666666666666666
+          },
+          {
+            "day": "svc-sealed-116",
+            "profile": "dense",
+            "lifts": [
+              -91.95,
+              -108.21666666666667,
+              -101.08666666666667,
+              -117.35333333333334
+            ],
+            "completed": -6.666666666666667,
+            "low": -6.666666666666667
+          },
+          {
+            "day": "svc-sealed-117",
+            "profile": "dense",
+            "lifts": [
+              20.23,
+              -59.10333333333333,
+              -10.243333333333334,
+              -89.57666666666667
+            ],
+            "completed": -3,
+            "low": -3
+          },
+          {
+            "day": "svc-sealed-118",
+            "profile": "dense",
+            "lifts": [
+              29.676666666666666,
+              -37.52333333333333,
+              -13.74,
+              -80.94
+            ],
+            "completed": -5,
+            "low": -5
+          },
+          {
+            "day": "svc-sealed-119",
+            "profile": "dense",
+            "lifts": [
+              -80.82333333333334,
+              -96.55666666666667,
+              -95.51333333333334,
+              -111.24666666666667
+            ],
+            "completed": -11.333333333333334,
+            "low": -11.333333333333334
+          },
+          {
+            "day": "svc-sealed-120",
+            "profile": "expensive",
+            "lifts": [
+              -71.30666666666667,
+              -92.30666666666667,
+              -75.93666666666667,
+              -96.93666666666667
+            ],
+            "completed": -4.333333333333333,
+            "low": -4
+          },
+          {
+            "day": "svc-sealed-121",
+            "profile": "expensive",
+            "lifts": [
+              -90.76,
+              -111.56,
+              -94.03666666666666,
+              -114.83666666666667
+            ],
+            "completed": -4.666666666666667,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-122",
+            "profile": "expensive",
+            "lifts": [
+              -113.35,
+              -126.95,
+              -102.37666666666667,
+              -115.97666666666667
+            ],
+            "completed": -4,
+            "low": -3.3333333333333335
+          },
+          {
+            "day": "svc-sealed-123",
+            "profile": "expensive",
+            "lifts": [
+              -82.72333333333333,
+              -105.39,
+              -77.99666666666667,
+              -100.66333333333333
+            ],
+            "completed": -6.666666666666667,
+            "low": -4
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": -76.685,
+            "no_disruption": -117.92111111111113,
+            "no_overtime": -92.97569444444444,
+            "neither": -134.21180555555554
+          },
+          "robust": -134.21180555555554,
+          "ci95": [
+            -155.87,
+            -115.84916666666668
+          ],
+          "nominal_losses": 21,
+          "losses_by_view": {
+            "nominal": 21,
+            "no_disruption": 24,
+            "no_overtime": 24,
+            "neither": 24
+          },
+          "completion_losses": 24,
+          "low_losses": 21,
+          "completed_per_day": -5.083333333333333
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": -125.0825,
+              "no_disruption": -163.82416666666668,
+              "no_overtime": -149.52,
+              "neither": -188.26166666666666
+            },
+            "robust": -188.26166666666666,
+            "ci95": [
+              -249.34583333333333,
+              -139.22333333333333
+            ],
+            "nominal_losses": 8,
+            "losses_by_view": {
+              "nominal": 8,
+              "no_disruption": 8,
+              "no_overtime": 8,
+              "neither": 8
+            },
+            "completion_losses": 8,
+            "low_losses": 8,
+            "completed_per_day": -4.625
+          },
+          "dense": {
+            "views": {
+              "nominal": -25.47416666666667,
+              "no_disruption": -73.39916666666667,
+              "no_overtime": -54.18083333333333,
+              "neither": -102.10583333333334
+            },
+            "robust": -102.10583333333334,
+            "ci95": [
+              -118.74041666666668,
+              -85.62375
+            ],
+            "nominal_losses": 5,
+            "losses_by_view": {
+              "nominal": 5,
+              "no_disruption": 8,
+              "no_overtime": 8,
+              "neither": 8
+            },
+            "completion_losses": 8,
+            "low_losses": 8,
+            "completed_per_day": -6.208333333333333
+          },
+          "expensive": {
+            "views": {
+              "nominal": -79.49833333333333,
+              "no_disruption": -116.54,
+              "no_overtime": -75.22625,
+              "neither": -112.26791666666666
+            },
+            "robust": -116.54,
+            "ci95": [
+              -133.37791666666666,
+              -103.10249999999999
+            ],
+            "nominal_losses": 8,
+            "losses_by_view": {
+              "nominal": 8,
+              "no_disruption": 8,
+              "no_overtime": 8,
+              "neither": 8
+            },
+            "completion_losses": 8,
+            "low_losses": 5,
+            "completed_per_day": -4.416666666666667
+          }
+        }
+      },
+      "hybrid": {
+        "metrics": {
+          "urgent_usd": 2222.71625,
+          "urgent_service": 0.8273716951788491,
+          "dense_usd": 902.315,
+          "dense_service": 0.8960629921259843,
+          "expensive_usd": 1363.3425,
+          "expensive_service": 0.8312883435582822,
+          "low_service": 0.8569739952718676,
+          "internal_completed": 4368,
+          "external_completed": 561,
+          "rejections": 561,
+          "canceled": 300,
+          "fees_usd": 7277.58,
+          "paid_hours": 153.26017,
+          "km": 39543.307716,
+          "churn": 0,
+          "p95_ms": 0.08725,
+          "max_ms": 0.179833,
+          "deadline_misses": 0,
+          "contribution_per_day": 1496.1245833333332,
+          "completed": 4929,
+          "offered": 5790,
+          "service": 0.8512953367875647,
+          "excluding_requests": 0.9213410702772404,
+          "truck_hours": 1728.7478408333334,
+          "failures": 0,
+          "mandatory": 648,
+          "mandatory_requested": 102,
+          "mandatory_canceled": 27,
+          "mandatory_done": 621,
+          "low_offered": 2538,
+          "low_done": 2175,
+          "low_declines": 204,
+          "mid_offered": 1515,
+          "mid_done": 1290,
+          "mid_declines": 171,
+          "high_offered": 1737,
+          "high_done": 1464,
+          "high_declines": 186,
+          "nominal": -71.455,
+          "no_disruption": -112.69111111111111,
+          "no_overtime": -75.42194444444445,
+          "neither": -116.65805555555556,
+          "robust_lift_usd_day": -116.65805555555556,
+          "regressed_days": 16
+        },
+        "flags": [
+          "completed 4929 < 5028",
+          "expensive_service 0.831288 < 0.860143",
+          "low_service 0.856974 < 0.866675"
+        ],
+        "days": [
+          {
+            "day": "svc-sealed-100",
+            "profile": "urgent",
+            "lifts": [
+              -59.446666666666665,
+              -77.58,
+              -71.87,
+              -90.00333333333333
+            ],
+            "completed": 1,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-101",
+            "profile": "urgent",
+            "lifts": [
+              -14.853333333333333,
+              -41.25333333333333,
+              -49.763333333333335,
+              -76.16333333333333
+            ],
+            "completed": 1.3333333333333333,
+            "low": 1.3333333333333333
+          },
+          {
+            "day": "svc-sealed-102",
+            "profile": "urgent",
+            "lifts": [
+              -31.766666666666666,
+              -76.16666666666667,
+              -47.17,
+              -91.57
+            ],
+            "completed": 0,
+            "low": -2
+          },
+          {
+            "day": "svc-sealed-103",
+            "profile": "urgent",
+            "lifts": [
+              -45.18666666666667,
+              -76.98666666666666,
+              -77.28,
+              -109.08
+            ],
+            "completed": -1.6666666666666667,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-104",
+            "profile": "dense",
+            "lifts": [
+              -46.32,
+              -97.65333333333334,
+              -88.50666666666666,
+              -139.84
+            ],
+            "completed": -1.3333333333333333,
+            "low": -1.3333333333333333
+          },
+          {
+            "day": "svc-sealed-105",
+            "profile": "dense",
+            "lifts": [
+              -29.183333333333334,
+              -116.91666666666667,
+              -29.08,
+              -116.81333333333333
+            ],
+            "completed": 0.3333333333333333,
+            "low": 0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-106",
+            "profile": "dense",
+            "lifts": [
+              -51.71666666666667,
+              -101.51666666666667,
+              -45.22666666666667,
+              -95.02666666666667
+            ],
+            "completed": -2.6666666666666665,
+            "low": -2.6666666666666665
+          },
+          {
+            "day": "svc-sealed-107",
+            "profile": "dense",
+            "lifts": [
+              -67.59666666666666,
+              -83.59666666666666,
+              -48.27,
+              -64.27
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-108",
+            "profile": "expensive",
+            "lifts": [
+              -127.18333333333334,
+              -150.11666666666667,
+              -100.76666666666667,
+              -123.7
+            ],
+            "completed": -0.3333333333333333,
+            "low": 1
+          },
+          {
+            "day": "svc-sealed-109",
+            "profile": "expensive",
+            "lifts": [
+              19.416666666666668,
+              -57.11666666666667,
+              24.293333333333333,
+              -52.24
+            ],
+            "completed": -3,
+            "low": -4.333333333333333
+          },
+          {
+            "day": "svc-sealed-110",
+            "profile": "expensive",
+            "lifts": [
+              -88.93333333333334,
+              -164.53333333333333,
+              -62.58,
+              -138.18
+            ],
+            "completed": -3.6666666666666665,
+            "low": -3
+          },
+          {
+            "day": "svc-sealed-111",
+            "profile": "expensive",
+            "lifts": [
+              -220.26666666666668,
+              -263.46666666666664,
+              -212.09,
+              -255.29
+            ],
+            "completed": -4.666666666666667,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-112",
+            "profile": "urgent",
+            "lifts": [
+              -27.65,
+              -87.38333333333334,
+              -34.52333333333333,
+              -94.25666666666666
+            ],
+            "completed": -1.3333333333333333,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-113",
+            "profile": "urgent",
+            "lifts": [
+              -147.59,
+              -171.59,
+              -177.74,
+              -201.74
+            ],
+            "completed": -0.3333333333333333,
+            "low": 2
+          },
+          {
+            "day": "svc-sealed-114",
+            "profile": "urgent",
+            "lifts": [
+              -107.09,
+              -157.49,
+              -125.44333333333333,
+              -175.84333333333333
+            ],
+            "completed": -0.6666666666666666,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-115",
+            "profile": "urgent",
+            "lifts": [
+              -12.146666666666667,
+              -67.21333333333334,
+              -22.51,
+              -77.57666666666667
+            ],
+            "completed": -2.3333333333333335,
+            "low": -1.6666666666666667
+          },
+          {
+            "day": "svc-sealed-116",
+            "profile": "dense",
+            "lifts": [
+              -95.21,
+              -111.47666666666667,
+              -86.87666666666667,
+              -103.14333333333333
+            ],
+            "completed": -2.6666666666666665,
+            "low": -2.6666666666666665
+          },
+          {
+            "day": "svc-sealed-117",
+            "profile": "dense",
+            "lifts": [
+              1.2,
+              -78.13333333333334,
+              -11.303333333333333,
+              -90.63666666666667
+            ],
+            "completed": 0,
+            "low": 1
+          },
+          {
+            "day": "svc-sealed-118",
+            "profile": "dense",
+            "lifts": [
+              44.81666666666667,
+              -22.383333333333333,
+              41.25,
+              -25.95
+            ],
+            "completed": 2,
+            "low": 2
+          },
+          {
+            "day": "svc-sealed-119",
+            "profile": "dense",
+            "lifts": [
+              -169.21333333333334,
+              -184.94666666666666,
+              -176.23333333333332,
+              -191.96666666666667
+            ],
+            "completed": 0.6666666666666666,
+            "low": 0.6666666666666666
+          },
+          {
+            "day": "svc-sealed-120",
+            "profile": "expensive",
+            "lifts": [
+              -57.21666666666667,
+              -78.21666666666667,
+              -57.43666666666667,
+              -78.43666666666667
+            ],
+            "completed": -1.3333333333333333,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-121",
+            "profile": "expensive",
+            "lifts": [
+              -131.4,
+              -152.2,
+              -119.67666666666666,
+              -140.47666666666666
+            ],
+            "completed": -5.666666666666667,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-122",
+            "profile": "expensive",
+            "lifts": [
+              -145.5,
+              -159.1,
+              -150.31666666666666,
+              -163.91666666666666
+            ],
+            "completed": -4,
+            "low": -2.3333333333333335
+          },
+          {
+            "day": "svc-sealed-123",
+            "profile": "expensive",
+            "lifts": [
+              -104.88333333333334,
+              -127.55,
+              -81.00666666666666,
+              -103.67333333333333
+            ],
+            "completed": -2.6666666666666665,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": -71.455,
+            "no_disruption": -112.69111111111111,
+            "no_overtime": -75.42194444444445,
+            "neither": -116.65805555555556
+          },
+          "robust": -116.65805555555556,
+          "ci95": [
+            -137.50402777777776,
+            -97.75083333333333
+          ],
+          "nominal_losses": 21,
+          "losses_by_view": {
+            "nominal": 21,
+            "no_disruption": 24,
+            "no_overtime": 22,
+            "neither": 24
+          },
+          "completion_losses": 16,
+          "low_losses": 13,
+          "completed_per_day": -1.375
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": -55.71625,
+              "no_disruption": -94.45791666666668,
+              "no_overtime": -75.78750000000001,
+              "neither": -114.52916666666667
+            },
+            "robust": -114.52916666666667,
+            "ci95": [
+              -147.40375,
+              -87.23791666666666
+            ],
+            "nominal_losses": 8,
+            "losses_by_view": {
+              "nominal": 8,
+              "no_disruption": 8,
+              "no_overtime": 8,
+              "neither": 8
+            },
+            "completion_losses": 5,
+            "low_losses": 4,
+            "completed_per_day": -0.5
+          },
+          "dense": {
+            "views": {
+              "nominal": -51.65291666666666,
+              "no_disruption": -99.57791666666667,
+              "no_overtime": -55.530833333333334,
+              "neither": -103.45583333333333
+            },
+            "robust": -103.45583333333333,
+            "ci95": [
+              -135.96,
+              -74.01666666666667
+            ],
+            "nominal_losses": 6,
+            "losses_by_view": {
+              "nominal": 6,
+              "no_disruption": 8,
+              "no_overtime": 7,
+              "neither": 8
+            },
+            "completion_losses": 3,
+            "low_losses": 3,
+            "completed_per_day": -0.4583333333333333
+          },
+          "expensive": {
+            "views": {
+              "nominal": -106.99583333333334,
+              "no_disruption": -144.0375,
+              "no_overtime": -94.9475,
+              "neither": -131.98916666666668
+            },
+            "robust": -144.0375,
+            "ci95": [
+              -185.4375,
+              -105.23541666666667
+            ],
+            "nominal_losses": 7,
+            "losses_by_view": {
+              "nominal": 7,
+              "no_disruption": 8,
+              "no_overtime": 7,
+              "neither": 8
+            },
+            "completion_losses": 8,
+            "low_losses": 6,
+            "completed_per_day": -3.1666666666666665
+          }
+        }
+      },
+      "winner": {
+        "metrics": {
+          "urgent_usd": 2321.460833333333,
+          "urgent_service": 0.8475894245723172,
+          "dense_usd": 955.9241666666666,
+          "dense_service": 0.9039370078740158,
+          "expensive_usd": 1472.5795833333334,
+          "expensive_service": 0.8711656441717791,
+          "low_service": 0.871946414499606,
+          "internal_completed": 4831,
+          "external_completed": 230,
+          "rejections": 450,
+          "canceled": 279,
+          "fees_usd": 3230.83,
+          "paid_hours": 163.83007388888888,
+          "km": 36632.57796,
+          "churn": 1575,
+          "p95_ms": 13.655083,
+          "max_ms": 17.840583,
+          "deadline_misses": 0,
+          "contribution_per_day": 1583.3215277777776,
+          "completed": 5061,
+          "offered": 5790,
+          "service": 0.8740932642487047,
+          "excluding_requests": 0.9366000429830217,
+          "truck_hours": 1711.5888141666667,
+          "failures": 0,
+          "mandatory": 648,
+          "mandatory_requested": 102,
+          "mandatory_canceled": 25,
+          "mandatory_done": 623,
+          "low_offered": 2538,
+          "low_done": 2213,
+          "low_declines": 183,
+          "mid_offered": 1515,
+          "mid_done": 1345,
+          "mid_declines": 119,
+          "high_offered": 1737,
+          "high_done": 1503,
+          "high_declines": 148,
+          "nominal": 15.741944444444446,
+          "no_disruption": 14.866944444444446,
+          "no_overtime": 16.434305555555557,
+          "neither": 15.559305555555556,
+          "robust_lift_usd_day": 14.866944444444446,
+          "regressed_days": 3
+        },
+        "flags": [],
+        "days": [
+          {
+            "day": "svc-sealed-100",
+            "profile": "urgent",
+            "lifts": [
+              3.74,
+              -0.7933333333333333,
+              4.576666666666667,
+              0.043333333333333335
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-101",
+            "profile": "urgent",
+            "lifts": [
+              -1.7066666666666668,
+              -1.7066666666666668,
+              -0.96,
+              -0.96
+            ],
+            "completed": 0.3333333333333333,
+            "low": 0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-102",
+            "profile": "urgent",
+            "lifts": [
+              139.85333333333332,
+              150.65333333333334,
+              139.31333333333333,
+              150.11333333333334
+            ],
+            "completed": 3.6666666666666665,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-103",
+            "profile": "urgent",
+            "lifts": [
+              69.93333333333334,
+              69.93333333333334,
+              79.35666666666667,
+              79.35666666666667
+            ],
+            "completed": 2.6666666666666665,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-104",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-105",
+            "profile": "dense",
+            "lifts": [
+              -3.0433333333333334,
+              3.49,
+              -7.483333333333333,
+              -0.95
+            ],
+            "completed": 0.3333333333333333,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-106",
+            "profile": "dense",
+            "lifts": [
+              -0.4033333333333333,
+              -0.4033333333333333,
+              0.006666666666666667,
+              0.006666666666666667
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-107",
+            "profile": "dense",
+            "lifts": [
+              -0.9033333333333333,
+              -1.7033333333333334,
+              -0.9466666666666667,
+              -1.7466666666666666
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-108",
+            "profile": "expensive",
+            "lifts": [
+              2.6933333333333334,
+              2.6933333333333334,
+              1.6933333333333334,
+              1.6933333333333334
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-109",
+            "profile": "expensive",
+            "lifts": [
+              2.256666666666667,
+              0.39,
+              1.2833333333333334,
+              -0.5833333333333334
+            ],
+            "completed": 0,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-110",
+            "profile": "expensive",
+            "lifts": [
+              13.346666666666666,
+              2.1466666666666665,
+              15.916666666666666,
+              4.716666666666667
+            ],
+            "completed": 0.3333333333333333,
+            "low": -0.6666666666666666
+          },
+          {
+            "day": "svc-sealed-111",
+            "profile": "expensive",
+            "lifts": [
+              -0.38,
+              -10.58,
+              -0.11666666666666667,
+              -10.316666666666666
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-112",
+            "profile": "urgent",
+            "lifts": [
+              40.903333333333336,
+              39.03666666666667,
+              40.903333333333336,
+              39.03666666666667
+            ],
+            "completed": 1,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-113",
+            "profile": "urgent",
+            "lifts": [
+              36.026666666666664,
+              32.42666666666667,
+              33.74,
+              30.14
+            ],
+            "completed": 1.6666666666666667,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-114",
+            "profile": "urgent",
+            "lifts": [
+              -30.61,
+              -36.61,
+              -31.533333333333335,
+              -37.53333333333333
+            ],
+            "completed": -1.6666666666666667,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-115",
+            "profile": "urgent",
+            "lifts": [
+              86.08666666666667,
+              95.42,
+              93.07666666666667,
+              102.41
+            ],
+            "completed": 1.3333333333333333,
+            "low": -1.6666666666666667
+          },
+          {
+            "day": "svc-sealed-116",
+            "profile": "dense",
+            "lifts": [
+              2.3466666666666667,
+              1.28,
+              1.9266666666666667,
+              0.86
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-117",
+            "profile": "dense",
+            "lifts": [
+              12.263333333333334,
+              8.53,
+              12.76,
+              9.026666666666667
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-118",
+            "profile": "dense",
+            "lifts": [
+              0.3,
+              0.3,
+              0.17666666666666667,
+              0.17666666666666667
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-sealed-119",
+            "profile": "dense",
+            "lifts": [
+              5.09,
+              4.556666666666667,
+              3.73,
+              3.1966666666666668
+            ],
+            "completed": 1,
+            "low": 1
+          },
+          {
+            "day": "svc-sealed-120",
+            "profile": "expensive",
+            "lifts": [
+              13.01,
+              11.81,
+              12.64,
+              11.44
+            ],
+            "completed": 0.6666666666666666,
+            "low": 0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-121",
+            "profile": "expensive",
+            "lifts": [
+              -5.923333333333333,
+              -8.056666666666667,
+              -7.51,
+              -9.643333333333333
+            ],
+            "completed": -0.3333333333333333,
+            "low": -1
+          },
+          {
+            "day": "svc-sealed-122",
+            "profile": "expensive",
+            "lifts": [
+              -11.743333333333334,
+              -9.61,
+              -7.26,
+              -5.126666666666667
+            ],
+            "completed": -0.3333333333333333,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-sealed-123",
+            "profile": "expensive",
+            "lifts": [
+              4.67,
+              3.6033333333333335,
+              9.133333333333333,
+              8.066666666666666
+            ],
+            "completed": 0.3333333333333333,
+            "low": 0.3333333333333333
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": 15.741944444444444,
+            "no_disruption": 14.866944444444444,
+            "no_overtime": 16.434305555555557,
+            "neither": 15.559305555555556
+          },
+          "robust": 14.866944444444444,
+          "ci95": [
+            1.9695833333333335,
+            28.107499999999998
+          ],
+          "nominal_losses": 8,
+          "losses_by_view": {
+            "nominal": 8,
+            "no_disruption": 8,
+            "no_overtime": 7,
+            "neither": 8
+          },
+          "completion_losses": 3,
+          "low_losses": 9,
+          "completed_per_day": 0.4583333333333333
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": 43.028333333333336,
+              "no_disruption": 43.545,
+              "no_overtime": 44.80916666666667,
+              "neither": 45.325833333333335
+            },
+            "robust": 43.028333333333336,
+            "ci95": [
+              6.381666666666667,
+              79.14708333333333
+            ],
+            "nominal_losses": 2,
+            "losses_by_view": {
+              "nominal": 2,
+              "no_disruption": 3,
+              "no_overtime": 2,
+              "neither": 2
+            },
+            "completion_losses": 1,
+            "low_losses": 4,
+            "completed_per_day": 1.125
+          },
+          "dense": {
+            "views": {
+              "nominal": 1.95625,
+              "no_disruption": 2.00625,
+              "no_overtime": 1.27125,
+              "neither": 1.32125
+            },
+            "robust": 1.27125,
+            "ci95": [
+              -2.1595833333333334,
+              3.7733333333333334
+            ],
+            "nominal_losses": 3,
+            "losses_by_view": {
+              "nominal": 3,
+              "no_disruption": 2,
+              "no_overtime": 2,
+              "neither": 2
+            },
+            "completion_losses": 0,
+            "low_losses": 1,
+            "completed_per_day": 0.16666666666666666
+          },
+          "expensive": {
+            "views": {
+              "nominal": 2.24125,
+              "no_disruption": -0.9504166666666666,
+              "no_overtime": 3.2225,
+              "neither": 0.030833333333333338
+            },
+            "robust": -0.9504166666666666,
+            "ci95": [
+              -5.95875,
+              4.085833333333333
+            ],
+            "nominal_losses": 3,
+            "losses_by_view": {
+              "nominal": 3,
+              "no_disruption": 3,
+              "no_overtime": 3,
+              "neither": 4
+            },
+            "completion_losses": 2,
+            "low_losses": 4,
+            "completed_per_day": 0.08333333333333333
+          }
+        }
+      }
+    },
+    "stress": {
+      "road": {
+        "metrics": {
+          "urgent_usd": 2435.5241666666666,
+          "urgent_service": 0.9612159329140462,
+          "dense_usd": 856.4883333333332,
+          "dense_service": 0.9085173501577287,
+          "expensive_usd": 1371.801666666667,
+          "expensive_service": 0.9426751592356688,
+          "low_service": 0.9282990083905416,
+          "internal_completed": 2388,
+          "external_completed": 281,
+          "rejections": 0,
+          "canceled": 178,
+          "fees_usd": 4403.84,
+          "paid_hours": 91.84164388888888,
+          "km": 18079.08837,
+          "churn": 760,
+          "p95_ms": 6.491667,
+          "max_ms": 8.777416,
+          "deadline_misses": 0,
+          "contribution_per_day": 1554.6047222222223,
+          "completed": 2669,
+          "offered": 2847,
+          "service": 0.9374780470670881,
+          "excluding_requests": 1.0,
+          "truck_hours": 844.0674711111111,
+          "failures": 0,
+          "mandatory": 2847,
+          "mandatory_requested": 627,
+          "mandatory_canceled": 178,
+          "mandatory_done": 2669,
+          "low_offered": 1311,
+          "low_done": 1217,
+          "low_declines": 0,
+          "mid_offered": 711,
+          "mid_done": 673,
+          "mid_declines": 0,
+          "high_offered": 825,
+          "high_done": 779,
+          "high_declines": 0,
+          "nominal": 0.0,
+          "no_disruption": 0.0,
+          "no_overtime": 0.0,
+          "neither": 0.0,
+          "robust_lift_usd_day": 0.0,
+          "regressed_days": 0
+        },
+        "flags": [],
+        "days": [
+          {
+            "day": "svc-stress-200",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-201",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-202",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-203",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-204",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-205",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-206",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-207",
+            "profile": "dense",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-208",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-209",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-210",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-211",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": 0.0,
+            "no_disruption": 0.0,
+            "no_overtime": 0.0,
+            "neither": 0.0
+          },
+          "robust": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nominal_losses": 0,
+          "losses_by_view": {
+            "nominal": 0,
+            "no_disruption": 0,
+            "no_overtime": 0,
+            "neither": 0
+          },
+          "completion_losses": 0,
+          "low_losses": 0,
+          "completed_per_day": 0
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": 0.0,
+              "no_disruption": 0.0,
+              "no_overtime": 0.0,
+              "neither": 0.0
+            },
+            "robust": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 0,
+              "no_overtime": 0,
+              "neither": 0
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 0
+          },
+          "dense": {
+            "views": {
+              "nominal": 0.0,
+              "no_disruption": 0.0,
+              "no_overtime": 0.0,
+              "neither": 0.0
+            },
+            "robust": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 0,
+              "no_overtime": 0,
+              "neither": 0
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 0
+          },
+          "expensive": {
+            "views": {
+              "nominal": 0.0,
+              "no_disruption": 0.0,
+              "no_overtime": 0.0,
+              "neither": 0.0
+            },
+            "robust": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 0,
+              "no_overtime": 0,
+              "neither": 0
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 0
+          }
+        }
+      },
+      "economic": {
+        "metrics": {
+          "urgent_usd": 2470.38,
+          "urgent_service": 0.9622641509433962,
+          "dense_usd": 890.2858333333335,
+          "dense_service": 0.9348054679284963,
+          "expensive_usd": 1401.2066666666665,
+          "expensive_service": 0.945859872611465,
+          "low_service": 0.9450800915331807,
+          "internal_completed": 2242,
+          "external_completed": 456,
+          "rejections": 0,
+          "canceled": 149,
+          "fees_usd": 6316.48,
+          "paid_hours": 59.87504805555555,
+          "km": 16930.668031,
+          "churn": 395,
+          "p95_ms": 7.819958,
+          "max_ms": 10.705417,
+          "deadline_misses": 0,
+          "contribution_per_day": 1587.2908333333335,
+          "completed": 2698,
+          "offered": 2847,
+          "service": 0.9476642079381805,
+          "excluding_requests": 1.0,
+          "truck_hours": 797.4711777777778,
+          "failures": 0,
+          "mandatory": 2847,
+          "mandatory_requested": 627,
+          "mandatory_canceled": 149,
+          "mandatory_done": 2698,
+          "low_offered": 1311,
+          "low_done": 1239,
+          "low_declines": 0,
+          "mid_offered": 711,
+          "mid_done": 678,
+          "mid_declines": 0,
+          "high_offered": 825,
+          "high_done": 781,
+          "high_declines": 0,
+          "nominal": 32.68611111111111,
+          "no_disruption": 11.102777777777778,
+          "no_overtime": 2.9213888888888877,
+          "neither": -18.661944444444444,
+          "robust_lift_usd_day": -18.661944444444444,
+          "regressed_days": 2
+        },
+        "flags": [],
+        "days": [
+          {
+            "day": "svc-stress-200",
+            "profile": "urgent",
+            "lifts": [
+              14.076666666666666,
+              -26.05666666666667,
+              -18.686666666666667,
+              -58.82
+            ],
+            "completed": -0.6666666666666666,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-201",
+            "profile": "urgent",
+            "lifts": [
+              45.74,
+              26.14,
+              20.863333333333333,
+              1.2633333333333334
+            ],
+            "completed": 0.3333333333333333,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-202",
+            "profile": "urgent",
+            "lifts": [
+              -16.376666666666665,
+              -19.843333333333334,
+              -25.413333333333334,
+              -28.88
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-203",
+            "profile": "urgent",
+            "lifts": [
+              95.98333333333333,
+              86.98333333333333,
+              -10.51,
+              -19.51
+            ],
+            "completed": 0.6666666666666666,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-stress-204",
+            "profile": "dense",
+            "lifts": [
+              44.093333333333334,
+              -10.04,
+              34.78666666666667,
+              -19.346666666666668
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-205",
+            "profile": "dense",
+            "lifts": [
+              -4.536666666666667,
+              -30.336666666666666,
+              -39.24666666666667,
+              -65.04666666666667
+            ],
+            "completed": 3.6666666666666665,
+            "low": 3
+          },
+          {
+            "day": "svc-stress-206",
+            "profile": "dense",
+            "lifts": [
+              66.79333333333334,
+              54.193333333333335,
+              -31.563333333333333,
+              -44.163333333333334
+            ],
+            "completed": 2.3333333333333335,
+            "low": 2.3333333333333335
+          },
+          {
+            "day": "svc-stress-207",
+            "profile": "dense",
+            "lifts": [
+              28.84,
+              10.84,
+              4.296666666666667,
+              -13.703333333333333
+            ],
+            "completed": 2.3333333333333335,
+            "low": 2.3333333333333335
+          },
+          {
+            "day": "svc-stress-208",
+            "profile": "expensive",
+            "lifts": [
+              8.596666666666666,
+              6.196666666666666,
+              3.763333333333333,
+              1.3633333333333333
+            ],
+            "completed": 0.3333333333333333,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-209",
+            "profile": "expensive",
+            "lifts": [
+              78.55666666666667,
+              16.956666666666667,
+              74.24,
+              12.64
+            ],
+            "completed": 1,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-210",
+            "profile": "expensive",
+            "lifts": [
+              27.2,
+              20.533333333333335,
+              27.493333333333332,
+              20.826666666666668
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-211",
+            "profile": "expensive",
+            "lifts": [
+              3.2666666666666666,
+              -2.3333333333333335,
+              -4.966666666666667,
+              -10.566666666666666
+            ],
+            "completed": -0.3333333333333333,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": 32.68611111111111,
+            "no_disruption": 11.102777777777776,
+            "no_overtime": 2.9213888888888877,
+            "neither": -18.661944444444444
+          },
+          "robust": -18.661944444444444,
+          "ci95": [
+            -29.42027777777778,
+            -8.500555555555556
+          ],
+          "nominal_losses": 2,
+          "losses_by_view": {
+            "nominal": 2,
+            "no_disruption": 5,
+            "no_overtime": 6,
+            "neither": 8
+          },
+          "completion_losses": 2,
+          "low_losses": 1,
+          "completed_per_day": 0.8055555555555556
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": 34.85583333333334,
+              "no_disruption": 16.805833333333332,
+              "no_overtime": -8.436666666666667,
+              "neither": -26.486666666666668
+            },
+            "robust": -26.486666666666668,
+            "ci95": [
+              -48.9925,
+              -6.2725
+            ],
+            "nominal_losses": 1,
+            "losses_by_view": {
+              "nominal": 1,
+              "no_disruption": 2,
+              "no_overtime": 3,
+              "neither": 3
+            },
+            "completion_losses": 1,
+            "low_losses": 1,
+            "completed_per_day": 0.08333333333333333
+          },
+          "dense": {
+            "views": {
+              "nominal": 33.7975,
+              "no_disruption": 6.1641666666666675,
+              "no_overtime": -7.931666666666667,
+              "neither": -35.565
+            },
+            "robust": -35.565,
+            "ci95": [
+              -54.605000000000004,
+              -16.525
+            ],
+            "nominal_losses": 1,
+            "losses_by_view": {
+              "nominal": 1,
+              "no_disruption": 2,
+              "no_overtime": 2,
+              "neither": 4
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 2.0833333333333335
+          },
+          "expensive": {
+            "views": {
+              "nominal": 29.405,
+              "no_disruption": 10.338333333333333,
+              "no_overtime": 25.132499999999997,
+              "neither": 6.065833333333334
+            },
+            "robust": 6.065833333333334,
+            "ci95": [
+              -4.765,
+              16.733333333333334
+            ],
+            "nominal_losses": 0,
+            "losses_by_view": {
+              "nominal": 0,
+              "no_disruption": 1,
+              "no_overtime": 1,
+              "neither": 1
+            },
+            "completion_losses": 1,
+            "low_losses": 0,
+            "completed_per_day": 0.25
+          }
+        }
+      },
+      "myopic": {
+        "metrics": {
+          "urgent_usd": 2412.6725,
+          "urgent_service": 0.9685534591194969,
+          "dense_usd": 837.345,
+          "dense_service": 0.9242902208201893,
+          "expensive_usd": 1220.0375,
+          "expensive_service": 0.9299363057324841,
+          "low_service": 0.9359267734553776,
+          "internal_completed": 2049,
+          "external_completed": 630,
+          "rejections": 0,
+          "canceled": 168,
+          "fees_usd": 8890.35,
+          "paid_hours": 57.27816333333333,
+          "km": 18891.011469,
+          "churn": 0,
+          "p95_ms": 0.082291,
+          "max_ms": 0.132709,
+          "deadline_misses": 0,
+          "contribution_per_day": 1490.0183333333334,
+          "completed": 2679,
+          "offered": 2847,
+          "service": 0.9409905163329821,
+          "excluding_requests": 1.0,
+          "truck_hours": 824.2406566666667,
+          "failures": 0,
+          "mandatory": 2847,
+          "mandatory_requested": 627,
+          "mandatory_canceled": 168,
+          "mandatory_done": 2679,
+          "low_offered": 1311,
+          "low_done": 1227,
+          "low_declines": 0,
+          "mid_offered": 711,
+          "mid_done": 666,
+          "mid_declines": 0,
+          "high_offered": 825,
+          "high_done": 786,
+          "high_declines": 0,
+          "nominal": -64.58638888888888,
+          "no_disruption": -102.14194444444445,
+          "no_overtime": -98.52027777777778,
+          "neither": -136.07583333333332,
+          "robust_lift_usd_day": -136.07583333333332,
+          "regressed_days": 4
+        },
+        "flags": [
+          "expensive_service 0.929936 < 0.932675"
+        ],
+        "days": [
+          {
+            "day": "svc-stress-200",
+            "profile": "urgent",
+            "lifts": [
+              -7.963333333333333,
+              -55.56333333333333,
+              -77.14,
+              -124.74
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-201",
+            "profile": "urgent",
+            "lifts": [
+              -8.493333333333334,
+              -50.49333333333333,
+              -76.91666666666667,
+              -118.91666666666667
+            ],
+            "completed": 1.3333333333333333,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-202",
+            "profile": "urgent",
+            "lifts": [
+              -18.07,
+              -29.803333333333335,
+              -20.213333333333335,
+              -31.946666666666665
+            ],
+            "completed": 2,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-203",
+            "profile": "urgent",
+            "lifts": [
+              -56.88,
+              -80.28,
+              -173.06333333333333,
+              -196.46333333333334
+            ],
+            "completed": -1,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-204",
+            "profile": "dense",
+            "lifts": [
+              30.716666666666665,
+              -34.61666666666667,
+              19.803333333333335,
+              -45.53
+            ],
+            "completed": 0,
+            "low": -1
+          },
+          {
+            "day": "svc-stress-205",
+            "profile": "dense",
+            "lifts": [
+              -78.98666666666666,
+              -125.18666666666667,
+              -111.33333333333333,
+              -157.53333333333333
+            ],
+            "completed": 2.6666666666666665,
+            "low": 2
+          },
+          {
+            "day": "svc-stress-206",
+            "profile": "dense",
+            "lifts": [
+              23.083333333333332,
+              -9.916666666666666,
+              -71.49666666666667,
+              -104.49666666666667
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-207",
+            "profile": "dense",
+            "lifts": [
+              -51.38666666666666,
+              -109.58666666666667,
+              -162.09,
+              -220.29
+            ],
+            "completed": 2.3333333333333335,
+            "low": 2.3333333333333335
+          },
+          {
+            "day": "svc-stress-208",
+            "profile": "expensive",
+            "lifts": [
+              -88.43333333333334,
+              -104.16666666666667,
+              -74.34666666666666,
+              -90.08
+            ],
+            "completed": 1,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-209",
+            "profile": "expensive",
+            "lifts": [
+              -203.63666666666666,
+              -270.83666666666664,
+              -163.02,
+              -230.22
+            ],
+            "completed": -1,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-210",
+            "profile": "expensive",
+            "lifts": [
+              -153.61666666666667,
+              -179.48333333333332,
+              -133.8,
+              -159.66666666666666
+            ],
+            "completed": -1.6666666666666667,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-211",
+            "profile": "expensive",
+            "lifts": [
+              -161.37,
+              -175.77,
+              -138.62666666666667,
+              -153.02666666666667
+            ],
+            "completed": -2.3333333333333335,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": -64.58638888888889,
+            "no_disruption": -102.14194444444445,
+            "no_overtime": -98.52027777777778,
+            "neither": -136.07583333333335
+          },
+          "robust": -136.07583333333335,
+          "ci95": [
+            -168.68472222222223,
+            -103.53666666666668
+          ],
+          "nominal_losses": 10,
+          "losses_by_view": {
+            "nominal": 10,
+            "no_disruption": 12,
+            "no_overtime": 11,
+            "neither": 12
+          },
+          "completion_losses": 4,
+          "low_losses": 1,
+          "completed_per_day": 0.27777777777777773
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": -22.851666666666667,
+              "no_disruption": -54.035,
+              "no_overtime": -86.83333333333333,
+              "neither": -118.01666666666667
+            },
+            "robust": -118.01666666666667,
+            "ci95": [
+              -177.07666666666668,
+              -55.144999999999996
+            ],
+            "nominal_losses": 4,
+            "losses_by_view": {
+              "nominal": 4,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 1,
+            "low_losses": 0,
+            "completed_per_day": 0.5833333333333333
+          },
+          "dense": {
+            "views": {
+              "nominal": -19.14333333333333,
+              "no_disruption": -69.82666666666667,
+              "no_overtime": -81.27916666666667,
+              "neither": -131.9625
+            },
+            "robust": -131.9625,
+            "ci95": [
+              -191.34166666666667,
+              -73.53083333333333
+            ],
+            "nominal_losses": 2,
+            "losses_by_view": {
+              "nominal": 2,
+              "no_disruption": 4,
+              "no_overtime": 3,
+              "neither": 4
+            },
+            "completion_losses": 0,
+            "low_losses": 1,
+            "completed_per_day": 1.25
+          },
+          "expensive": {
+            "views": {
+              "nominal": -151.76416666666665,
+              "no_disruption": -182.56416666666667,
+              "no_overtime": -127.44833333333334,
+              "neither": -158.24833333333333
+            },
+            "robust": -182.56416666666667,
+            "ci95": [
+              -247.07,
+              -122.99583333333334
+            ],
+            "nominal_losses": 4,
+            "losses_by_view": {
+              "nominal": 4,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 3,
+            "low_losses": 0,
+            "completed_per_day": -1.0
+          }
+        }
+      },
+      "hybrid": {
+        "metrics": {
+          "urgent_usd": 2361.335,
+          "urgent_service": 0.949685534591195,
+          "dense_usd": 800.8425,
+          "dense_service": 0.9305993690851735,
+          "expensive_usd": 1234.8875,
+          "expensive_service": 0.9203821656050956,
+          "low_service": 0.9427917620137299,
+          "internal_completed": 1890,
+          "external_completed": 768,
+          "rejections": 0,
+          "canceled": 189,
+          "fees_usd": 10821.63,
+          "paid_hours": 38.73177,
+          "km": 17523.290931,
+          "churn": 0,
+          "p95_ms": 0.089709,
+          "max_ms": 0.171667,
+          "deadline_misses": 0,
+          "contribution_per_day": 1465.6883333333333,
+          "completed": 2658,
+          "offered": 2847,
+          "service": 0.9336143308746049,
+          "excluding_requests": 1.0,
+          "truck_hours": 798.2244408333333,
+          "failures": 0,
+          "mandatory": 2847,
+          "mandatory_requested": 627,
+          "mandatory_canceled": 189,
+          "mandatory_done": 2658,
+          "low_offered": 1311,
+          "low_done": 1236,
+          "low_declines": 0,
+          "mid_offered": 711,
+          "mid_done": 648,
+          "mid_declines": 0,
+          "high_offered": 825,
+          "high_done": 774,
+          "high_declines": 0,
+          "nominal": -88.91638888888889,
+          "no_disruption": -126.47194444444445,
+          "no_overtime": -140.78527777777776,
+          "neither": -178.34083333333334,
+          "robust_lift_usd_day": -178.34083333333334,
+          "regressed_days": 6
+        },
+        "flags": [
+          "completed 2658 < 2669",
+          "urgent_service 0.949686 < 0.951216",
+          "expensive_service 0.920382 < 0.932675"
+        ],
+        "days": [
+          {
+            "day": "svc-stress-200",
+            "profile": "urgent",
+            "lifts": [
+              -70.39333333333333,
+              -117.99333333333334,
+              -140.49,
+              -188.09
+            ],
+            "completed": -1,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-201",
+            "profile": "urgent",
+            "lifts": [
+              -147.77333333333334,
+              -189.77333333333334,
+              -219.62666666666667,
+              -261.62666666666667
+            ],
+            "completed": -1.6666666666666667,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-202",
+            "profile": "urgent",
+            "lifts": [
+              -85.57,
+              -97.30333333333333,
+              -104.68333333333334,
+              -116.41666666666667
+            ],
+            "completed": -1,
+            "low": -1
+          },
+          {
+            "day": "svc-stress-203",
+            "profile": "urgent",
+            "lifts": [
+              6.98,
+              -16.42,
+              -144.21333333333334,
+              -167.61333333333334
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-204",
+            "profile": "dense",
+            "lifts": [
+              -20.60333333333333,
+              -85.93666666666667,
+              -32.97666666666667,
+              -98.31
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-205",
+            "profile": "dense",
+            "lifts": [
+              -196.73666666666668,
+              -242.93666666666667,
+              -242.48333333333332,
+              -288.68333333333334
+            ],
+            "completed": 3.6666666666666665,
+            "low": 4
+          },
+          {
+            "day": "svc-stress-206",
+            "profile": "dense",
+            "lifts": [
+              16.503333333333334,
+              -16.496666666666666,
+              -97.68666666666667,
+              -130.68666666666667
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-207",
+            "profile": "dense",
+            "lifts": [
+              -21.746666666666666,
+              -79.94666666666667,
+              -131.27,
+              -189.47
+            ],
+            "completed": 3.3333333333333335,
+            "low": 3.3333333333333335
+          },
+          {
+            "day": "svc-stress-208",
+            "profile": "expensive",
+            "lifts": [
+              -42.303333333333335,
+              -58.03666666666667,
+              -36.85666666666667,
+              -52.59
+            ],
+            "completed": 1,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-209",
+            "profile": "expensive",
+            "lifts": [
+              -117.27666666666667,
+              -184.47666666666666,
+              -168.26,
+              -235.46
+            ],
+            "completed": -1,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-210",
+            "profile": "expensive",
+            "lifts": [
+              -125.19666666666667,
+              -151.06333333333333,
+              -112.46,
+              -138.32666666666665
+            ],
+            "completed": -1.6666666666666667,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-211",
+            "profile": "expensive",
+            "lifts": [
+              -262.88,
+              -277.28,
+              -258.4166666666667,
+              -272.81666666666666
+            ],
+            "completed": -5.333333333333333,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": -88.91638888888889,
+            "no_disruption": -126.47194444444445,
+            "no_overtime": -140.7852777777778,
+            "neither": -178.34083333333334
+          },
+          "robust": -178.34083333333334,
+          "ci95": [
+            -219.22000000000003,
+            -138.67388888888888
+          ],
+          "nominal_losses": 10,
+          "losses_by_view": {
+            "nominal": 10,
+            "no_disruption": 12,
+            "no_overtime": 12,
+            "neither": 12
+          },
+          "completion_losses": 6,
+          "low_losses": 1,
+          "completed_per_day": -0.3055555555555555
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": -74.18916666666667,
+              "no_disruption": -105.3725,
+              "no_overtime": -152.25333333333333,
+              "neither": -183.43666666666667
+            },
+            "robust": -183.43666666666667,
+            "ci95": [
+              -238.12333333333333,
+              -134.335
+            ],
+            "nominal_losses": 3,
+            "losses_by_view": {
+              "nominal": 3,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 3,
+            "low_losses": 1,
+            "completed_per_day": -0.9166666666666667
+          },
+          "dense": {
+            "views": {
+              "nominal": -55.645833333333336,
+              "no_disruption": -106.32916666666667,
+              "no_overtime": -126.10416666666667,
+              "neither": -176.7875
+            },
+            "robust": -176.7875,
+            "ci95": [
+              -249.18416666666667,
+              -114.49833333333333
+            ],
+            "nominal_losses": 3,
+            "losses_by_view": {
+              "nominal": 3,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 1.75
+          },
+          "expensive": {
+            "views": {
+              "nominal": -136.91416666666666,
+              "no_disruption": -167.71416666666667,
+              "no_overtime": -143.99833333333333,
+              "neither": -174.79833333333335
+            },
+            "robust": -174.79833333333335,
+            "ci95": [
+              -254.13833333333332,
+              -98.3075
+            ],
+            "nominal_losses": 4,
+            "losses_by_view": {
+              "nominal": 4,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 3,
+            "low_losses": 0,
+            "completed_per_day": -1.75
+          }
+        }
+      },
+      "winner": {
+        "metrics": {
+          "urgent_usd": 2426.925,
+          "urgent_service": 0.9580712788259959,
+          "dense_usd": 855.2533333333334,
+          "dense_service": 0.9032597266035752,
+          "expensive_usd": 1376.4075,
+          "expensive_service": 0.9437367303609342,
+          "low_service": 0.92372234935164,
+          "internal_completed": 2378,
+          "external_completed": 284,
+          "rejections": 0,
+          "canceled": 185,
+          "fees_usd": 4414.36,
+          "paid_hours": 91.52684694444444,
+          "km": 18120.551825,
+          "churn": 729,
+          "p95_ms": 13.788792,
+          "max_ms": 19.189833,
+          "deadline_misses": 0,
+          "contribution_per_day": 1552.8619444444446,
+          "completed": 2662,
+          "offered": 2847,
+          "service": 0.9350193185809624,
+          "excluding_requests": 1.0,
+          "truck_hours": 844.7768480555555,
+          "failures": 0,
+          "mandatory": 2847,
+          "mandatory_requested": 627,
+          "mandatory_canceled": 185,
+          "mandatory_done": 2662,
+          "low_offered": 1311,
+          "low_done": 1211,
+          "low_declines": 0,
+          "mid_offered": 711,
+          "mid_done": 672,
+          "mid_declines": 0,
+          "high_offered": 825,
+          "high_done": 779,
+          "high_declines": 0,
+          "nominal": -1.7427777777777778,
+          "no_disruption": -2.903888888888889,
+          "no_overtime": -1.9963888888888888,
+          "neither": -3.1575,
+          "robust_lift_usd_day": -3.1575,
+          "regressed_days": 4
+        },
+        "flags": [
+          "completed 2662 < 2669"
+        ],
+        "days": [
+          {
+            "day": "svc-stress-200",
+            "profile": "urgent",
+            "lifts": [
+              -0.49,
+              -2.3566666666666665,
+              0.7633333333333333,
+              -1.1033333333333333
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-201",
+            "profile": "urgent",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-202",
+            "profile": "urgent",
+            "lifts": [
+              -3.2866666666666666,
+              -3.02,
+              -5.07,
+              -4.803333333333334
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-203",
+            "profile": "urgent",
+            "lifts": [
+              -30.62,
+              -28.82,
+              -32.20333333333333,
+              -30.403333333333332
+            ],
+            "completed": -1,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-stress-204",
+            "profile": "dense",
+            "lifts": [
+              -2.3766666666666665,
+              -2.3766666666666665,
+              -2.43,
+              -2.43
+            ],
+            "completed": -0.3333333333333333,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-stress-205",
+            "profile": "dense",
+            "lifts": [
+              -7.036666666666667,
+              -6.4366666666666665,
+              -7.456666666666667,
+              -6.8566666666666665
+            ],
+            "completed": -0.3333333333333333,
+            "low": -0.3333333333333333
+          },
+          {
+            "day": "svc-stress-206",
+            "profile": "dense",
+            "lifts": [
+              -4.1866666666666665,
+              -7.1866666666666665,
+              -8.86,
+              -11.86
+            ],
+            "completed": -1.3333333333333333,
+            "low": -1.3333333333333333
+          },
+          {
+            "day": "svc-stress-207",
+            "profile": "dense",
+            "lifts": [
+              8.66,
+              1.46,
+              9.966666666666667,
+              2.7666666666666666
+            ],
+            "completed": 0.3333333333333333,
+            "low": 0.3333333333333333
+          },
+          {
+            "day": "svc-stress-208",
+            "profile": "expensive",
+            "lifts": [
+              -0.99,
+              -0.99,
+              0.17,
+              0.17
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-209",
+            "profile": "expensive",
+            "lifts": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-210",
+            "profile": "expensive",
+            "lifts": [
+              9.306666666666667,
+              6.373333333333333,
+              11.85,
+              8.916666666666666
+            ],
+            "completed": 0,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-211",
+            "profile": "expensive",
+            "lifts": [
+              10.106666666666667,
+              8.506666666666666,
+              9.313333333333333,
+              7.713333333333333
+            ],
+            "completed": 0.3333333333333333,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": -1.7427777777777778,
+            "no_disruption": -2.9038888888888885,
+            "no_overtime": -1.9963888888888885,
+            "neither": -3.1575
+          },
+          "robust": -3.1575,
+          "ci95": [
+            -8.206388888888888,
+            0.6074999999999998
+          ],
+          "nominal_losses": 7,
+          "losses_by_view": {
+            "nominal": 7,
+            "no_disruption": 7,
+            "no_overtime": 5,
+            "neither": 6
+          },
+          "completion_losses": 4,
+          "low_losses": 4,
+          "completed_per_day": -0.19444444444444445
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": -8.599166666666667,
+              "no_disruption": -8.549166666666666,
+              "no_overtime": -9.1275,
+              "neither": -9.0775
+            },
+            "robust": -9.1275,
+            "ci95": [
+              -24.1525,
+              -1.1783333333333332
+            ],
+            "nominal_losses": 3,
+            "losses_by_view": {
+              "nominal": 3,
+              "no_disruption": 3,
+              "no_overtime": 2,
+              "neither": 3
+            },
+            "completion_losses": 1,
+            "low_losses": 1,
+            "completed_per_day": -0.25
+          },
+          "dense": {
+            "views": {
+              "nominal": -1.2349999999999999,
+              "no_disruption": -3.635,
+              "no_overtime": -2.195,
+              "neither": -4.595
+            },
+            "robust": -4.595,
+            "ci95": [
+              -9.5025,
+              -0.45833333333333326
+            ],
+            "nominal_losses": 3,
+            "losses_by_view": {
+              "nominal": 3,
+              "no_disruption": 3,
+              "no_overtime": 3,
+              "neither": 3
+            },
+            "completion_losses": 3,
+            "low_losses": 3,
+            "completed_per_day": -0.41666666666666663
+          },
+          "expensive": {
+            "views": {
+              "nominal": 4.605833333333334,
+              "no_disruption": 3.4724999999999997,
+              "no_overtime": 5.333333333333333,
+              "neither": 4.2
+            },
+            "robust": 3.4724999999999997,
+            "ci95": [
+              -0.495,
+              7.4399999999999995
+            ],
+            "nominal_losses": 1,
+            "losses_by_view": {
+              "nominal": 1,
+              "no_disruption": 1,
+              "no_overtime": 0,
+              "neither": 0
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 0.08333333333333333
+          }
+        }
+      },
+      "outsource": {
+        "metrics": {
+          "urgent_usd": 2164.3725,
+          "urgent_service": 1.0,
+          "dense_usd": 495.89,
+          "dense_service": 1.0,
+          "expensive_usd": 131.5025,
+          "expensive_service": 1.0,
+          "low_service": 1.0,
+          "internal_completed": 0,
+          "external_completed": 2847,
+          "rejections": 0,
+          "canceled": 0,
+          "fees_usd": 42552.54,
+          "paid_hours": 0.8005883333333333,
+          "km": 7090.146597,
+          "churn": 0,
+          "p95_ms": 0.074709,
+          "max_ms": 0.11875,
+          "deadline_misses": 0,
+          "contribution_per_day": 930.5883333333334,
+          "completed": 2847,
+          "offered": 2847,
+          "service": 1.0,
+          "excluding_requests": 1.0,
+          "truck_hours": 305.21633083333336,
+          "failures": 0,
+          "mandatory": 2847,
+          "mandatory_requested": 627,
+          "mandatory_canceled": 0,
+          "mandatory_done": 2847,
+          "low_offered": 1311,
+          "low_done": 1311,
+          "low_declines": 0,
+          "mid_offered": 711,
+          "mid_done": 711,
+          "mid_declines": 0,
+          "high_offered": 825,
+          "high_done": 825,
+          "high_declines": 0,
+          "nominal": -624.0163888888889,
+          "no_disruption": -661.5719444444444,
+          "no_overtime": -708.3244444444445,
+          "neither": -745.88,
+          "robust_lift_usd_day": -745.88,
+          "regressed_days": 0
+        },
+        "flags": [],
+        "days": [
+          {
+            "day": "svc-stress-200",
+            "profile": "urgent",
+            "lifts": [
+              -274.5133333333333,
+              -322.11333333333334,
+              -352.83,
+              -400.43
+            ],
+            "completed": 2,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-201",
+            "profile": "urgent",
+            "lifts": [
+              -257.35333333333335,
+              -299.35333333333335,
+              -343.4266666666667,
+              -385.4266666666667
+            ],
+            "completed": 4.333333333333333,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-202",
+            "profile": "urgent",
+            "lifts": [
+              -362.15,
+              -373.8833333333333,
+              -382.4033333333333,
+              -394.13666666666666
+            ],
+            "completed": 3,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-203",
+            "profile": "urgent",
+            "lifts": [
+              -190.59,
+              -213.99,
+              -345.1533333333333,
+              -368.55333333333334
+            ],
+            "completed": 3,
+            "low": 1
+          },
+          {
+            "day": "svc-stress-204",
+            "profile": "dense",
+            "lifts": [
+              -496.17333333333335,
+              -561.5066666666667,
+              -522.2766666666666,
+              -587.61
+            ],
+            "completed": 4,
+            "low": 3
+          },
+          {
+            "day": "svc-stress-205",
+            "profile": "dense",
+            "lifts": [
+              -364.01666666666665,
+              -410.21666666666664,
+              -409.7633333333333,
+              -455.9633333333333
+            ],
+            "completed": 7.666666666666667,
+            "low": 7
+          },
+          {
+            "day": "svc-stress-206",
+            "profile": "dense",
+            "lifts": [
+              -155.77666666666667,
+              -188.77666666666667,
+              -276.0366666666667,
+              -309.0366666666667
+            ],
+            "completed": 5,
+            "low": 5
+          },
+          {
+            "day": "svc-stress-207",
+            "profile": "dense",
+            "lifts": [
+              -426.4266666666667,
+              -484.62666666666667,
+              -568.41,
+              -626.61
+            ],
+            "completed": 12.333333333333334,
+            "low": 12.333333333333334
+          },
+          {
+            "day": "svc-stress-208",
+            "profile": "expensive",
+            "lifts": [
+              -1169.8533333333332,
+              -1185.5866666666666,
+              -1204.2266666666667,
+              -1219.96
+            ],
+            "completed": 5,
+            "low": 0
+          },
+          {
+            "day": "svc-stress-209",
+            "profile": "expensive",
+            "lifts": [
+              -1300.9066666666668,
+              -1368.1066666666666,
+              -1408.76,
+              -1475.96
+            ],
+            "completed": 4,
+            "low": 2
+          },
+          {
+            "day": "svc-stress-210",
+            "profile": "expensive",
+            "lifts": [
+              -1059.7666666666667,
+              -1085.6333333333334,
+              -1150.21,
+              -1176.0766666666666
+            ],
+            "completed": 3.3333333333333335,
+            "low": 1
+          },
+          {
+            "day": "svc-stress-211",
+            "profile": "expensive",
+            "lifts": [
+              -1430.67,
+              -1445.07,
+              -1536.3966666666668,
+              -1550.7966666666666
+            ],
+            "completed": 5.666666666666667,
+            "low": 0
+          }
+        ],
+        "effect": {
+          "views": {
+            "nominal": -624.0163888888889,
+            "no_disruption": -661.5719444444444,
+            "no_overtime": -708.3244444444445,
+            "neither": -745.88
+          },
+          "robust": -745.88,
+          "ci95": [
+            -811.5425,
+            -679.6438888888889
+          ],
+          "nominal_losses": 12,
+          "losses_by_view": {
+            "nominal": 12,
+            "no_disruption": 12,
+            "no_overtime": 12,
+            "neither": 12
+          },
+          "completion_losses": 0,
+          "low_losses": 0,
+          "completed_per_day": 4.944444444444445
+        },
+        "profiles": {
+          "urgent": {
+            "views": {
+              "nominal": -271.15166666666664,
+              "no_disruption": -302.33500000000004,
+              "no_overtime": -355.9533333333333,
+              "neither": -387.13666666666666
+            },
+            "robust": -387.13666666666666,
+            "ci95": [
+              -397.2833333333333,
+              -374.94916666666666
+            ],
+            "nominal_losses": 4,
+            "losses_by_view": {
+              "nominal": 4,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 3.083333333333333
+          },
+          "dense": {
+            "views": {
+              "nominal": -360.59833333333336,
+              "no_disruption": -411.28166666666664,
+              "no_overtime": -444.12166666666667,
+              "neither": -494.805
+            },
+            "robust": -494.805,
+            "ci95": [
+              -607.11,
+              -378.68
+            ],
+            "nominal_losses": 4,
+            "losses_by_view": {
+              "nominal": 4,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 7.25
+          },
+          "expensive": {
+            "views": {
+              "nominal": -1240.2991666666667,
+              "no_disruption": -1271.0991666666666,
+              "no_overtime": -1324.8983333333333,
+              "neither": -1355.6983333333333
+            },
+            "robust": -1355.6983333333333,
+            "ci95": [
+              -1513.3783333333333,
+              -1198.0183333333334
+            ],
+            "nominal_losses": 4,
+            "losses_by_view": {
+              "nominal": 4,
+              "no_disruption": 4,
+              "no_overtime": 4,
+              "neither": 4
+            },
+            "completion_losses": 0,
+            "low_losses": 0,
+            "completed_per_day": 4.5
+          }
+        }
+      }
+    }
+  }
+}

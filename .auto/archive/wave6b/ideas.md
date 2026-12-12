@@ -1,0 +1,1 @@
+Price incremental travel, overtime, capacity, external reservations and churn. Use feasible fallback and exact charge reconciliation, then compare permutations, directed regret, warm repairs, bounded lookahead and empirical opportunity costs. Reject collapsed service or mandatory misses. No tuning of prices or windows.
