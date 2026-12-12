@@ -1,0 +1,457 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 958" font-family="sans-serif" fill="#162c43"><rect width="100%" height="100%" fill="white"/><text x="20" y="25" font-size="17">RC103 · champion · seed 75679 · depot 0–240</text>
+<text x="20" y="48" font-size="13">Blue travel · amber waiting · green service · purple lines: allowed service start windows · hover for stop times</text>
+<text x="10" y="102">Truck 1</text>
+<rect x="96.0" y="90" width="223.2843540819145" height="16" fill="#367cbd"><title>Stop 75: arrive 57.009, start 57.009 in [0,172], leave 67.009</title></rect>
+<rect x="319.2843540819145" y="90" width="0" height="16" fill="#edb348"><title>Stop 75: arrive 57.009, start 57.009 in [0,172], leave 67.009</title></rect>
+<rect x="319.2843540819145" y="90" width="39.166666666666686" height="16" fill="#119469"><title>Stop 75: arrive 57.009, start 57.009 in [0,172], leave 67.009</title></rect>
+<path d="M96.0 113H769.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 75: arrive 57.009, start 57.009 in [0,172], leave 67.009</title></path><circle cx="319.2843540819145" cy="113" r="2.5"><title>Stop 75: arrive 57.009, start 57.009 in [0,172], leave 67.009</title></circle>
+<rect x="358.4510207485812" y="90" width="51.06708550742076" height="16" fill="#367cbd"><title>Stop 97: arrive 80.047, start 80.047 in [0,181], leave 90.047</title></rect>
+<rect x="409.51810625600194" y="90" width="0" height="16" fill="#edb348"><title>Stop 97: arrive 80.047, start 80.047 in [0,181], leave 90.047</title></rect>
+<rect x="409.51810625600194" y="90" width="39.16666666666663" height="16" fill="#119469"><title>Stop 97: arrive 80.047, start 80.047 in [0,181], leave 90.047</title></rect>
+<path d="M96.0 118H804.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 97: arrive 80.047, start 80.047 in [0,181], leave 90.047</title></path><circle cx="409.51810625600194" cy="118" r="2.5"><title>Stop 97: arrive 80.047, start 80.047 in [0,181], leave 90.047</title></circle>
+<rect x="448.68477292266857" y="90" width="24.77117500465232" height="16" fill="#367cbd"><title>Stop 59: arrive 96.372, start 96.372 in [0,187], leave 106.372</title></rect>
+<rect x="473.4559479273209" y="90" width="0" height="16" fill="#edb348"><title>Stop 59: arrive 96.372, start 96.372 in [0,187], leave 106.372</title></rect>
+<rect x="473.4559479273209" y="90" width="39.16666666666657" height="16" fill="#119469"><title>Stop 59: arrive 96.372, start 96.372 in [0,187], leave 106.372</title></rect>
+<path d="M96.0 123H828.4166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 59: arrive 96.372, start 96.372 in [0,187], leave 106.372</title></path><circle cx="473.4559479273209" cy="123" r="2.5"><title>Stop 59: arrive 96.372, start 96.372 in [0,187], leave 106.372</title></circle>
+<rect x="512.6226145939875" y="90" width="17.515865823748413" height="16" fill="#367cbd"><title>Stop 87: arrive 110.844, start 110.844 in [90,120], leave 120.844</title></rect>
+<rect x="530.1384804177359" y="90" width="0" height="16" fill="#edb348"><title>Stop 87: arrive 110.844, start 110.844 in [90,120], leave 120.844</title></rect>
+<rect x="530.1384804177359" y="90" width="39.16666666666663" height="16" fill="#119469"><title>Stop 87: arrive 110.844, start 110.844 in [90,120], leave 120.844</title></rect>
+<path d="M448.5 128H566.0" stroke="#8c6db3" stroke-width="2"><title>Stop 87: arrive 110.844, start 110.844 in [90,120], leave 120.844</title></path><circle cx="530.1384804177359" cy="128" r="2.5"><title>Stop 87: arrive 110.844, start 110.844 in [90,120], leave 120.844</title></circle>
+<rect x="569.3051470844025" y="90" width="35.0317316474966" height="16" fill="#367cbd"><title>Stop 74: arrive 129.788, start 141.000 in [141,171], leave 151.000</title></rect>
+<rect x="604.3368787318991" y="90" width="43.913121268100895" height="16" fill="#edb348"><title>Stop 74: arrive 129.788, start 141.000 in [141,171], leave 151.000</title></rect>
+<rect x="648.25" y="90" width="39.16666666666663" height="16" fill="#119469"><title>Stop 74: arrive 129.788, start 141.000 in [141,171], leave 151.000</title></rect>
+<path d="M648.25 133H765.75" stroke="#8c6db3" stroke-width="2"><title>Stop 74: arrive 129.788, start 141.000 in [141,171], leave 151.000</title></path><circle cx="648.25" cy="133" r="2.5"><title>Stop 74: arrive 129.788, start 141.000 in [141,171], leave 151.000</title></circle>
+<rect x="687.4166666666666" y="90" width="43.78966455937086" height="16" fill="#367cbd"><title>Stop 58: arrive 162.180, start 162.180 in [152,182], leave 172.180</title></rect>
+<rect x="731.2063312260375" y="90" width="0" height="16" fill="#edb348"><title>Stop 58: arrive 162.180, start 162.180 in [152,182], leave 172.180</title></rect>
+<rect x="731.2063312260375" y="90" width="39.16666666666674" height="16" fill="#119469"><title>Stop 58: arrive 162.180, start 162.180 in [152,182], leave 172.180</title></rect>
+<path d="M691.3333333333333 138H808.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 58: arrive 162.180, start 162.180 in [152,182], leave 172.180</title></path><circle cx="731.2063312260375" cy="138" r="2.5"><title>Stop 58: arrive 162.180, start 162.180 in [152,182], leave 172.180</title></circle>
+<rect x="770.3729978927042" y="90" width="59.65688932926719" height="16" fill="#367cbd"><title>Stop 86: arrive 187.412, start 187.412 in [0,197], leave 197.412</title></rect>
+<rect x="830.0298872219714" y="90" width="0" height="16" fill="#edb348"><title>Stop 86: arrive 187.412, start 187.412 in [0,197], leave 197.412</title></rect>
+<rect x="830.0298872219714" y="90" width="39.16666666666674" height="16" fill="#119469"><title>Stop 86: arrive 187.412, start 187.412 in [0,197], leave 197.412</title></rect>
+<path d="M96.0 143H867.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 86: arrive 187.412, start 187.412 in [0,197], leave 197.412</title></path><circle cx="830.0298872219714" cy="143" r="2.5"><title>Stop 86: arrive 187.412, start 187.412 in [0,197], leave 197.412</title></circle>
+<rect x="869.1965538886382" y="90" width="28.24348499113455" height="16" fill="#367cbd"><title>Stop 52: arrive 204.623, start 204.623 in [0,205], leave 214.623</title></rect>
+<rect x="897.4400388797727" y="90" width="0" height="16" fill="#edb348"><title>Stop 52: arrive 204.623, start 204.623 in [0,205], leave 214.623</title></rect>
+<rect x="897.4400388797727" y="90" width="39.16666666666674" height="16" fill="#119469"><title>Stop 52: arrive 204.623, start 204.623 in [0,205], leave 214.623</title></rect>
+<path d="M96.0 148H898.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 52: arrive 204.623, start 204.623 in [0,205], leave 214.623</title></path><circle cx="897.4400388797727" cy="148" r="2.5"><title>Stop 52: arrive 204.623, start 204.623 in [0,205], leave 214.623</title></circle>
+<rect x="936.6067055464395" y="90" width="97.91666666666663" height="16" fill="#367cbd"><title>Stop 0: arrive 239.623, start 239.623 in [0,240], leave 239.623</title></rect>
+<rect x="1034.523372213106" y="90" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 239.623, start 239.623 in [0,240], leave 239.623</title></rect>
+<rect x="1034.523372213106" y="90" width="0" height="16" fill="#119469"><title>Stop 0: arrive 239.623, start 239.623 in [0,240], leave 239.623</title></rect>
+<text x="10" y="180">Truck 2</text>
+<rect x="96.0" y="168" width="75.33858757487943" height="16" fill="#367cbd"><title>Stop 83: arrive 19.235, start 19.235 in [0,210], leave 29.235</title></rect>
+<rect x="171.33858757487943" y="168" width="0" height="16" fill="#edb348"><title>Stop 83: arrive 19.235, start 19.235 in [0,210], leave 29.235</title></rect>
+<rect x="171.33858757487943" y="168" width="39.16666666666666" height="16" fill="#119469"><title>Stop 83: arrive 19.235, start 19.235 in [0,210], leave 29.235</title></rect>
+<path d="M96.0 191H918.5" stroke="#8c6db3" stroke-width="2"><title>Stop 83: arrive 19.235, start 19.235 in [0,210], leave 29.235</title></path><circle cx="171.33858757487943" cy="191" r="2.5"><title>Stop 83: arrive 19.235, start 19.235 in [0,210], leave 29.235</title></circle>
+<rect x="210.50525424154608" y="168" width="103.69925130984421" height="16" fill="#367cbd"><title>Stop 48: arrive 55.712, start 55.712 in [0,184], leave 65.712</title></rect>
+<rect x="314.2045055513903" y="168" width="0" height="16" fill="#edb348"><title>Stop 48: arrive 55.712, start 55.712 in [0,184], leave 65.712</title></rect>
+<rect x="314.2045055513903" y="168" width="39.166666666666686" height="16" fill="#119469"><title>Stop 48: arrive 55.712, start 55.712 in [0,184], leave 65.712</title></rect>
+<path d="M96.0 196H816.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 48: arrive 55.712, start 55.712 in [0,184], leave 65.712</title></path><circle cx="314.2045055513903" cy="196" r="2.5"><title>Stop 48: arrive 55.712, start 55.712 in [0,184], leave 65.712</title></circle>
+<rect x="353.371172218057" y="168" width="7.833333333333314" height="16" fill="#367cbd"><title>Stop 18: arrive 67.712, start 67.712 in [0,184], leave 77.712</title></rect>
+<rect x="361.2045055513903" y="168" width="0" height="16" fill="#edb348"><title>Stop 18: arrive 67.712, start 67.712 in [0,184], leave 77.712</title></rect>
+<rect x="361.2045055513903" y="168" width="39.166666666666686" height="16" fill="#119469"><title>Stop 18: arrive 67.712, start 67.712 in [0,184], leave 77.712</title></rect>
+<path d="M96.0 201H816.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 18: arrive 67.712, start 67.712 in [0,184], leave 77.712</title></path><circle cx="361.2045055513903" cy="201" r="2.5"><title>Stop 18: arrive 67.712, start 67.712 in [0,184], leave 77.712</title></circle>
+<rect x="400.371172218057" y="168" width="68.40164268657747" height="16" fill="#367cbd"><title>Stop 76: arrive 95.176, start 95.176 in [75,105], leave 105.176</title></rect>
+<rect x="468.77281490463446" y="168" width="0" height="16" fill="#edb348"><title>Stop 76: arrive 95.176, start 95.176 in [75,105], leave 105.176</title></rect>
+<rect x="468.77281490463446" y="168" width="39.166666666666686" height="16" fill="#119469"><title>Stop 76: arrive 95.176, start 95.176 in [75,105], leave 105.176</title></rect>
+<path d="M389.75 206H507.25" stroke="#8c6db3" stroke-width="2"><title>Stop 76: arrive 95.176, start 95.176 in [75,105], leave 105.176</title></path><circle cx="468.77281490463446" cy="206" r="2.5"><title>Stop 76: arrive 95.176, start 95.176 in [75,105], leave 105.176</title></circle>
+<rect x="507.93948157130114" y="168" width="38.77302183506231" height="16" fill="#367cbd"><title>Stop 89: arrive 115.076, start 115.076 in [0,177], leave 125.076</title></rect>
+<rect x="546.7125034063635" y="168" width="0" height="16" fill="#edb348"><title>Stop 89: arrive 115.076, start 115.076 in [0,177], leave 125.076</title></rect>
+<rect x="546.7125034063635" y="168" width="39.16666666666663" height="16" fill="#119469"><title>Stop 89: arrive 115.076, start 115.076 in [0,177], leave 125.076</title></rect>
+<path d="M96.0 211H789.25" stroke="#8c6db3" stroke-width="2"><title>Stop 89: arrive 115.076, start 115.076 in [0,177], leave 125.076</title></path><circle cx="546.7125034063635" cy="211" r="2.5"><title>Stop 89: arrive 115.076, start 115.076 in [0,177], leave 125.076</title></circle>
+<rect x="585.8791700730301" y="168" width="59.26992163915122" height="16" fill="#367cbd"><title>Stop 63: arrive 140.208, start 140.208 in [0,190], leave 150.208</title></rect>
+<rect x="645.1490917121813" y="168" width="0" height="16" fill="#edb348"><title>Stop 63: arrive 140.208, start 140.208 in [0,190], leave 150.208</title></rect>
+<rect x="645.1490917121813" y="168" width="39.16666666666663" height="16" fill="#119469"><title>Stop 63: arrive 140.208, start 140.208 in [0,190], leave 150.208</title></rect>
+<path d="M96.0 216H840.1666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 63: arrive 140.208, start 140.208 in [0,190], leave 150.208</title></path><circle cx="645.1490917121813" cy="216" r="2.5"><title>Stop 63: arrive 140.208, start 140.208 in [0,190], leave 150.208</title></circle>
+<rect x="684.3157583788479" y="168" width="14.121742495567332" height="16" fill="#367cbd"><title>Stop 85: arrive 153.814, start 153.814 in [0,194], leave 163.814</title></rect>
+<rect x="698.4375008744153" y="168" width="0" height="16" fill="#edb348"><title>Stop 85: arrive 153.814, start 153.814 in [0,194], leave 163.814</title></rect>
+<rect x="698.4375008744153" y="168" width="39.16666666666663" height="16" fill="#119469"><title>Stop 85: arrive 153.814, start 153.814 in [0,194], leave 163.814</title></rect>
+<path d="M96.0 221H855.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 85: arrive 153.814, start 153.814 in [0,194], leave 163.814</title></path><circle cx="698.4375008744153" cy="221" r="2.5"><title>Stop 85: arrive 153.814, start 153.814 in [0,194], leave 163.814</title></circle>
+<rect x="737.6041675410819" y="168" width="33.46401466916029" height="16" fill="#367cbd"><title>Stop 51: arrive 172.358, start 172.358 in [0,196], leave 182.358</title></rect>
+<rect x="771.0681822102422" y="168" width="0" height="16" fill="#edb348"><title>Stop 51: arrive 172.358, start 172.358 in [0,196], leave 182.358</title></rect>
+<rect x="771.0681822102422" y="168" width="39.16666666666663" height="16" fill="#119469"><title>Stop 51: arrive 172.358, start 172.358 in [0,196], leave 182.358</title></rect>
+<path d="M96.0 226H863.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 51: arrive 172.358, start 172.358 in [0,196], leave 182.358</title></path><circle cx="771.0681822102422" cy="226" r="2.5"><title>Stop 51: arrive 172.358, start 172.358 in [0,196], leave 182.358</title></circle>
+<rect x="810.2348488769088" y="168" width="89.31374163276575" height="16" fill="#367cbd"><title>Stop 91: arrive 205.161, start 205.161 in [0,217], leave 215.161</title></rect>
+<rect x="899.5485905096746" y="168" width="0" height="16" fill="#edb348"><title>Stop 91: arrive 205.161, start 205.161 in [0,217], leave 215.161</title></rect>
+<rect x="899.5485905096746" y="168" width="39.16666666666674" height="16" fill="#119469"><title>Stop 91: arrive 205.161, start 205.161 in [0,217], leave 215.161</title></rect>
+<path d="M96.0 191H945.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 91: arrive 205.161, start 205.161 in [0,217], leave 215.161</title></path><circle cx="899.5485905096746" cy="191" r="2.5"><title>Stop 91: arrive 205.161, start 205.161 in [0,217], leave 215.161</title></circle>
+<rect x="938.7152571763413" y="168" width="21.091895494610185" height="16" fill="#367cbd"><title>Stop 80: arrive 220.547, start 220.547 in [192,222], leave 230.547</title></rect>
+<rect x="959.8071526709515" y="168" width="0" height="16" fill="#edb348"><title>Stop 80: arrive 220.547, start 220.547 in [192,222], leave 230.547</title></rect>
+<rect x="959.8071526709515" y="168" width="39.16666666666663" height="16" fill="#119469"><title>Stop 80: arrive 220.547, start 220.547 in [192,222], leave 230.547</title></rect>
+<path d="M848.0 196H965.5" stroke="#8c6db3" stroke-width="2"><title>Stop 80: arrive 220.547, start 220.547 in [192,222], leave 230.547</title></path><circle cx="959.8071526709515" cy="196" r="2.5"><title>Stop 80: arrive 220.547, start 220.547 in [192,222], leave 230.547</title></circle>
+<rect x="998.9738193376181" y="168" width="29.828444664633707" height="16" fill="#367cbd"><title>Stop 0: arrive 238.162, start 238.162 in [0,240], leave 238.162</title></rect>
+<rect x="1028.8022640022518" y="168" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 238.162, start 238.162 in [0,240], leave 238.162</title></rect>
+<rect x="1028.8022640022518" y="168" width="0" height="16" fill="#119469"><title>Stop 0: arrive 238.162, start 238.162 in [0,240], leave 238.162</title></rect>
+<text x="10" y="258">Truck 3</text>
+<rect x="96.0" y="246" width="126.85405546882956" height="16" fill="#367cbd"><title>Stop 12: arrive 32.388, start 32.388 in [0,197], leave 42.388</title></rect>
+<rect x="222.85405546882956" y="246" width="0" height="16" fill="#edb348"><title>Stop 12: arrive 32.388, start 32.388 in [0,197], leave 42.388</title></rect>
+<rect x="222.85405546882956" y="246" width="39.16666666666666" height="16" fill="#119469"><title>Stop 12: arrive 32.388, start 32.388 in [0,197], leave 42.388</title></rect>
+<path d="M96.0 269H867.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 12: arrive 32.388, start 32.388 in [0,197], leave 42.388</title></path><circle cx="222.85405546882956" cy="269" r="2.5"><title>Stop 12: arrive 32.388, start 32.388 in [0,197], leave 42.388</title></circle>
+<rect x="262.0207221354962" y="246" width="11.75" height="16" fill="#367cbd"><title>Stop 14: arrive 45.388, start 45.388 in [0,194], leave 55.388</title></rect>
+<rect x="273.7707221354962" y="246" width="0" height="16" fill="#edb348"><title>Stop 14: arrive 45.388, start 45.388 in [0,194], leave 55.388</title></rect>
+<rect x="273.7707221354962" y="246" width="39.166666666666686" height="16" fill="#119469"><title>Stop 14: arrive 45.388, start 45.388 in [0,194], leave 55.388</title></rect>
+<path d="M96.0 274H855.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 14: arrive 45.388, start 45.388 in [0,194], leave 55.388</title></path><circle cx="273.7707221354962" cy="274" r="2.5"><title>Stop 14: arrive 45.388, start 45.388 in [0,194], leave 55.388</title></circle>
+<rect x="312.9373888021629" y="246" width="22.837894921477414" height="16" fill="#367cbd"><title>Stop 15: arrive 61.219, start 61.219 in [58,88], leave 71.219</title></rect>
+<rect x="335.7752837236403" y="246" width="0" height="16" fill="#edb348"><title>Stop 15: arrive 61.219, start 61.219 in [58,88], leave 71.219</title></rect>
+<rect x="335.7752837236403" y="246" width="39.16666666666663" height="16" fill="#119469"><title>Stop 15: arrive 61.219, start 61.219 in [58,88], leave 71.219</title></rect>
+<path d="M323.16666666666663 279H440.66666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 15: arrive 61.219, start 61.219 in [58,88], leave 71.219</title></path><circle cx="335.7752837236403" cy="279" r="2.5"><title>Stop 15: arrive 61.219, start 61.219 in [58,88], leave 71.219</title></circle>
+<rect x="374.94195039030694" y="246" width="23.5" height="16" fill="#367cbd"><title>Stop 11: arrive 77.219, start 77.219 in [59,89], leave 87.219</title></rect>
+<rect x="398.44195039030694" y="246" width="0" height="16" fill="#edb348"><title>Stop 11: arrive 77.219, start 77.219 in [59,89], leave 87.219</title></rect>
+<rect x="398.44195039030694" y="246" width="39.166666666666686" height="16" fill="#119469"><title>Stop 11: arrive 77.219, start 77.219 in [59,89], leave 87.219</title></rect>
+<path d="M327.0833333333333 284H444.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 11: arrive 77.219, start 77.219 in [59,89], leave 87.219</title></path><circle cx="398.44195039030694" cy="284" r="2.5"><title>Stop 11: arrive 77.219, start 77.219 in [59,89], leave 87.219</title></circle>
+<rect x="437.6086170569736" y="246" width="21.091895494610128" height="16" fill="#367cbd"><title>Stop 9: arrive 92.604, start 92.604 in [91,121], leave 102.604</title></rect>
+<rect x="458.70051255158376" y="246" width="0" height="16" fill="#edb348"><title>Stop 9: arrive 92.604, start 92.604 in [91,121], leave 102.604</title></rect>
+<rect x="458.70051255158376" y="246" width="39.16666666666663" height="16" fill="#119469"><title>Stop 9: arrive 92.604, start 92.604 in [91,121], leave 102.604</title></rect>
+<path d="M452.41666666666663 289H569.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 9: arrive 92.604, start 92.604 in [91,121], leave 102.604</title></path><circle cx="458.70051255158376" cy="289" r="2.5"><title>Stop 9: arrive 92.604, start 92.604 in [91,121], leave 102.604</title></circle>
+<rect x="497.8671792182504" y="246" width="19.58333333333337" height="16" fill="#367cbd"><title>Stop 10: arrive 107.604, start 119.000 in [119,149], leave 129.000</title></rect>
+<rect x="517.4505125515838" y="246" width="44.6328207817495" height="16" fill="#edb348"><title>Stop 10: arrive 107.604, start 119.000 in [119,149], leave 129.000</title></rect>
+<rect x="562.0833333333333" y="246" width="39.16666666666674" height="16" fill="#119469"><title>Stop 10: arrive 107.604, start 119.000 in [119,149], leave 129.000</title></rect>
+<path d="M562.0833333333333 294H679.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 10: arrive 107.604, start 119.000 in [119,149], leave 129.000</title></path><circle cx="562.0833333333333" cy="294" r="2.5"><title>Stop 10: arrive 107.604, start 119.000 in [119,149], leave 129.000</title></circle>
+<rect x="601.25" y="246" width="27.695015596473127" height="16" fill="#367cbd"><title>Stop 13: arrive 136.071, start 142.000 in [142,172], leave 152.000</title></rect>
+<rect x="628.9450155964731" y="246" width="23.221651070193502" height="16" fill="#edb348"><title>Stop 13: arrive 136.071, start 142.000 in [142,172], leave 152.000</title></rect>
+<rect x="652.1666666666666" y="246" width="39.16666666666663" height="16" fill="#119469"><title>Stop 13: arrive 136.071, start 142.000 in [142,172], leave 152.000</title></rect>
+<path d="M652.1666666666666 299H769.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 13: arrive 136.071, start 142.000 in [142,172], leave 152.000</title></path><circle cx="652.1666666666666" cy="299" r="2.5"><title>Stop 13: arrive 136.071, start 142.000 in [142,172], leave 152.000</title></circle>
+<rect x="691.3333333333333" y="246" width="27.695015596473127" height="16" fill="#367cbd"><title>Stop 16: arrive 159.071, start 159.071 in [0,188], leave 169.071</title></rect>
+<rect x="719.0283489298064" y="246" width="0" height="16" fill="#edb348"><title>Stop 16: arrive 159.071, start 159.071 in [0,188], leave 169.071</title></rect>
+<rect x="719.0283489298064" y="246" width="39.16666666666674" height="16" fill="#119469"><title>Stop 16: arrive 159.071, start 159.071 in [0,188], leave 169.071</title></rect>
+<path d="M96.0 304H832.3333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 16: arrive 159.071, start 159.071 in [0,188], leave 169.071</title></path><circle cx="719.0283489298064" cy="304" r="2.5"><title>Stop 16: arrive 159.071, start 159.071 in [0,188], leave 169.071</title></circle>
+<rect x="758.1950155964731" y="246" width="19.583333333333258" height="16" fill="#367cbd"><title>Stop 17: arrive 174.071, start 174.071 in [149,179], leave 184.071</title></rect>
+<rect x="777.7783489298064" y="246" width="0" height="16" fill="#edb348"><title>Stop 17: arrive 174.071, start 174.071 in [149,179], leave 184.071</title></rect>
+<rect x="777.7783489298064" y="246" width="39.16666666666674" height="16" fill="#119469"><title>Stop 17: arrive 174.071, start 174.071 in [149,179], leave 184.071</title></rect>
+<path d="M679.5833333333333 269H797.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 17: arrive 174.071, start 174.071 in [149,179], leave 184.071</title></path><circle cx="777.7783489298064" cy="269" r="2.5"><title>Stop 17: arrive 174.071, start 174.071 in [149,179], leave 184.071</title></circle>
+<rect x="816.9450155964731" y="246" width="7.8333333333332575" height="16" fill="#367cbd"><title>Stop 47: arrive 186.071, start 186.071 in [0,191], leave 196.071</title></rect>
+<rect x="824.7783489298064" y="246" width="0" height="16" fill="#edb348"><title>Stop 47: arrive 186.071, start 186.071 in [0,191], leave 196.071</title></rect>
+<rect x="824.7783489298064" y="246" width="39.16666666666674" height="16" fill="#119469"><title>Stop 47: arrive 186.071, start 186.071 in [0,191], leave 196.071</title></rect>
+<path d="M96.0 274H844.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 47: arrive 186.071, start 186.071 in [0,191], leave 196.071</title></path><circle cx="824.7783489298064" cy="274" r="2.5"><title>Stop 47: arrive 186.071, start 186.071 in [0,191], leave 196.071</title></circle>
+<rect x="863.9450155964731" y="246" width="150.1161818577716" height="16" fill="#367cbd"><title>Stop 0: arrive 234.399, start 234.399 in [0,240], leave 234.399</title></rect>
+<rect x="1014.0611974542447" y="246" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 234.399, start 234.399 in [0,240], leave 234.399</title></rect>
+<rect x="1014.0611974542447" y="246" width="0" height="16" fill="#119469"><title>Stop 0: arrive 234.399, start 234.399 in [0,240], leave 234.399</title></rect>
+<text x="10" y="336">Truck 4</text>
+<rect x="96.0" y="324" width="36.109882457730464" height="16" fill="#367cbd"><title>Stop 69: arrive 9.220, start 41.000 in [41,71], leave 51.000</title></rect>
+<rect x="132.10988245773046" y="324" width="124.47345087560285" height="16" fill="#edb348"><title>Stop 69: arrive 9.220, start 41.000 in [41,71], leave 51.000</title></rect>
+<rect x="256.5833333333333" y="324" width="39.166666666666686" height="16" fill="#119469"><title>Stop 69: arrive 9.220, start 41.000 in [41,71], leave 51.000</title></rect>
+<path d="M256.5833333333333 347H374.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 69: arrive 9.220, start 41.000 in [41,71], leave 51.000</title></path><circle cx="256.5833333333333" cy="347" r="2.5"><title>Stop 69: arrive 9.220, start 41.000 in [41,71], leave 51.000</title></circle>
+<rect x="295.75" y="324" width="36.109882457730464" height="16" fill="#367cbd"><title>Stop 88: arrive 60.220, start 67.000 in [67,97], leave 77.000</title></rect>
+<rect x="331.85988245773046" y="324" width="26.556784208936165" height="16" fill="#edb348"><title>Stop 88: arrive 60.220, start 67.000 in [67,97], leave 77.000</title></rect>
+<rect x="358.41666666666663" y="324" width="39.166666666666686" height="16" fill="#119469"><title>Stop 88: arrive 60.220, start 67.000 in [67,97], leave 77.000</title></rect>
+<path d="M358.41666666666663 352H475.91666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 88: arrive 60.220, start 67.000 in [67,97], leave 77.000</title></path><circle cx="358.41666666666663" cy="352" r="2.5"><title>Stop 88: arrive 60.220, start 67.000 in [67,97], leave 77.000</title></circle>
+<rect x="397.5833333333333" y="324" width="63.154352361671954" height="16" fill="#367cbd"><title>Stop 78: arrive 93.125, start 93.125 in [90,120], leave 103.125</title></rect>
+<rect x="460.73768569500527" y="324" width="0" height="16" fill="#edb348"><title>Stop 78: arrive 93.125, start 93.125 in [90,120], leave 103.125</title></rect>
+<rect x="460.73768569500527" y="324" width="39.166666666666686" height="16" fill="#119469"><title>Stop 78: arrive 93.125, start 93.125 in [90,120], leave 103.125</title></rect>
+<path d="M448.5 357H566.0" stroke="#8c6db3" stroke-width="2"><title>Stop 78: arrive 93.125, start 93.125 in [90,120], leave 103.125</title></path><circle cx="460.73768569500527" cy="357" r="2.5"><title>Stop 78: arrive 93.125, start 93.125 in [90,120], leave 103.125</title></circle>
+<rect x="499.90435236167195" y="324" width="47.64830648733596" height="16" fill="#367cbd"><title>Stop 79: arrive 115.290, start 115.290 in [89,119], leave 125.290</title></rect>
+<rect x="547.5526588490079" y="324" width="0" height="16" fill="#edb348"><title>Stop 79: arrive 115.290, start 115.290 in [89,119], leave 125.290</title></rect>
+<rect x="547.5526588490079" y="324" width="39.16666666666674" height="16" fill="#119469"><title>Stop 79: arrive 115.290, start 115.290 in [89,119], leave 125.290</title></rect>
+<path d="M444.5833333333333 362H562.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 79: arrive 115.290, start 115.290 in [89,119], leave 125.290</title></path><circle cx="547.5526588490079" cy="362" r="2.5"><title>Stop 79: arrive 115.290, start 115.290 in [89,119], leave 125.290</title></circle>
+<rect x="586.7193255156747" y="324" width="35.03173164749671" height="16" fill="#367cbd"><title>Stop 73: arrive 134.234, start 134.234 in [0,190], leave 144.234</title></rect>
+<rect x="621.7510571631714" y="324" width="0" height="16" fill="#edb348"><title>Stop 73: arrive 134.234, start 134.234 in [0,190], leave 144.234</title></rect>
+<rect x="621.7510571631714" y="324" width="39.16666666666663" height="16" fill="#119469"><title>Stop 73: arrive 134.234, start 134.234 in [0,190], leave 144.234</title></rect>
+<path d="M96.0 367H840.1666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 73: arrive 134.234, start 134.234 in [0,190], leave 144.234</title></path><circle cx="621.7510571631714" cy="367" r="2.5"><title>Stop 73: arrive 134.234, start 134.234 in [0,190], leave 144.234</title></circle>
+<rect x="660.917723829838" y="324" width="50.91666666666674" height="16" fill="#367cbd"><title>Stop 60: arrive 157.234, start 157.234 in [0,203], leave 167.234</title></rect>
+<rect x="711.8343904965047" y="324" width="0" height="16" fill="#edb348"><title>Stop 60: arrive 157.234, start 157.234 in [0,203], leave 167.234</title></rect>
+<rect x="711.8343904965047" y="324" width="39.16666666666663" height="16" fill="#119469"><title>Stop 60: arrive 157.234, start 157.234 in [0,203], leave 167.234</title></rect>
+<path d="M96.0 372H891.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 60: arrive 157.234, start 157.234 in [0,203], leave 167.234</title></path><circle cx="711.8343904965047" cy="372" r="2.5"><title>Stop 60: arrive 157.234, start 157.234 in [0,203], leave 167.234</title></circle>
+<rect x="751.0010571631714" y="324" width="53.272426159213865" height="16" fill="#367cbd"><title>Stop 98: arrive 180.836, start 180.836 in [0,215], leave 190.836</title></rect>
+<rect x="804.2734833223852" y="324" width="0" height="16" fill="#edb348"><title>Stop 98: arrive 180.836, start 180.836 in [0,215], leave 190.836</title></rect>
+<rect x="804.2734833223852" y="324" width="39.16666666666663" height="16" fill="#119469"><title>Stop 98: arrive 180.836, start 180.836 in [0,215], leave 190.836</title></rect>
+<path d="M96.0 377H938.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 98: arrive 180.836, start 180.836 in [0,215], leave 190.836</title></path><circle cx="804.2734833223852" cy="377" r="2.5"><title>Stop 98: arrive 180.836, start 180.836 in [0,215], leave 190.836</title></circle>
+<rect x="843.4401499890519" y="324" width="55.39003119294625" height="16" fill="#367cbd"><title>Stop 0: arrive 204.978, start 204.978 in [0,240], leave 204.978</title></rect>
+<rect x="898.8301811819981" y="324" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 204.978, start 204.978 in [0,240], leave 204.978</title></rect>
+<rect x="898.8301811819981" y="324" width="0" height="16" fill="#119469"><title>Stop 0: arrive 204.978, start 204.978 in [0,240], leave 204.978</title></rect>
+<text x="10" y="414">Truck 5</text>
+<rect x="96.0" y="402" width="120.65622077253667" height="16" fill="#367cbd"><title>Stop 2: arrive 30.806, start 30.806 in [0,199], leave 40.806</title></rect>
+<rect x="216.65622077253667" y="402" width="0" height="16" fill="#edb348"><title>Stop 2: arrive 30.806, start 30.806 in [0,199], leave 40.806</title></rect>
+<rect x="216.65622077253667" y="402" width="39.16666666666666" height="16" fill="#119469"><title>Stop 2: arrive 30.806, start 30.806 in [0,199], leave 40.806</title></rect>
+<path d="M96.0 425H875.4166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 2: arrive 30.806, start 30.806 in [0,199], leave 40.806</title></path><circle cx="216.65622077253667" cy="425" r="2.5"><title>Stop 2: arrive 30.806, start 30.806 in [0,199], leave 40.806</title></circle>
+<rect x="255.82288743920333" y="402" width="28.513763733015367" height="16" fill="#367cbd"><title>Stop 45: arrive 48.086, start 48.086 in [37,67], leave 58.086</title></rect>
+<rect x="284.3366511722187" y="402" width="0" height="16" fill="#edb348"><title>Stop 45: arrive 48.086, start 48.086 in [37,67], leave 58.086</title></rect>
+<rect x="284.3366511722187" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 45: arrive 48.086, start 48.086 in [37,67], leave 58.086</title></rect>
+<path d="M240.91666666666666 430H358.41666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 45: arrive 48.086, start 48.086 in [37,67], leave 58.086</title></path><circle cx="284.3366511722187" cy="430" r="2.5"><title>Stop 45: arrive 48.086, start 48.086 in [37,67], leave 58.086</title></circle>
+<rect x="323.5033178388853" y="402" width="11.078006238589296" height="16" fill="#367cbd"><title>Stop 46: arrive 60.914, start 60.914 in [0,192], leave 70.914</title></rect>
+<rect x="334.5813240774746" y="402" width="0" height="16" fill="#edb348"><title>Stop 46: arrive 60.914, start 60.914 in [0,192], leave 70.914</title></rect>
+<rect x="334.5813240774746" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 46: arrive 60.914, start 60.914 in [0,192], leave 70.914</title></rect>
+<path d="M96.0 435H848.0" stroke="#8c6db3" stroke-width="2"><title>Stop 46: arrive 60.914, start 60.914 in [0,192], leave 70.914</title></path><circle cx="334.5813240774746" cy="435" r="2.5"><title>Stop 46: arrive 60.914, start 60.914 in [0,192], leave 70.914</title></circle>
+<rect x="373.74799074414125" y="402" width="11.75" height="16" fill="#367cbd"><title>Stop 8: arrive 73.914, start 91.000 in [91,121], leave 101.000</title></rect>
+<rect x="385.49799074414125" y="402" width="66.91867592252538" height="16" fill="#edb348"><title>Stop 8: arrive 73.914, start 91.000 in [91,121], leave 101.000</title></rect>
+<rect x="452.41666666666663" y="402" width="39.166666666666686" height="16" fill="#119469"><title>Stop 8: arrive 73.914, start 91.000 in [91,121], leave 101.000</title></rect>
+<path d="M452.41666666666663 440H569.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 8: arrive 73.914, start 91.000 in [91,121], leave 101.000</title></path><circle cx="452.41666666666663" cy="440" r="2.5"><title>Stop 8: arrive 73.914, start 91.000 in [91,121], leave 101.000</title></circle>
+<rect x="491.5833333333333" y="402" width="19.583333333333314" height="16" fill="#367cbd"><title>Stop 7: arrive 106.000, start 106.000 in [0,194], leave 116.000</title></rect>
+<rect x="511.16666666666663" y="402" width="0" height="16" fill="#edb348"><title>Stop 7: arrive 106.000, start 106.000 in [0,194], leave 116.000</title></rect>
+<rect x="511.16666666666663" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 7: arrive 106.000, start 106.000 in [0,194], leave 116.000</title></rect>
+<path d="M96.0 445H855.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 7: arrive 106.000, start 106.000 in [0,194], leave 116.000</title></path><circle cx="511.16666666666663" cy="445" r="2.5"><title>Stop 7: arrive 106.000, start 106.000 in [0,194], leave 116.000</title></circle>
+<rect x="550.3333333333333" y="402" width="11.75" height="16" fill="#367cbd"><title>Stop 6: arrive 119.000, start 119.000 in [95,125], leave 129.000</title></rect>
+<rect x="562.0833333333333" y="402" width="0" height="16" fill="#edb348"><title>Stop 6: arrive 119.000, start 119.000 in [95,125], leave 129.000</title></rect>
+<rect x="562.0833333333333" y="402" width="39.16666666666674" height="16" fill="#119469"><title>Stop 6: arrive 119.000, start 119.000 in [95,125], leave 129.000</title></rect>
+<path d="M468.0833333333333 450H585.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 6: arrive 119.000, start 119.000 in [95,125], leave 129.000</title></path><circle cx="562.0833333333333" cy="450" r="2.5"><title>Stop 6: arrive 119.000, start 119.000 in [95,125], leave 129.000</title></circle>
+<rect x="601.25" y="402" width="21.091895494610185" height="16" fill="#367cbd"><title>Stop 4: arrive 134.385, start 141.000 in [141,171], leave 151.000</title></rect>
+<rect x="622.3418954946102" y="402" width="25.908104505389815" height="16" fill="#edb348"><title>Stop 4: arrive 134.385, start 141.000 in [141,171], leave 151.000</title></rect>
+<rect x="648.25" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 4: arrive 134.385, start 141.000 in [141,171], leave 151.000</title></rect>
+<path d="M648.25 455H765.75" stroke="#8c6db3" stroke-width="2"><title>Stop 4: arrive 134.385, start 141.000 in [141,171], leave 151.000</title></path><circle cx="648.25" cy="455" r="2.5"><title>Stop 4: arrive 134.385, start 141.000 in [141,171], leave 151.000</title></circle>
+<rect x="687.4166666666666" y="402" width="19.58333333333337" height="16" fill="#367cbd"><title>Stop 5: arrive 156.000, start 156.000 in [0,189], leave 166.000</title></rect>
+<rect x="707.0" y="402" width="0" height="16" fill="#edb348"><title>Stop 5: arrive 156.000, start 156.000 in [0,189], leave 166.000</title></rect>
+<rect x="707.0" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 5: arrive 156.000, start 156.000 in [0,189], leave 166.000</title></rect>
+<path d="M96.0 460H836.25" stroke="#8c6db3" stroke-width="2"><title>Stop 5: arrive 156.000, start 156.000 in [0,189], leave 166.000</title></path><circle cx="707.0" cy="460" r="2.5"><title>Stop 5: arrive 156.000, start 156.000 in [0,189], leave 166.000</title></circle>
+<rect x="746.1666666666666" y="402" width="7.833333333333371" height="16" fill="#367cbd"><title>Stop 3: arrive 168.000, start 168.000 in [0,190], leave 178.000</title></rect>
+<rect x="754.0" y="402" width="0" height="16" fill="#edb348"><title>Stop 3: arrive 168.000, start 168.000 in [0,190], leave 178.000</title></rect>
+<rect x="754.0" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 3: arrive 168.000, start 168.000 in [0,190], leave 178.000</title></rect>
+<path d="M96.0 425H840.1666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 3: arrive 168.000, start 168.000 in [0,190], leave 178.000</title></path><circle cx="754.0" cy="425" r="2.5"><title>Stop 3: arrive 168.000, start 168.000 in [0,190], leave 178.000</title></circle>
+<rect x="793.1666666666666" y="402" width="11.75" height="16" fill="#367cbd"><title>Stop 1: arrive 181.000, start 181.000 in [0,191], leave 191.000</title></rect>
+<rect x="804.9166666666666" y="402" width="0" height="16" fill="#edb348"><title>Stop 1: arrive 181.000, start 181.000 in [0,191], leave 191.000</title></rect>
+<rect x="804.9166666666666" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 1: arrive 181.000, start 181.000 in [0,191], leave 191.000</title></rect>
+<path d="M96.0 430H844.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 1: arrive 181.000, start 181.000 in [0,191], leave 191.000</title></path><circle cx="804.9166666666666" cy="430" r="2.5"><title>Stop 1: arrive 181.000, start 181.000 in [0,191], leave 191.000</title></circle>
+<rect x="844.0833333333333" y="402" width="74.31352501395702" height="16" fill="#367cbd"><title>Stop 100: arrive 209.974, start 209.974 in [180,210], leave 219.974</title></rect>
+<rect x="918.3968583472903" y="402" width="0" height="16" fill="#edb348"><title>Stop 100: arrive 209.974, start 209.974 in [180,210], leave 219.974</title></rect>
+<rect x="918.3968583472903" y="402" width="39.16666666666663" height="16" fill="#119469"><title>Stop 100: arrive 209.974, start 209.974 in [180,210], leave 219.974</title></rect>
+<path d="M801.0 435H918.5" stroke="#8c6db3" stroke-width="2"><title>Stop 100: arrive 209.974, start 209.974 in [180,210], leave 219.974</title></path><circle cx="918.3968583472903" cy="435" r="2.5"><title>Stop 100: arrive 209.974, start 209.974 in [180,210], leave 219.974</title></circle>
+<rect x="957.5635250139569" y="402" width="75.33858757487928" height="16" fill="#367cbd"><title>Stop 0: arrive 239.209, start 239.209 in [0,240], leave 239.209</title></rect>
+<rect x="1032.9021125888362" y="402" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 239.209, start 239.209 in [0,240], leave 239.209</title></rect>
+<rect x="1032.9021125888362" y="402" width="0" height="16" fill="#119469"><title>Stop 0: arrive 239.209, start 239.209 in [0,240], leave 239.209</title></rect>
+<text x="10" y="492">Truck 6</text>
+<rect x="96.0" y="480" width="201.62275692766207" height="16" fill="#367cbd"><title>Stop 33: arrive 51.478, start 51.478 in [51,81], leave 61.478</title></rect>
+<rect x="297.62275692766207" y="480" width="0" height="16" fill="#edb348"><title>Stop 33: arrive 51.478, start 51.478 in [51,81], leave 61.478</title></rect>
+<rect x="297.62275692766207" y="480" width="39.166666666666686" height="16" fill="#119469"><title>Stop 33: arrive 51.478, start 51.478 in [51,81], leave 61.478</title></rect>
+<path d="M295.75 503H413.25" stroke="#8c6db3" stroke-width="2"><title>Stop 33: arrive 51.478, start 51.478 in [51,81], leave 61.478</title></path><circle cx="297.62275692766207" cy="503" r="2.5"><title>Stop 33: arrive 51.478, start 51.478 in [51,81], leave 61.478</title></circle>
+<rect x="336.78942359432875" y="480" width="55.39003119294625" height="16" fill="#367cbd"><title>Stop 27: arrive 75.620, start 75.620 in [62,92], leave 85.620</title></rect>
+<rect x="392.179454787275" y="480" width="0" height="16" fill="#edb348"><title>Stop 27: arrive 75.620, start 75.620 in [62,92], leave 85.620</title></rect>
+<rect x="392.179454787275" y="480" width="39.16666666666663" height="16" fill="#119469"><title>Stop 27: arrive 75.620, start 75.620 in [62,92], leave 85.620</title></rect>
+<path d="M338.8333333333333 508H456.3333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 27: arrive 75.620, start 75.620 in [62,92], leave 85.620</title></path><circle cx="392.179454787275" cy="508" r="2.5"><title>Stop 27: arrive 75.620, start 75.620 in [62,92], leave 85.620</title></circle>
+<rect x="431.34612145394163" y="480" width="33.692440629250314" height="16" fill="#367cbd"><title>Stop 30: arrive 94.223, start 94.223 in [74,104], leave 104.223</title></rect>
+<rect x="465.03856208319195" y="480" width="0" height="16" fill="#edb348"><title>Stop 30: arrive 94.223, start 94.223 in [74,104], leave 104.223</title></rect>
+<rect x="465.03856208319195" y="480" width="39.166666666666686" height="16" fill="#119469"><title>Stop 30: arrive 94.223, start 94.223 in [74,104], leave 104.223</title></rect>
+<path d="M385.8333333333333 513H503.3333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 30: arrive 94.223, start 94.223 in [74,104], leave 104.223</title></path><circle cx="465.03856208319195" cy="513" r="2.5"><title>Stop 30: arrive 94.223, start 94.223 in [74,104], leave 104.223</title></circle>
+<rect x="504.20522874985863" y="480" width="3.9166666666666288" height="16" fill="#367cbd"><title>Stop 32: arrive 105.223, start 105.223 in [0,178], leave 115.223</title></rect>
+<rect x="508.12189541652526" y="480" width="0" height="16" fill="#edb348"><title>Stop 32: arrive 105.223, start 105.223 in [0,178], leave 115.223</title></rect>
+<rect x="508.12189541652526" y="480" width="39.16666666666663" height="16" fill="#119469"><title>Stop 32: arrive 105.223, start 105.223 in [0,178], leave 115.223</title></rect>
+<path d="M96.0 518H793.1666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 32: arrive 105.223, start 105.223 in [0,178], leave 115.223</title></path><circle cx="508.12189541652526" cy="518" r="2.5"><title>Stop 32: arrive 105.223, start 105.223 in [0,178], leave 115.223</title></circle>
+<rect x="547.2885620831919" y="480" width="19.58333333333337" height="16" fill="#367cbd"><title>Stop 28: arrive 120.223, start 120.223 in [0,174], leave 130.223</title></rect>
+<rect x="566.8718954165253" y="480" width="0" height="16" fill="#edb348"><title>Stop 28: arrive 120.223, start 120.223 in [0,174], leave 130.223</title></rect>
+<rect x="566.8718954165253" y="480" width="39.16666666666674" height="16" fill="#119469"><title>Stop 28: arrive 120.223, start 120.223 in [0,174], leave 130.223</title></rect>
+<path d="M96.0 523H777.5" stroke="#8c6db3" stroke-width="2"><title>Stop 28: arrive 120.223, start 120.223 in [0,174], leave 130.223</title></path><circle cx="566.8718954165253" cy="523" r="2.5"><title>Stop 28: arrive 120.223, start 120.223 in [0,174], leave 130.223</title></circle>
+<rect x="606.038562083192" y="480" width="11.75" height="16" fill="#367cbd"><title>Stop 26: arrive 133.223, start 133.223 in [0,171], leave 143.223</title></rect>
+<rect x="617.788562083192" y="480" width="0" height="16" fill="#edb348"><title>Stop 26: arrive 133.223, start 133.223 in [0,171], leave 143.223</title></rect>
+<rect x="617.788562083192" y="480" width="39.16666666666663" height="16" fill="#119469"><title>Stop 26: arrive 133.223, start 133.223 in [0,171], leave 143.223</title></rect>
+<path d="M96.0 528H765.75" stroke="#8c6db3" stroke-width="2"><title>Stop 26: arrive 133.223, start 133.223 in [0,171], leave 143.223</title></path><circle cx="617.788562083192" cy="528" r="2.5"><title>Stop 26: arrive 133.223, start 133.223 in [0,171], leave 143.223</title></circle>
+<rect x="656.9552287498586" y="480" width="27.695015596473127" height="16" fill="#367cbd"><title>Stop 29: arrive 150.294, start 150.294 in [0,177], leave 160.294</title></rect>
+<rect x="684.6502443463318" y="480" width="0" height="16" fill="#edb348"><title>Stop 29: arrive 150.294, start 150.294 in [0,177], leave 160.294</title></rect>
+<rect x="684.6502443463318" y="480" width="39.16666666666663" height="16" fill="#119469"><title>Stop 29: arrive 150.294, start 150.294 in [0,177], leave 160.294</title></rect>
+<path d="M96.0 533H789.25" stroke="#8c6db3" stroke-width="2"><title>Stop 29: arrive 150.294, start 150.294 in [0,177], leave 160.294</title></path><circle cx="684.6502443463318" cy="533" r="2.5"><title>Stop 29: arrive 150.294, start 150.294 in [0,177], leave 160.294</title></circle>
+<rect x="723.8169110129984" y="480" width="7.833333333333371" height="16" fill="#367cbd"><title>Stop 31: arrive 162.294, start 162.294 in [0,179], leave 172.294</title></rect>
+<rect x="731.6502443463318" y="480" width="0" height="16" fill="#edb348"><title>Stop 31: arrive 162.294, start 162.294 in [0,179], leave 172.294</title></rect>
+<rect x="731.6502443463318" y="480" width="39.16666666666663" height="16" fill="#119469"><title>Stop 31: arrive 162.294, start 162.294 in [0,179], leave 172.294</title></rect>
+<path d="M96.0 538H797.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 31: arrive 162.294, start 162.294 in [0,179], leave 172.294</title></path><circle cx="731.6502443463318" cy="538" r="2.5"><title>Stop 31: arrive 162.294, start 162.294 in [0,179], leave 172.294</title></circle>
+<rect x="770.8169110129984" y="480" width="11.75" height="16" fill="#367cbd"><title>Stop 34: arrive 175.294, start 175.294 in [0,182], leave 185.294</title></rect>
+<rect x="782.5669110129984" y="480" width="0" height="16" fill="#edb348"><title>Stop 34: arrive 175.294, start 175.294 in [0,182], leave 185.294</title></rect>
+<rect x="782.5669110129984" y="480" width="39.16666666666674" height="16" fill="#119469"><title>Stop 34: arrive 175.294, start 175.294 in [0,182], leave 185.294</title></rect>
+<path d="M96.0 503H808.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 34: arrive 175.294, start 175.294 in [0,182], leave 185.294</title></path><circle cx="782.5669110129984" cy="503" r="2.5"><title>Stop 34: arrive 175.294, start 175.294 in [0,182], leave 185.294</title></circle>
+<rect x="821.7335776796651" y="480" width="185.78381253489226" height="16" fill="#367cbd"><title>Stop 0: arrive 232.728, start 232.728 in [0,240], leave 232.728</title></rect>
+<rect x="1007.5173902145574" y="480" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 232.728, start 232.728 in [0,240], leave 232.728</title></rect>
+<rect x="1007.5173902145574" y="480" width="0" height="16" fill="#119469"><title>Stop 0: arrive 232.728, start 232.728 in [0,240], leave 232.728</title></rect>
+<text x="10" y="570">Truck 7</text>
+<rect x="96.0" y="558" width="47.16291210026981" height="16" fill="#367cbd"><title>Stop 81: arrive 12.042, start 12.042 in [0,217], leave 22.042</title></rect>
+<rect x="143.1629121002698" y="558" width="0" height="16" fill="#edb348"><title>Stop 81: arrive 12.042, start 12.042 in [0,217], leave 22.042</title></rect>
+<rect x="143.1629121002698" y="558" width="39.166666666666686" height="16" fill="#119469"><title>Stop 81: arrive 12.042, start 12.042 in [0,217], leave 22.042</title></rect>
+<path d="M96.0 581H945.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 81: arrive 12.042, start 12.042 in [0,217], leave 22.042</title></path><circle cx="143.1629121002698" cy="581" r="2.5"><title>Stop 81: arrive 12.042, start 12.042 in [0,217], leave 22.042</title></circle>
+<rect x="182.3295787669365" y="558" width="24.77117500465232" height="16" fill="#367cbd"><title>Stop 54: arrive 28.366, start 28.366 in [0,211], leave 38.366</title></rect>
+<rect x="207.1007537715888" y="558" width="0" height="16" fill="#edb348"><title>Stop 54: arrive 28.366, start 28.366 in [0,211], leave 38.366</title></rect>
+<rect x="207.1007537715888" y="558" width="39.16666666666666" height="16" fill="#119469"><title>Stop 54: arrive 28.366, start 28.366 in [0,211], leave 38.366</title></rect>
+<path d="M96.0 586H922.4166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 54: arrive 28.366, start 28.366 in [0,211], leave 38.366</title></path><circle cx="207.1007537715888" cy="586" r="2.5"><title>Stop 54: arrive 28.366, start 28.366 in [0,211], leave 38.366</title></circle>
+<rect x="246.26742043825547" y="558" width="78.33333333333329" height="16" fill="#367cbd"><title>Stop 42: arrive 58.366, start 58.366 in [33,63], leave 68.366</title></rect>
+<rect x="324.60075377158876" y="558" width="0" height="16" fill="#edb348"><title>Stop 42: arrive 58.366, start 58.366 in [33,63], leave 68.366</title></rect>
+<rect x="324.60075377158876" y="558" width="39.166666666666686" height="16" fill="#119469"><title>Stop 42: arrive 58.366, start 58.366 in [33,63], leave 68.366</title></rect>
+<path d="M225.25 591H342.75" stroke="#8c6db3" stroke-width="2"><title>Stop 42: arrive 58.366, start 58.366 in [33,63], leave 68.366</title></path><circle cx="324.60075377158876" cy="591" r="2.5"><title>Stop 42: arrive 58.366, start 58.366 in [33,63], leave 68.366</title></circle>
+<rect x="363.76742043825544" y="558" width="7.833333333333371" height="16" fill="#367cbd"><title>Stop 44: arrive 70.366, start 70.366 in [64,94], leave 80.366</title></rect>
+<rect x="371.6007537715888" y="558" width="0" height="16" fill="#edb348"><title>Stop 44: arrive 70.366, start 70.366 in [64,94], leave 80.366</title></rect>
+<rect x="371.6007537715888" y="558" width="39.16666666666663" height="16" fill="#119469"><title>Stop 44: arrive 70.366, start 70.366 in [64,94], leave 80.366</title></rect>
+<path d="M346.66666666666663 596H464.16666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 44: arrive 70.366, start 70.366 in [64,94], leave 80.366</title></path><circle cx="371.6007537715888" cy="596" r="2.5"><title>Stop 44: arrive 70.366, start 70.366 in [64,94], leave 80.366</title></circle>
+<rect x="410.76742043825544" y="558" width="22.837894921477414" height="16" fill="#367cbd"><title>Stop 40: arrive 86.197, start 86.197 in [85,115], leave 96.197</title></rect>
+<rect x="433.60531535973286" y="558" width="0" height="16" fill="#edb348"><title>Stop 40: arrive 86.197, start 86.197 in [85,115], leave 96.197</title></rect>
+<rect x="433.60531535973286" y="558" width="39.166666666666686" height="16" fill="#119469"><title>Stop 40: arrive 86.197, start 86.197 in [85,115], leave 96.197</title></rect>
+<path d="M428.91666666666663 601H546.4166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 40: arrive 86.197, start 86.197 in [85,115], leave 96.197</title></path><circle cx="433.60531535973286" cy="601" r="2.5"><title>Stop 40: arrive 86.197, start 86.197 in [85,115], leave 96.197</title></circle>
+<rect x="472.77198202639954" y="558" width="21.091895494610128" height="16" fill="#367cbd"><title>Stop 38: arrive 101.582, start 101.582 in [75,105], leave 111.582</title></rect>
+<rect x="493.86387752100967" y="558" width="0" height="16" fill="#edb348"><title>Stop 38: arrive 101.582, start 101.582 in [75,105], leave 111.582</title></rect>
+<rect x="493.86387752100967" y="558" width="39.166666666666686" height="16" fill="#119469"><title>Stop 38: arrive 101.582, start 101.582 in [75,105], leave 111.582</title></rect>
+<path d="M389.75 606H507.25" stroke="#8c6db3" stroke-width="2"><title>Stop 38: arrive 101.582, start 101.582 in [75,105], leave 111.582</title></path><circle cx="493.86387752100967" cy="606" r="2.5"><title>Stop 38: arrive 101.582, start 101.582 in [75,105], leave 111.582</title></circle>
+<rect x="533.0305441876764" y="558" width="25.078903263278676" height="16" fill="#367cbd"><title>Stop 41: arrive 117.985, start 117.985 in [92,122], leave 127.985</title></rect>
+<rect x="558.109447450955" y="558" width="0" height="16" fill="#edb348"><title>Stop 41: arrive 117.985, start 117.985 in [92,122], leave 127.985</title></rect>
+<rect x="558.109447450955" y="558" width="39.16666666666663" height="16" fill="#119469"><title>Stop 41: arrive 117.985, start 117.985 in [92,122], leave 127.985</title></rect>
+<path d="M456.3333333333333 611H573.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 41: arrive 117.985, start 117.985 in [92,122], leave 127.985</title></path><circle cx="558.109447450955" cy="611" r="2.5"><title>Stop 41: arrive 117.985, start 117.985 in [92,122], leave 127.985</title></circle>
+<rect x="597.2761141176217" y="558" width="43.789664559370976" height="16" fill="#367cbd"><title>Stop 72: arrive 139.166, start 139.166 in [0,202], leave 149.166</title></rect>
+<rect x="641.0657786769926" y="558" width="0" height="16" fill="#edb348"><title>Stop 72: arrive 139.166, start 139.166 in [0,202], leave 149.166</title></rect>
+<rect x="641.0657786769926" y="558" width="39.16666666666663" height="16" fill="#119469"><title>Stop 72: arrive 139.166, start 139.166 in [0,202], leave 149.166</title></rect>
+<path d="M96.0 616H887.1666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 72: arrive 139.166, start 139.166 in [0,202], leave 149.166</title></path><circle cx="641.0657786769926" cy="616" r="2.5"><title>Stop 72: arrive 139.166, start 139.166 in [0,202], leave 149.166</title></circle>
+<rect x="680.2324453436593" y="558" width="39.9423195231434" height="16" fill="#367cbd"><title>Stop 71: arrive 159.364, start 159.364 in [0,204], leave 169.364</title></rect>
+<rect x="720.1747648668027" y="558" width="0" height="16" fill="#edb348"><title>Stop 71: arrive 159.364, start 159.364 in [0,204], leave 169.364</title></rect>
+<rect x="720.1747648668027" y="558" width="39.16666666666663" height="16" fill="#119469"><title>Stop 71: arrive 159.364, start 159.364 in [0,204], leave 169.364</title></rect>
+<path d="M96.0 581H895.0" stroke="#8c6db3" stroke-width="2"><title>Stop 71: arrive 159.364, start 159.364 in [0,204], leave 169.364</title></path><circle cx="720.1747648668027" cy="581" r="2.5"><title>Stop 71: arrive 159.364, start 159.364 in [0,204], leave 169.364</title></circle>
+<rect x="759.3414315334693" y="558" width="19.58333333333337" height="16" fill="#367cbd"><title>Stop 93: arrive 174.364, start 178.000 in [178,208], leave 188.000</title></rect>
+<rect x="778.9247648668027" y="558" width="14.241901799863967" height="16" fill="#edb348"><title>Stop 93: arrive 174.364, start 178.000 in [178,208], leave 188.000</title></rect>
+<rect x="793.1666666666666" y="558" width="39.16666666666663" height="16" fill="#119469"><title>Stop 93: arrive 174.364, start 178.000 in [178,208], leave 188.000</title></rect>
+<path d="M793.1666666666666 586H910.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 93: arrive 174.364, start 178.000 in [178,208], leave 188.000</title></path><circle cx="793.1666666666666" cy="586" r="2.5"><title>Stop 93: arrive 174.364, start 178.000 in [178,208], leave 188.000</title></circle>
+<rect x="832.3333333333333" y="558" width="22.15601247717848" height="16" fill="#367cbd"><title>Stop 94: arrive 193.657, start 193.657 in [0,212], leave 203.657</title></rect>
+<rect x="854.4893458105117" y="558" width="0" height="16" fill="#edb348"><title>Stop 94: arrive 193.657, start 193.657 in [0,212], leave 203.657</title></rect>
+<rect x="854.4893458105117" y="558" width="39.16666666666663" height="16" fill="#119469"><title>Stop 94: arrive 193.657, start 193.657 in [0,212], leave 203.657</title></rect>
+<path d="M96.0 591H926.3333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 94: arrive 193.657, start 193.657 in [0,212], leave 203.657</title></path><circle cx="854.4893458105117" cy="591" r="2.5"><title>Stop 94: arrive 193.657, start 193.657 in [0,212], leave 203.657</title></circle>
+<rect x="893.6560124771784" y="558" width="24.771175004652378" height="16" fill="#367cbd"><title>Stop 96: arrive 209.981, start 209.981 in [0,214], leave 219.981</title></rect>
+<rect x="918.4271874818307" y="558" width="0" height="16" fill="#edb348"><title>Stop 96: arrive 209.981, start 209.981 in [0,214], leave 219.981</title></rect>
+<rect x="918.4271874818307" y="558" width="39.16666666666674" height="16" fill="#119469"><title>Stop 96: arrive 209.981, start 209.981 in [0,214], leave 219.981</title></rect>
+<path d="M96.0 596H934.1666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 96: arrive 209.981, start 209.981 in [0,214], leave 219.981</title></path><circle cx="918.4271874818307" cy="596" r="2.5"><title>Stop 96: arrive 209.981, start 209.981 in [0,214], leave 219.981</title></circle>
+<rect x="957.5938541484975" y="558" width="60.80301756035169" height="16" fill="#367cbd"><title>Stop 0: arrive 235.506, start 235.506 in [0,240], leave 235.506</title></rect>
+<rect x="1018.3968717088492" y="558" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 235.506, start 235.506 in [0,240], leave 235.506</title></rect>
+<rect x="1018.3968717088492" y="558" width="0" height="16" fill="#119469"><title>Stop 0: arrive 235.506, start 235.506 in [0,240], leave 235.506</title></rect>
+<text x="10" y="648">Truck 8</text>
+<rect x="96.0" y="636" width="61.92793751163077" height="16" fill="#367cbd"><title>Stop 61: arrive 15.811, start 15.811 in [0,214], leave 25.811</title></rect>
+<rect x="157.92793751163077" y="636" width="0" height="16" fill="#edb348"><title>Stop 61: arrive 15.811, start 15.811 in [0,214], leave 25.811</title></rect>
+<rect x="157.92793751163077" y="636" width="39.16666666666666" height="16" fill="#119469"><title>Stop 61: arrive 15.811, start 15.811 in [0,214], leave 25.811</title></rect>
+<path d="M96.0 659H934.1666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 61: arrive 15.811, start 15.811 in [0,214], leave 25.811</title></path><circle cx="157.92793751163077" cy="659" r="2.5"><title>Stop 61: arrive 15.811, start 15.811 in [0,214], leave 25.811</title></circle>
+<rect x="197.09460417829743" y="636" width="83.0850467894193" height="16" fill="#367cbd"><title>Stop 39: arrive 47.025, start 47.025 in [37,67], leave 57.025</title></rect>
+<rect x="280.1796509677167" y="636" width="0" height="16" fill="#edb348"><title>Stop 39: arrive 47.025, start 47.025 in [37,67], leave 57.025</title></rect>
+<rect x="280.1796509677167" y="636" width="39.16666666666674" height="16" fill="#119469"><title>Stop 39: arrive 47.025, start 47.025 in [37,67], leave 57.025</title></rect>
+<path d="M240.91666666666666 664H358.41666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 39: arrive 47.025, start 47.025 in [37,67], leave 57.025</title></path><circle cx="280.1796509677167" cy="664" r="2.5"><title>Stop 39: arrive 47.025, start 47.025 in [37,67], leave 57.025</title></circle>
+<rect x="319.34631763438347" y="636" width="27.69501559647307" height="16" fill="#367cbd"><title>Stop 36: arrive 64.096, start 64.096 in [43,73], leave 74.096</title></rect>
+<rect x="347.04133323085654" y="636" width="0" height="16" fill="#edb348"><title>Stop 36: arrive 64.096, start 64.096 in [43,73], leave 74.096</title></rect>
+<rect x="347.04133323085654" y="636" width="39.166666666666686" height="16" fill="#119469"><title>Stop 36: arrive 64.096, start 64.096 in [43,73], leave 74.096</title></rect>
+<path d="M264.41666666666663 669H381.91666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 36: arrive 64.096, start 64.096 in [43,73], leave 74.096</title></path><circle cx="347.04133323085654" cy="669" r="2.5"><title>Stop 36: arrive 64.096, start 64.096 in [43,73], leave 74.096</title></circle>
+<rect x="386.2079998975232" y="636" width="7.833333333333314" height="16" fill="#367cbd"><title>Stop 35: arrive 76.096, start 139.000 in [139,169], leave 149.000</title></rect>
+<rect x="394.04133323085654" y="636" width="246.3753334358101" height="16" fill="#edb348"><title>Stop 35: arrive 76.096, start 139.000 in [139,169], leave 149.000</title></rect>
+<rect x="640.4166666666666" y="636" width="39.16666666666663" height="16" fill="#119469"><title>Stop 35: arrive 76.096, start 139.000 in [139,169], leave 149.000</title></rect>
+<path d="M640.4166666666666 674H757.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 35: arrive 76.096, start 139.000 in [139,169], leave 149.000</title></path><circle cx="640.4166666666666" cy="674" r="2.5"><title>Stop 35: arrive 76.096, start 139.000 in [139,169], leave 149.000</title></circle>
+<rect x="679.5833333333333" y="636" width="14.121742495567332" height="16" fill="#367cbd"><title>Stop 37: arrive 152.606, start 152.606 in [0,189], leave 162.606</title></rect>
+<rect x="693.7050758289006" y="636" width="0" height="16" fill="#edb348"><title>Stop 37: arrive 152.606, start 152.606 in [0,189], leave 162.606</title></rect>
+<rect x="693.7050758289006" y="636" width="39.16666666666674" height="16" fill="#119469"><title>Stop 37: arrive 152.606, start 152.606 in [0,189], leave 162.606</title></rect>
+<path d="M96.0 679H836.25" stroke="#8c6db3" stroke-width="2"><title>Stop 37: arrive 152.606, start 152.606 in [0,189], leave 162.606</title></path><circle cx="693.7050758289006" cy="679" r="2.5"><title>Stop 37: arrive 152.606, start 152.606 in [0,189], leave 162.606</title></circle>
+<rect x="732.8717424955673" y="636" width="40.89120049323287" height="16" fill="#367cbd"><title>Stop 43: arrive 173.046, start 173.046 in [0,191], leave 183.046</title></rect>
+<rect x="773.7629429888002" y="636" width="0" height="16" fill="#edb348"><title>Stop 43: arrive 173.046, start 173.046 in [0,191], leave 183.046</title></rect>
+<rect x="773.7629429888002" y="636" width="39.16666666666674" height="16" fill="#119469"><title>Stop 43: arrive 173.046, start 173.046 in [0,191], leave 183.046</title></rect>
+<path d="M96.0 684H844.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 43: arrive 173.046, start 173.046 in [0,191], leave 183.046</title></path><circle cx="773.7629429888002" cy="684" r="2.5"><title>Stop 43: arrive 173.046, start 173.046 in [0,191], leave 183.046</title></circle>
+<rect x="812.929609655467" y="636" width="100.31561305311459" height="16" fill="#367cbd"><title>Stop 70: arrive 208.658, start 208.658 in [180,210], leave 218.658</title></rect>
+<rect x="913.2452227085815" y="636" width="0" height="16" fill="#edb348"><title>Stop 70: arrive 208.658, start 208.658 in [180,210], leave 218.658</title></rect>
+<rect x="913.2452227085815" y="636" width="39.16666666666663" height="16" fill="#119469"><title>Stop 70: arrive 208.658, start 208.658 in [180,210], leave 218.658</title></rect>
+<path d="M801.0 689H918.5" stroke="#8c6db3" stroke-width="2"><title>Stop 70: arrive 208.658, start 208.658 in [180,210], leave 218.658</title></path><circle cx="913.2452227085815" cy="689" r="2.5"><title>Stop 70: arrive 208.658, start 208.658 in [180,210], leave 218.658</title></circle>
+<rect x="952.4118893752482" y="636" width="76.95029059218837" height="16" fill="#367cbd"><title>Stop 0: arrive 238.305, start 238.305 in [0,240], leave 238.305</title></rect>
+<rect x="1029.3621799674365" y="636" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 238.305, start 238.305 in [0,240], leave 238.305</title></rect>
+<rect x="1029.3621799674365" y="636" width="0" height="16" fill="#119469"><title>Stop 0: arrive 238.305, start 238.305 in [0,240], leave 238.305</title></rect>
+<text x="10" y="726">Truck 9</text>
+<rect x="96.0" y="714" width="57.82889031924748" height="16" fill="#367cbd"><title>Stop 92: arrive 14.765, start 14.765 in [14,44], leave 24.765</title></rect>
+<rect x="153.82889031924748" y="714" width="0" height="16" fill="#edb348"><title>Stop 92: arrive 14.765, start 14.765 in [14,44], leave 24.765</title></rect>
+<rect x="153.82889031924748" y="714" width="39.166666666666686" height="16" fill="#119469"><title>Stop 92: arrive 14.765, start 14.765 in [14,44], leave 24.765</title></rect>
+<path d="M150.83333333333331 737H268.3333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 92: arrive 14.765, start 14.765 in [14,44], leave 24.765</title></path><circle cx="153.82889031924748" cy="737" r="2.5"><title>Stop 92: arrive 14.765, start 14.765 in [14,44], leave 24.765</title></circle>
+<rect x="192.99555698591416" y="714" width="26.273798735622506" height="16" fill="#367cbd"><title>Stop 95: arrive 31.473, start 31.473 in [0,209], leave 41.473</title></rect>
+<rect x="219.26935572153667" y="714" width="0" height="16" fill="#edb348"><title>Stop 95: arrive 31.473, start 31.473 in [0,209], leave 41.473</title></rect>
+<rect x="219.26935572153667" y="714" width="39.166666666666686" height="16" fill="#119469"><title>Stop 95: arrive 31.473, start 31.473 in [0,209], leave 41.473</title></rect>
+<path d="M96.0 742H914.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 95: arrive 31.473, start 31.473 in [0,209], leave 41.473</title></path><circle cx="219.26935572153667" cy="742" r="2.5"><title>Stop 95: arrive 31.473, start 31.473 in [0,209], leave 41.473</title></circle>
+<rect x="258.43602238820336" y="714" width="36.109882457730464" height="16" fill="#367cbd"><title>Stop 62: arrive 50.693, start 52.000 in [52,82], leave 62.000</title></rect>
+<rect x="294.5459048459338" y="714" width="5.12076182073281" height="16" fill="#edb348"><title>Stop 62: arrive 50.693, start 52.000 in [52,82], leave 62.000</title></rect>
+<rect x="299.66666666666663" y="714" width="39.166666666666686" height="16" fill="#119469"><title>Stop 62: arrive 50.693, start 52.000 in [52,82], leave 62.000</title></rect>
+<path d="M299.66666666666663 747H417.16666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 62: arrive 50.693, start 52.000 in [52,82], leave 62.000</title></path><circle cx="299.66666666666663" cy="747" r="2.5"><title>Stop 62: arrive 50.693, start 52.000 in [52,82], leave 62.000</title></circle>
+<rect x="338.8333333333333" y="714" width="27.416666666666686" height="16" fill="#367cbd"><title>Stop 50: arrive 69.000, start 69.000 in [0,194], leave 79.000</title></rect>
+<rect x="366.25" y="714" width="0" height="16" fill="#edb348"><title>Stop 50: arrive 69.000, start 69.000 in [0,194], leave 79.000</title></rect>
+<rect x="366.25" y="714" width="39.16666666666663" height="16" fill="#119469"><title>Stop 50: arrive 69.000, start 69.000 in [0,194], leave 79.000</title></rect>
+<path d="M96.0 752H855.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 50: arrive 69.000, start 69.000 in [0,194], leave 79.000</title></path><circle cx="366.25" cy="752" r="2.5"><title>Stop 50: arrive 69.000, start 69.000 in [0,194], leave 79.000</title></circle>
+<rect x="405.41666666666663" y="714" width="41.634737766544106" height="16" fill="#367cbd"><title>Stop 67: arrive 89.630, start 89.630 in [70,100], leave 99.630</title></rect>
+<rect x="447.05140443321073" y="714" width="0" height="16" fill="#edb348"><title>Stop 67: arrive 89.630, start 89.630 in [70,100], leave 99.630</title></rect>
+<rect x="447.05140443321073" y="714" width="39.16666666666663" height="16" fill="#119469"><title>Stop 67: arrive 89.630, start 89.630 in [70,100], leave 99.630</title></rect>
+<path d="M370.16666666666663 757H487.66666666666663" stroke="#8c6db3" stroke-width="2"><title>Stop 67: arrive 89.630, start 89.630 in [70,100], leave 99.630</title></path><circle cx="447.05140443321073" cy="757" r="2.5"><title>Stop 67: arrive 89.630, start 89.630 in [70,100], leave 99.630</title></circle>
+<rect x="486.21807109987736" y="714" width="57.82889031924748" height="16" fill="#367cbd"><title>Stop 84: arrive 114.395, start 114.395 in [96,126], leave 124.395</title></rect>
+<rect x="544.0469614191248" y="714" width="0" height="16" fill="#edb348"><title>Stop 84: arrive 114.395, start 114.395 in [96,126], leave 124.395</title></rect>
+<rect x="544.0469614191248" y="714" width="39.16666666666663" height="16" fill="#119469"><title>Stop 84: arrive 114.395, start 114.395 in [96,126], leave 124.395</title></rect>
+<path d="M472.0 762H589.5" stroke="#8c6db3" stroke-width="2"><title>Stop 84: arrive 114.395, start 114.395 in [96,126], leave 124.395</title></path><circle cx="544.0469614191248" cy="762" r="2.5"><title>Stop 84: arrive 114.395, start 114.395 in [96,126], leave 124.395</title></circle>
+<rect x="583.2136280857915" y="714" width="36.109882457730464" height="16" fill="#367cbd"><title>Stop 56: arrive 133.615, start 133.615 in [130,160], leave 143.615</title></rect>
+<rect x="619.3235105435219" y="714" width="0" height="16" fill="#edb348"><title>Stop 56: arrive 133.615, start 133.615 in [130,160], leave 143.615</title></rect>
+<rect x="619.3235105435219" y="714" width="39.16666666666674" height="16" fill="#119469"><title>Stop 56: arrive 133.615, start 133.615 in [130,160], leave 143.615</title></rect>
+<path d="M605.1666666666666 767H722.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 56: arrive 133.615, start 133.615 in [130,160], leave 143.615</title></path><circle cx="619.3235105435219" cy="767" r="2.5"><title>Stop 56: arrive 133.615, start 133.615 in [130,160], leave 143.615</title></circle>
+<rect x="658.4901772101887" y="714" width="36.109882457730464" height="16" fill="#367cbd"><title>Stop 66: arrive 152.834, start 152.834 in [133,163], leave 162.834</title></rect>
+<rect x="694.6000596679191" y="714" width="0" height="16" fill="#edb348"><title>Stop 66: arrive 152.834, start 152.834 in [133,163], leave 162.834</title></rect>
+<rect x="694.6000596679191" y="714" width="39.16666666666663" height="16" fill="#119469"><title>Stop 66: arrive 152.834, start 152.834 in [133,163], leave 162.834</title></rect>
+<path d="M616.9166666666666 772H734.4166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 66: arrive 152.834, start 152.834 in [133,163], leave 162.834</title></path><circle cx="694.6000596679191" cy="772" r="2.5"><title>Stop 66: arrive 152.834, start 152.834 in [133,163], leave 162.834</title></circle>
+<rect x="733.7667263345858" y="714" width="51.06708550742076" height="16" fill="#367cbd"><title>Stop 0: arrive 175.872, start 175.872 in [0,240], leave 175.872</title></rect>
+<rect x="784.8338118420065" y="714" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 175.872, start 175.872 in [0,240], leave 175.872</title></rect>
+<rect x="784.8338118420065" y="714" width="0" height="16" fill="#119469"><title>Stop 0: arrive 175.872, start 175.872 in [0,240], leave 175.872</title></rect>
+<text x="10" y="804">Truck 10</text>
+<rect x="96.0" y="792" width="16.61700935788386" height="16" fill="#367cbd"><title>Stop 90: arrive 4.243, start 4.243 in [0,225], leave 14.243</title></rect>
+<rect x="112.61700935788386" y="792" width="0" height="16" fill="#edb348"><title>Stop 90: arrive 4.243, start 4.243 in [0,225], leave 14.243</title></rect>
+<rect x="112.61700935788386" y="792" width="39.16666666666666" height="16" fill="#119469"><title>Stop 90: arrive 4.243, start 4.243 in [0,225], leave 14.243</title></rect>
+<path d="M96.0 815H977.25" stroke="#8c6db3" stroke-width="2"><title>Stop 90: arrive 4.243, start 4.243 in [0,225], leave 14.243</title></path><circle cx="112.61700935788386" cy="815" r="2.5"><title>Stop 90: arrive 4.243, start 4.243 in [0,225], leave 14.243</title></circle>
+<rect x="151.78367602455052" y="792" width="28.513763733015367" height="16" fill="#367cbd"><title>Stop 65: arrive 21.523, start 21.523 in [11,41], leave 31.523</title></rect>
+<rect x="180.29743975756588" y="792" width="0" height="16" fill="#edb348"><title>Stop 65: arrive 21.523, start 21.523 in [11,41], leave 31.523</title></rect>
+<rect x="180.29743975756588" y="792" width="39.166666666666686" height="16" fill="#119469"><title>Stop 65: arrive 21.523, start 21.523 in [11,41], leave 31.523</title></rect>
+<path d="M139.08333333333331 820H256.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 65: arrive 21.523, start 21.523 in [11,41], leave 31.523</title></path><circle cx="180.29743975756588" cy="820" r="2.5"><title>Stop 65: arrive 21.523, start 21.523 in [11,41], leave 31.523</title></circle>
+<rect x="219.46410642423257" y="792" width="55.390031192946196" height="16" fill="#367cbd"><title>Stop 64: arrive 45.665, start 53.000 in [53,83], leave 63.000</title></rect>
+<rect x="274.85413761717876" y="792" width="28.72919571615455" height="16" fill="#edb348"><title>Stop 64: arrive 45.665, start 53.000 in [53,83], leave 63.000</title></rect>
+<rect x="303.5833333333333" y="792" width="39.166666666666686" height="16" fill="#119469"><title>Stop 64: arrive 45.665, start 53.000 in [53,83], leave 63.000</title></rect>
+<path d="M303.5833333333333 825H421.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 64: arrive 45.665, start 53.000 in [53,83], leave 63.000</title></path><circle cx="303.5833333333333" cy="825" r="2.5"><title>Stop 64: arrive 45.665, start 53.000 in [53,83], leave 63.000</title></circle>
+<rect x="342.75" y="792" width="76.95029059218831" height="16" fill="#367cbd"><title>Stop 99: arrive 82.647, start 82.647 in [77,107], leave 92.647</title></rect>
+<rect x="419.7002905921883" y="792" width="0" height="16" fill="#edb348"><title>Stop 99: arrive 82.647, start 82.647 in [77,107], leave 92.647</title></rect>
+<rect x="419.7002905921883" y="792" width="39.16666666666663" height="16" fill="#119469"><title>Stop 99: arrive 82.647, start 82.647 in [77,107], leave 92.647</title></rect>
+<path d="M397.5833333333333 830H515.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 99: arrive 82.647, start 82.647 in [77,107], leave 92.647</title></path><circle cx="419.7002905921883" cy="830" r="2.5"><title>Stop 99: arrive 82.647, start 82.647 in [77,107], leave 92.647</title></circle>
+<rect x="458.86695725885494" y="792" width="31.577176180835977" height="16" fill="#367cbd"><title>Stop 82: arrive 100.709, start 100.709 in [0,215], leave 110.709</title></rect>
+<rect x="490.4441334396909" y="792" width="0" height="16" fill="#edb348"><title>Stop 82: arrive 100.709, start 100.709 in [0,215], leave 110.709</title></rect>
+<rect x="490.4441334396909" y="792" width="39.166666666666686" height="16" fill="#119469"><title>Stop 82: arrive 100.709, start 100.709 in [0,215], leave 110.709</title></rect>
+<path d="M96.0 835H938.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 82: arrive 100.709, start 100.709 in [0,215], leave 110.709</title></path><circle cx="490.4441334396909" cy="835" r="2.5"><title>Stop 82: arrive 100.709, start 100.709 in [0,215], leave 110.709</title></circle>
+<rect x="529.6108001063576" y="792" width="38.77302183506231" height="16" fill="#367cbd"><title>Stop 53: arrive 120.609, start 120.609 in [91,121], leave 130.609</title></rect>
+<rect x="568.3838219414199" y="792" width="0" height="16" fill="#edb348"><title>Stop 53: arrive 120.609, start 120.609 in [91,121], leave 130.609</title></rect>
+<rect x="568.3838219414199" y="792" width="39.16666666666674" height="16" fill="#119469"><title>Stop 53: arrive 120.609, start 120.609 in [91,121], leave 130.609</title></rect>
+<path d="M452.41666666666663 840H569.9166666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 53: arrive 120.609, start 120.609 in [91,121], leave 130.609</title></path><circle cx="568.3838219414199" cy="840" r="2.5"><title>Stop 53: arrive 120.609, start 120.609 in [91,121], leave 130.609</title></circle>
+<rect x="607.5504886080867" y="792" width="55.39003119294614" height="16" fill="#367cbd"><title>Stop 55: arrive 144.751, start 144.751 in [140,170], leave 154.751</title></rect>
+<rect x="662.9405198010328" y="792" width="0" height="16" fill="#edb348"><title>Stop 55: arrive 144.751, start 144.751 in [140,170], leave 154.751</title></rect>
+<rect x="662.9405198010328" y="792" width="39.16666666666674" height="16" fill="#119469"><title>Stop 55: arrive 144.751, start 144.751 in [140,170], leave 154.751</title></rect>
+<path d="M644.3333333333333 845H761.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 55: arrive 144.751, start 144.751 in [140,170], leave 154.751</title></path><circle cx="662.9405198010328" cy="845" r="2.5"><title>Stop 55: arrive 144.751, start 144.751 in [140,170], leave 154.751</title></circle>
+<rect x="702.1071864676995" y="792" width="39.16666666666663" height="16" fill="#367cbd"><title>Stop 68: arrive 164.751, start 164.751 in [144,174], leave 174.751</title></rect>
+<rect x="741.2738531343662" y="792" width="0" height="16" fill="#edb348"><title>Stop 68: arrive 164.751, start 164.751 in [144,174], leave 174.751</title></rect>
+<rect x="741.2738531343662" y="792" width="39.16666666666663" height="16" fill="#119469"><title>Stop 68: arrive 164.751, start 164.751 in [144,174], leave 174.751</title></rect>
+<path d="M660.0 850H777.5" stroke="#8c6db3" stroke-width="2"><title>Stop 68: arrive 164.751, start 164.751 in [144,174], leave 174.751</title></path><circle cx="741.2738531343662" cy="850" r="2.5"><title>Stop 68: arrive 164.751, start 164.751 in [144,174], leave 174.751</title></circle>
+<rect x="780.4405198010328" y="792" width="39.16666666666674" height="16" fill="#367cbd"><title>Stop 0: arrive 184.751, start 184.751 in [0,240], leave 184.751</title></rect>
+<rect x="819.6071864676995" y="792" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 184.751, start 184.751 in [0,240], leave 184.751</title></rect>
+<rect x="819.6071864676995" y="792" width="0" height="16" fill="#119469"><title>Stop 0: arrive 184.751, start 184.751 in [0,240], leave 184.751</title></rect>
+<text x="10" y="882">Truck 11</text>
+<rect x="96.0" y="870" width="105.4594774730507" height="16" fill="#367cbd"><title>Stop 57: arrive 26.926, start 26.926 in [0,203], leave 36.926</title></rect>
+<rect x="201.4594774730507" y="870" width="0" height="16" fill="#edb348"><title>Stop 57: arrive 26.926, start 26.926 in [0,203], leave 36.926</title></rect>
+<rect x="201.4594774730507" y="870" width="39.16666666666666" height="16" fill="#119469"><title>Stop 57: arrive 26.926, start 26.926 in [0,203], leave 36.926</title></rect>
+<path d="M96.0 893H891.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 57: arrive 26.926, start 26.926 in [0,203], leave 36.926</title></path><circle cx="201.4594774730507" cy="893" r="2.5"><title>Stop 57: arrive 26.926, start 26.926 in [0,203], leave 36.926</title></circle>
+<rect x="240.62614413971735" y="870" width="50.15780652655732" height="16" fill="#367cbd"><title>Stop 24: arrive 49.732, start 49.732 in [0,194], leave 59.732</title></rect>
+<rect x="290.7839506662747" y="870" width="0" height="16" fill="#edb348"><title>Stop 24: arrive 49.732, start 49.732 in [0,194], leave 59.732</title></rect>
+<rect x="290.7839506662747" y="870" width="39.16666666666663" height="16" fill="#119469"><title>Stop 24: arrive 49.732, start 49.732 in [0,194], leave 59.732</title></rect>
+<path d="M96.0 898H855.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 24: arrive 49.732, start 49.732 in [0,194], leave 59.732</title></path><circle cx="290.7839506662747" cy="898" r="2.5"><title>Stop 24: arrive 49.732, start 49.732 in [0,194], leave 59.732</title></circle>
+<rect x="329.9506173329413" y="870" width="39.166666666666686" height="16" fill="#367cbd"><title>Stop 23: arrive 69.732, start 69.732 in [65,95], leave 79.732</title></rect>
+<rect x="369.117283999608" y="870" width="0" height="16" fill="#edb348"><title>Stop 23: arrive 69.732, start 69.732 in [65,95], leave 79.732</title></rect>
+<rect x="369.117283999608" y="870" width="39.166666666666686" height="16" fill="#119469"><title>Stop 23: arrive 69.732, start 69.732 in [65,95], leave 79.732</title></rect>
+<path d="M350.5833333333333 903H468.0833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 23: arrive 69.732, start 69.732 in [65,95], leave 79.732</title></path><circle cx="369.117283999608" cy="903" r="2.5"><title>Stop 23: arrive 69.732, start 69.732 in [65,95], leave 79.732</title></circle>
+<rect x="408.2839506662747" y="870" width="7.833333333333314" height="16" fill="#367cbd"><title>Stop 21: arrive 81.732, start 81.732 in [0,185], leave 91.732</title></rect>
+<rect x="416.117283999608" y="870" width="0" height="16" fill="#edb348"><title>Stop 21: arrive 81.732, start 81.732 in [0,185], leave 91.732</title></rect>
+<rect x="416.117283999608" y="870" width="39.166666666666686" height="16" fill="#119469"><title>Stop 21: arrive 81.732, start 81.732 in [0,185], leave 91.732</title></rect>
+<path d="M96.0 908H820.5833333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 21: arrive 81.732, start 81.732 in [0,185], leave 91.732</title></path><circle cx="416.117283999608" cy="908" r="2.5"><title>Stop 21: arrive 81.732, start 81.732 in [0,185], leave 91.732</title></circle>
+<rect x="455.2839506662747" y="870" width="39.16666666666663" height="16" fill="#367cbd"><title>Stop 22: arrive 101.732, start 101.732 in [92,122], leave 111.732</title></rect>
+<rect x="494.4506173329413" y="870" width="0" height="16" fill="#edb348"><title>Stop 22: arrive 101.732, start 101.732 in [92,122], leave 111.732</title></rect>
+<rect x="494.4506173329413" y="870" width="39.16666666666663" height="16" fill="#119469"><title>Stop 22: arrive 101.732, start 101.732 in [92,122], leave 111.732</title></rect>
+<path d="M456.3333333333333 913H573.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 22: arrive 101.732, start 101.732 in [92,122], leave 111.732</title></path><circle cx="494.4506173329413" cy="913" r="2.5"><title>Stop 22: arrive 101.732, start 101.732 in [92,122], leave 111.732</title></circle>
+<rect x="533.6172839996079" y="870" width="7.833333333333371" height="16" fill="#367cbd"><title>Stop 20: arrive 113.732, start 113.732 in [0,194], leave 123.732</title></rect>
+<rect x="541.4506173329413" y="870" width="0" height="16" fill="#edb348"><title>Stop 20: arrive 113.732, start 113.732 in [0,194], leave 123.732</title></rect>
+<rect x="541.4506173329413" y="870" width="39.16666666666663" height="16" fill="#119469"><title>Stop 20: arrive 113.732, start 113.732 in [0,194], leave 123.732</title></rect>
+<path d="M96.0 918H855.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 20: arrive 113.732, start 113.732 in [0,194], leave 123.732</title></path><circle cx="541.4506173329413" cy="918" r="2.5"><title>Stop 20: arrive 113.732, start 113.732 in [0,194], leave 123.732</title></circle>
+<rect x="580.6172839996079" y="870" width="11.75" height="16" fill="#367cbd"><title>Stop 49: arrive 126.732, start 126.732 in [104,134], leave 136.732</title></rect>
+<rect x="592.3672839996079" y="870" width="0" height="16" fill="#edb348"><title>Stop 49: arrive 126.732, start 126.732 in [104,134], leave 136.732</title></rect>
+<rect x="592.3672839996079" y="870" width="39.16666666666674" height="16" fill="#119469"><title>Stop 49: arrive 126.732, start 126.732 in [104,134], leave 136.732</title></rect>
+<path d="M503.3333333333333 923H620.8333333333333" stroke="#8c6db3" stroke-width="2"><title>Stop 49: arrive 126.732, start 126.732 in [104,134], leave 136.732</title></path><circle cx="592.3672839996079" cy="923" r="2.5"><title>Stop 49: arrive 126.732, start 126.732 in [104,134], leave 136.732</title></circle>
+<rect x="631.5339506662747" y="870" width="7.833333333333371" height="16" fill="#367cbd"><title>Stop 19: arrive 138.732, start 138.732 in [0,189], leave 148.732</title></rect>
+<rect x="639.367283999608" y="870" width="0" height="16" fill="#edb348"><title>Stop 19: arrive 138.732, start 138.732 in [0,189], leave 148.732</title></rect>
+<rect x="639.367283999608" y="870" width="39.16666666666663" height="16" fill="#119469"><title>Stop 19: arrive 138.732, start 138.732 in [0,189], leave 148.732</title></rect>
+<path d="M96.0 928H836.25" stroke="#8c6db3" stroke-width="2"><title>Stop 19: arrive 138.732, start 138.732 in [0,189], leave 148.732</title></path><circle cx="639.367283999608" cy="928" r="2.5"><title>Stop 19: arrive 138.732, start 138.732 in [0,189], leave 148.732</title></circle>
+<rect x="678.5339506662747" y="870" width="33.692440629250314" height="16" fill="#367cbd"><title>Stop 25: arrive 157.334, start 157.334 in [154,184], leave 167.334</title></rect>
+<rect x="712.226391295525" y="870" width="0" height="16" fill="#edb348"><title>Stop 25: arrive 157.334, start 157.334 in [154,184], leave 167.334</title></rect>
+<rect x="712.226391295525" y="870" width="39.16666666666663" height="16" fill="#119469"><title>Stop 25: arrive 157.334, start 157.334 in [154,184], leave 167.334</title></rect>
+<path d="M699.1666666666666 893H816.6666666666666" stroke="#8c6db3" stroke-width="2"><title>Stop 25: arrive 157.334, start 157.334 in [154,184], leave 167.334</title></path><circle cx="712.226391295525" cy="893" r="2.5"><title>Stop 25: arrive 157.334, start 157.334 in [154,184], leave 167.334</title></circle>
+<rect x="751.3930579621916" y="870" width="47.64830648733607" height="16" fill="#367cbd"><title>Stop 77: arrive 179.500, start 179.500 in [150,180], leave 189.500</title></rect>
+<rect x="799.0413644495277" y="870" width="0" height="16" fill="#edb348"><title>Stop 77: arrive 179.500, start 179.500 in [150,180], leave 189.500</title></rect>
+<rect x="799.0413644495277" y="870" width="39.16666666666674" height="16" fill="#119469"><title>Stop 77: arrive 179.500, start 179.500 in [150,180], leave 189.500</title></rect>
+<path d="M683.5 898H801.0" stroke="#8c6db3" stroke-width="2"><title>Stop 77: arrive 179.500, start 179.500 in [150,180], leave 189.500</title></path><circle cx="799.0413644495277" cy="898" r="2.5"><title>Stop 77: arrive 179.500, start 179.500 in [150,180], leave 189.500</title></circle>
+<rect x="838.2080311161944" y="870" width="195.75498432706354" height="16" fill="#367cbd"><title>Stop 0: arrive 239.480, start 239.480 in [0,240], leave 239.480</title></rect>
+<rect x="1033.963015443258" y="870" width="0" height="16" fill="#edb348"><title>Stop 0: arrive 239.480, start 239.480 in [0,240], leave 239.480</title></rect>
+<rect x="1033.963015443258" y="870" width="0" height="16" fill="#119469"><title>Stop 0: arrive 239.480, start 239.480 in [0,240], leave 239.480</title></rect>
+<text x="96.0" y="73" font-size="11">0</text>
+<text x="190.0" y="73" font-size="11">24</text>
+<text x="284.0" y="73" font-size="11">48</text>
+<text x="378.0" y="73" font-size="11">72</text>
+<text x="472.0" y="73" font-size="11">96</text>
+<text x="566.0" y="73" font-size="11">120</text>
+<text x="660.0" y="73" font-size="11">144</text>
+<text x="754.0" y="73" font-size="11">168</text>
+<text x="848.0" y="73" font-size="11">192</text>
+<text x="942.0" y="73" font-size="11">216</text>
+<text x="1036.0" y="73" font-size="11">240</text></svg>

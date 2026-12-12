@@ -1,0 +1,607 @@
+{
+  "methods": {
+    "baseline": {
+      "valid": 54,
+      "expected": 54,
+      "total_vehicles": 447,
+      "mean_vehicles": 8.277777777777779,
+      "matches": 12,
+      "matched_gap_pct": 54.08889472133097,
+      "mean_ms": 0.28156324074074074,
+      "max_ms": 0.492625,
+      "first_ms": 0.27864275925925924
+    },
+    "champion": {
+      "valid": 54,
+      "expected": 54,
+      "total_vehicles": 374,
+      "mean_vehicles": 6.925925925925926,
+      "matches": 46,
+      "matched_gap_pct": 1.8031068616755181,
+      "mean_ms": 970.0088079259259,
+      "max_ms": 970.05275,
+      "first_ms": 0.2808487962962963
+    }
+  },
+  "comparisons": {
+    "baseline": {
+      "pairs": 54,
+      "wtl": [
+        54,
+        0,
+        0
+      ],
+      "equal_fleet_n": 12,
+      "saved": 73,
+      "mean_saved": 1.3518518518518519,
+      "ci95": [
+        0.9074074074074076,
+        1.7777777777777777
+      ],
+      "equal_fleet_mean_saved": 444.2244825679234,
+      "distance_ci95": [
+        352.96526920487076,
+        502.1137343751964
+      ]
+    }
+  },
+  "errors": [],
+  "maps": [
+    {
+      "id": "C103",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        3,
+        3,
+        3
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "C104",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        0,
+        0,
+        0
+      ],
+      "equal_fleet_distance_savings": [
+        484.1650561140034,
+        484.1650561140034,
+        484.1650561140034
+      ]
+    },
+    {
+      "id": "C106",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        1,
+        1,
+        1
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "C203",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        2,
+        2,
+        2
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "C204",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        1,
+        1,
+        1
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "C206",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        1,
+        1,
+        1
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "R103",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          13
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        2,
+        2,
+        2
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "R104",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          10
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        3,
+        3,
+        3
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "R106",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          12
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        2,
+        2,
+        2
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "R203",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        0,
+        0,
+        0
+      ],
+      "equal_fleet_distance_savings": [
+        508.71624225287553,
+        498.13383312248516,
+        499.49112775022843
+      ]
+    },
+    {
+      "id": "R204",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        2,
+        1,
+        1
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "R206",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        0,
+        0,
+        0
+      ],
+      "equal_fleet_distance_savings": [
+        332.2178593814243,
+        324.3025329785087,
+        323.6555431091998
+      ]
+    },
+    {
+      "id": "RC103",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          13,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          13,
+          11
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        2,
+        2,
+        2
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "RC104",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          10
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        2,
+        2,
+        2
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "RC106",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          12
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        2,
+        2,
+        2
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "RC203",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        1,
+        1,
+        1
+      ],
+      "equal_fleet_distance_savings": []
+    },
+    {
+      "id": "RC204",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        0,
+        0,
+        0
+      ],
+      "equal_fleet_distance_savings": [
+        473.74823965918233,
+        461.0648845402302,
+        456.8683596789366
+      ]
+    },
+    {
+      "id": "RC206",
+      "control": "baseline",
+      "wtl": [
+        3,
+        0,
+        0
+      ],
+      "fleets": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "missing": 0,
+      "vehicle_savings": [
+        1,
+        1,
+        1
+      ],
+      "equal_fleet_distance_savings": []
+    }
+  ]
+}

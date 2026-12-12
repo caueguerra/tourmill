@@ -1,0 +1,16 @@
+{
+  "baseline": 151,
+  "winner": 197,
+  "manifest": "d33a5b9b62e0ac989938cff8862eb42c18041fa20dda2591ad500acced61a0d6",
+  "binaries": {
+    "baseline": "ddab957d383898ebbc6af66dd9f16470f43f65248fd2a15ad9c74e39a723227f",
+    "champion": "a64c02a33c7d8401c564455f280babf1a4382ff3d34e831e425dd90c320fd378"
+  },
+  "peer": false,
+  "scripts": {
+    "tw_final.py": "2fbf96eb99779abb72447b96c8df7e49d2efb756d9da3aba9489aec8e9270cab",
+    "tw_verify.py": "2ad06f0e416354f47f2884991c7812824574110414348869011590f25cfef13d",
+    "tw_measure.py": "48fce0c7324085e20fd479b01b5dd00ed568f3490f15a0ad5e33af005cdfc92c",
+    "tw_peer.py": "4094fa41a59e0b1734aa8a29765396cdd323947dd624124afa06c304770cbb6e"
+  }
+}
