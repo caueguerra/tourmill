@@ -392,6 +392,23 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
             accepted = jobs;
         }
     }
+    // Sliding release horizon: reward positions that do not commit goods
+    // immediately if an equally cheap future depot pickup exists.
+    let mut locked=cost(m,&plan);
+    for &v in &accepted {
+        if m.done(){break;}
+        let mut trial=plan.clone();let mut ready=false;
+        for (i,t) in trial.iter_mut().enumerate(){
+            if t.len()>1 && t[1].contains(&v) && m.state.trucks[i].available<=m.state.now+EPS && m.state.trucks[i].node==0 {
+                t[1].retain(|&x|x!=v);if t[1].is_empty(){t.remove(1);}ready=true;break;
+            }
+        }
+        if !ready {continue;}
+        for slot in m.slots(&mut trial,v){if slot.k==1 && m.state.trucks[slot.i].node==0 && m.state.trucks[slot.i].available<=m.state.now+EPS {continue;}
+            let mut t=trial.clone();slot.put(&mut t,v);let price=cost(m,&t);
+            if price<locked+4. {locked=price;plan=t;break;}
+        }
+    }
     // A speculative last admission that consumes more than one complete
     // typical round trip may cost multiple future jobs. Never drop old jobs.
     if m.state.close-m.state.now>120. {
