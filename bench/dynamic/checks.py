@@ -1,6 +1,7 @@
 import copy
 import unittest
-from run import DEV, ROOT, State, churn, decision, encode, materialize, play
+from run import DEV, ROOT, State, decision, encode, materialize, play
+from sim import churn
 
 
 def fixture():
