@@ -216,7 +216,7 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
     }
     // Restore any old truck assignment that contributes no extra admissions.
     let (mut alt,extra)=replan(m,seed);
-    if extra.len()>accepted.len() {
+    if extra.len()>accepted.len() || (extra.len()==accepted.len() && cost(m,&alt)+12.0<cost(m,&plan)) {
         for (i,trips) in alt.iter_mut().enumerate(){
             let mut restored=trips.clone();restored[0].clone_from(&m.state.plan[i][0]);
             if m.route(i,&restored).is_some(){*trips=restored;}
