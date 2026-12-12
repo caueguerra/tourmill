@@ -169,82 +169,202 @@ fn admit(m: &Model, plan: &mut Plan, order: &[usize]) -> Trip {
     }
     accepted
 }
-fn cost(m:&Model,plan:&Plan)->f64 {
-    plan.iter().enumerate().map(|(i,t)| {let (d,end)=m.route(i,t).unwrap();d+0.005*(end-m.state.now).powi(2)}).sum()
+fn cost(m: &Model, plan: &Plan) -> f64 {
+    plan.iter()
+        .enumerate()
+        .map(|(i, t)| {
+            let (d, end) = m.route(i, t).unwrap();
+            d + 0.005 * (end - m.state.now).powi(2)
+        })
+        .sum()
+}
+fn changes(m: &Model, plan: &Plan) -> usize {
+    let mut old = vec![None; m.d.len()];
+    for (i, trips) in m.state.plan.iter().enumerate() {
+        let mut next = 0;
+        for &v in trips.iter().flatten().rev() {
+            old[v] = Some((i, next));
+            next = v;
+        }
+    }
+    let mut result = 0;
+    for (i, trips) in plan.iter().enumerate() {
+        let mut next = 0;
+        for &v in trips.iter().flatten().rev() {
+            if let Some(pair) = old[v] {
+                result += usize::from(pair != (i, next));
+                next = v;
+            }
+        }
+    }
+    result
 }
 fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
     let mut plan = m.state.plan.clone();
-    let mut pending=m.state.new.clone();let mut accepted=vec![];
-    while !pending.is_empty() && !m.done(){
-        let mut pick=None;
-        for (k,&v) in pending.iter().enumerate(){
-            let options=m.slots(&mut plan,v);
-            if let Some(&slot)=options.first(){
-                let second=options.iter().find(|x|x.i!=slot.i).map_or(1000.,|x|x.extra);
-                let rank=slot.extra-second;
-                if pick.is_none_or(|(c,_,_)|rank<c){pick=Some((rank,k,slot));}
+    let mut pending = m.state.new.clone();
+    let mut accepted = vec![];
+    while !pending.is_empty() && !m.done() {
+        let mut pick = None;
+        for (k, &v) in pending.iter().enumerate() {
+            let options = m.slots(&mut plan, v);
+            if let Some(&slot) = options.first() {
+                let second = options
+                    .iter()
+                    .find(|x| x.i != slot.i)
+                    .map_or(1000., |x| x.extra);
+                let rank = slot.extra - second;
+                if pick.is_none_or(|(c, _, _)| rank < c) {
+                    pick = Some((rank, k, slot));
+                }
             }
         }
-        let Some((_,k,slot))=pick else {break;};
-        let v=pending.remove(k);slot.put(&mut plan,v);accepted.push(v);
+        let Some((_, k, slot)) = pick else {
+            break;
+        };
+        let v = pending.remove(k);
+        slot.put(&mut plan, v);
+        accepted.push(v);
     }
-    let mut random=seed.max(1);
+    let mut random = seed.max(1);
     for _ in 0..64 {
-        if m.done(){break;}
-        let mut trial=m.state.plan.clone();let mut order=m.state.new.clone();
-        for k in 1..order.len(){random^=random<<13;random^=random>>7;random^=random<<17;order.swap(k,random as usize%(k+1));}
-        let jobs=admit(m,&mut trial,&order);
-        if jobs.len()>accepted.len() || (jobs.len()==accepted.len() && cost(m,&trial)<cost(m,&plan)-EPS){plan=trial;accepted=jobs;}
+        if m.done() {
+            break;
+        }
+        let mut trial = m.state.plan.clone();
+        let mut order = m.state.new.clone();
+        for k in 1..order.len() {
+            random ^= random << 13;
+            random ^= random >> 7;
+            random ^= random << 17;
+            order.swap(k, random as usize % (k + 1));
+        }
+        let jobs = admit(m, &mut trial, &order);
+        if jobs.len() > accepted.len()
+            || (jobs.len() == accepted.len() && cost(m, &trial) < cost(m, &plan) - EPS)
+        {
+            plan = trial;
+            accepted = jobs;
+        }
     }
     // Try one displaced unladen customer. Never touch cargo already in transit.
     for &v in &m.state.new {
-        if accepted.contains(&v) || m.done(){continue;}
-        let mut best=None;
-        for i in 0..plan.len(){for k in 1..plan[i].len(){for j in 0..plan[i][k].len(){
-            if m.done(){break;}
-            let mut tmp=plan.clone();let w=tmp[i][k].remove(j);
-            if tmp[i][k].is_empty(){tmp[i].remove(k);}
-            for slot in m.slots(&mut tmp,v).into_iter().take(5){
-                let mut trial=tmp.clone();slot.put(&mut trial,v);
-                if let Some(pos)=m.slots(&mut trial,w).first(){
-                    pos.put(&mut trial,w);let price=cost(m,&trial);
-                    if best.as_ref().is_none_or(|(p,_)|price<*p){best=Some((price,trial));}
+        if accepted.contains(&v) || m.done() {
+            continue;
+        }
+        let mut best = None;
+        for i in 0..plan.len() {
+            for k in 1..plan[i].len() {
+                for j in 0..plan[i][k].len() {
+                    if m.done() {
+                        break;
+                    }
+                    let mut tmp = plan.clone();
+                    let w = tmp[i][k].remove(j);
+                    if tmp[i][k].is_empty() {
+                        tmp[i].remove(k);
+                    }
+                    for slot in m.slots(&mut tmp, v).into_iter().take(5) {
+                        let mut trial = tmp.clone();
+                        slot.put(&mut trial, v);
+                        if let Some(pos) = m.slots(&mut trial, w).first() {
+                            pos.put(&mut trial, w);
+                            let price = cost(m, &trial);
+                            if best.as_ref().is_none_or(|(p, _)| price < *p) {
+                                best = Some((price, trial));
+                            }
+                        }
+                    }
                 }
             }
-        }}}
-        if let Some((_,t))=best {plan=t;accepted.push(v);}
+        }
+        if let Some((_, t)) = best {
+            plan = t;
+            accepted.push(v);
+        }
     }
     // Restore any old truck assignment that contributes no extra admissions.
-    let (mut alt,extra)=replan(m,seed);
-    if extra.len()>accepted.len() || (extra.len()==accepted.len() && cost(m,&alt)+12.0<cost(m,&plan)) {
-        for (i,trips) in alt.iter_mut().enumerate(){
-            let mut restored=trips.clone();restored[0].clone_from(&m.state.plan[i][0]);
-            if m.route(i,&restored).is_some(){*trips=restored;}
+    let (mut alt, extra) = replan(m, seed);
+    if extra.len() > accepted.len()
+        || (extra.len() == accepted.len() && cost(m, &alt) + 12.0 < cost(m, &plan))
+    {
+        for (i, trips) in alt.iter_mut().enumerate() {
+            let mut restored = trips.clone();
+            restored[0].clone_from(&m.state.plan[i][0]);
+            if m.route(i, &restored).is_some() {
+                *trips = restored;
+            }
         }
-        plan=alt;accepted=extra;
+        plan = alt;
+        accepted = extra;
     }
     // Release small groups of unloaded requests near a new stop. Rebuild
     // mandatory freight first and never publish a partial reconstruction.
     for _ in 0..96 {
-        if m.done() || m.state.new.is_empty(){break;}
-        random^=random<<13;random^=random>>7;random^=random<<17;
-        let anchor=m.state.new[random as usize%m.state.new.len()];
-        let mut trial=plan.clone();
-        let mut left:Trip=trial.iter().flat_map(|r|r[1..].iter().flatten().copied()).collect();
-        left.sort_by(|&a,&b|m.d[anchor][a].total_cmp(&m.d[anchor][b]));
-        left.truncate(2+(random>>16) as usize%7);
-        for trips in &mut trial {
-            for r in &mut trips[1..] {r.retain(|x|!left.contains(x));}
-            let mut k=1;while k<trips.len(){if trips[k].is_empty(){trips.remove(k);}else{k+=1;}}
+        if m.done() || m.state.new.is_empty() {
+            break;
         }
-        left.retain(|x|!m.state.new.contains(x));
-        for k in 1..left.len(){random^=random<<13;random^=random>>7;random^=random<<17;left.swap(k,random as usize%(k+1));}
-        if admit(m,&mut trial,&left).len()!=left.len(){continue;}
-        let mut jobs:Trip=trial.iter().flatten().flatten().copied().filter(|x|m.state.new.contains(x)).collect();
-        let mut todo:Trip=m.state.new.iter().copied().filter(|x|!jobs.contains(x)).collect();
-        for k in 1..todo.len(){random^=random<<13;random^=random>>7;random^=random<<17;todo.swap(k,random as usize%(k+1));}
-        jobs.extend(admit(m,&mut trial,&todo));
-        if jobs.len()>accepted.len() || (jobs.len()==accepted.len() && cost(m,&trial)+EPS<cost(m,&plan)) {plan=trial;accepted=jobs;}
+        random ^= random << 13;
+        random ^= random >> 7;
+        random ^= random << 17;
+        let anchor = m.state.new[random as usize % m.state.new.len()];
+        let mut trial = plan.clone();
+        let mut left: Trip = trial
+            .iter()
+            .flat_map(|r| r[1..].iter().flatten().copied())
+            .collect();
+        left.sort_by(|&a, &b| m.d[anchor][a].total_cmp(&m.d[anchor][b]));
+        left.truncate(2 + (random >> 16) as usize % 7);
+        for trips in &mut trial {
+            for r in &mut trips[1..] {
+                r.retain(|x| !left.contains(x));
+            }
+            let mut k = 1;
+            while k < trips.len() {
+                if trips[k].is_empty() {
+                    trips.remove(k);
+                } else {
+                    k += 1;
+                }
+            }
+        }
+        left.retain(|x| !m.state.new.contains(x));
+        for k in 1..left.len() {
+            random ^= random << 13;
+            random ^= random >> 7;
+            random ^= random << 17;
+            left.swap(k, random as usize % (k + 1));
+        }
+        if admit(m, &mut trial, &left).len() != left.len() {
+            continue;
+        }
+        let mut jobs: Trip = trial
+            .iter()
+            .flatten()
+            .flatten()
+            .copied()
+            .filter(|x| m.state.new.contains(x))
+            .collect();
+        let mut todo: Trip = m
+            .state
+            .new
+            .iter()
+            .copied()
+            .filter(|x| !jobs.contains(x))
+            .collect();
+        for k in 1..todo.len() {
+            random ^= random << 13;
+            random ^= random >> 7;
+            random ^= random << 17;
+            todo.swap(k, random as usize % (k + 1));
+        }
+        jobs.extend(admit(m, &mut trial, &todo));
+        let price = |p: &Plan| cost(m, p) + 2. * changes(m, p) as f64;
+        if jobs.len() > accepted.len()
+            || (jobs.len() == accepted.len() && price(&trial) + EPS < price(&plan))
+        {
+            plan = trial;
+            accepted = jobs;
+        }
     }
     (plan, accepted)
 }
