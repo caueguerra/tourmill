@@ -169,7 +169,10 @@ fn admit(m: &Model, plan: &mut Plan, order: &[usize]) -> Trip {
     }
     accepted
 }
-fn policy(m: &Model, _seed: u64) -> (Plan, Trip) {
+fn cost(m:&Model,plan:&Plan)->f64 {
+    plan.iter().enumerate().map(|(i,t)|m.route(i,t).unwrap().0).sum()
+}
+fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
     let mut plan = m.state.plan.clone();
     let mut pending=m.state.new.clone();let mut accepted=vec![];
     while !pending.is_empty() && !m.done(){
@@ -184,6 +187,14 @@ fn policy(m: &Model, _seed: u64) -> (Plan, Trip) {
         }
         let Some((_,k,slot))=pick else {break;};
         let v=pending.remove(k);slot.put(&mut plan,v);accepted.push(v);
+    }
+    let mut random=seed.max(1);
+    for _ in 0..64 {
+        if m.done(){break;}
+        let mut trial=m.state.plan.clone();let mut order=m.state.new.clone();
+        for k in 1..order.len(){random^=random<<13;random^=random>>7;random^=random<<17;order.swap(k,random as usize%(k+1));}
+        let jobs=admit(m,&mut trial,&order);
+        if jobs.len()>accepted.len() || (jobs.len()==accepted.len() && cost(m,&trial)<cost(m,&plan)-EPS){plan=trial;accepted=jobs;}
     }
     (plan, accepted)
 }
