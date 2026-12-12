@@ -1,4 +1,5 @@
 //! Solomon VRPTW. Each route stores only customers; depot 0 is implicit.
+mod squeeze;
 use std::time::{Duration, Instant};
 
 const EPS: f64 = 1e-9;
@@ -123,7 +124,12 @@ pub fn probe(p: &Instance, r: &[usize]) -> Vec<(usize, usize, bool)> {
 // stop, then compare that best slot with a direct trip from the depot.
 struct Rng(u64);
 impl Rng {
-    fn pick(&mut self,n:usize)->usize {self.0^=self.0<<13;self.0^=self.0>>7;self.0^=self.0<<17;(self.0 as usize)%n}
+    fn pick(&mut self, n: usize) -> usize {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        (self.0 as usize) % n
+    }
 }
 fn construct(m: &Model, s: &mut Search, policy: usize) -> Option<Plan> {
     let mut left: Vec<_> = (1..m.p.stops.len()).collect();
@@ -155,9 +161,12 @@ fn construct(m: &Model, s: &mut Search, policy: usize) -> Option<Plan> {
                         return None;
                     }
                     if let Some((travel, delay)) = m.insert(&r, &l, v, i) {
-                        let score = if policy<3 {0.7 * travel + 0.3 * delay - 2.0 * m.d[0][v]} else {
-                            let alpha=(policy%11) as f64/10.;let lambda=((policy/11)%6) as f64*0.4;
-                            alpha*travel+(1.-alpha)*delay-lambda*m.d[0][v]
+                        let score = if policy < 3 {
+                            0.7 * travel + 0.3 * delay - 2.0 * m.d[0][v]
+                        } else {
+                            let alpha = (policy % 11) as f64 / 10.;
+                            let lambda = ((policy / 11) % 6) as f64 * 0.4;
+                            alpha * travel + (1. - alpha) * delay - lambda * m.d[0][v]
                         };
                         if score < best.0 {
                             best = (score, k, i);
@@ -285,9 +294,9 @@ fn eject(
                     return false;
                 }
                 if let Some((c, _)) = m.insert(&rest, &l, v, i) {
-                    let freedom=m.p.stops[u].close-m.p.stops[u].open;
-                    let detour=length(m,&rest)-length(m,r);
-                    options.push((c+detour-0.1*freedom,j,k,i));
+                    let freedom = m.p.stops[u].close - m.p.stops[u].open;
+                    let detour = length(m, &rest) - length(m, r);
+                    options.push((c + detour - 0.1 * freedom, j, k, i));
                 }
             }
         }
@@ -438,25 +447,44 @@ fn tails(m: &Model, s: &mut Search, p: &mut Plan) {
         break;
     }
 }
-fn swap_star(m:&Model,s:&mut Search,p:&mut Plan){
-    'improve: while !s.done(){
-        for i in 0..p.len(){for j in 0..i {
-            let (a,b)=(&p[i],&p[j]);let old=length(m,a)+length(m,b);
-            for (k,&u) in a.iter().enumerate(){
-                let mut x=a.clone();x.remove(k);let lx=m.labels(&x);
-                for (h,&v) in b.iter().enumerate(){
-                    if !s.tick(){return;}
-                    let best_slot=|r:&Route,l:&Labels,w| (0..=r.len()).filter_map(|z|m.insert(r,l,w,z).map(|(c,_)|(c,z))).min_by(|a,b|a.0.total_cmp(&b.0));
-                    let Some((c,z))=best_slot(&x,&lx,v) else {continue;};
-                    let mut y=b.clone();y.remove(h);
-                    if let Some((e,t))=best_slot(&y,&m.labels(&y),u){
-                        if length(m,&x)+length(m,&y)+c+e+EPS<old {
-                            x.insert(z,v);y.insert(t,u);p[i]=x;p[j]=y;continue 'improve;
+fn swap_star(m: &Model, s: &mut Search, p: &mut Plan) {
+    'improve: while !s.done() {
+        for i in 0..p.len() {
+            for j in 0..i {
+                let (a, b) = (&p[i], &p[j]);
+                let old = length(m, a) + length(m, b);
+                for (k, &u) in a.iter().enumerate() {
+                    let mut x = a.clone();
+                    x.remove(k);
+                    let lx = m.labels(&x);
+                    for (h, &v) in b.iter().enumerate() {
+                        if !s.tick() {
+                            return;
+                        }
+                        let best_slot = |r: &Route, l: &Labels, w| {
+                            (0..=r.len())
+                                .filter_map(|z| m.insert(r, l, w, z).map(|(c, _)| (c, z)))
+                                .min_by(|a, b| a.0.total_cmp(&b.0))
+                        };
+                        let Some((c, z)) = best_slot(&x, &lx, v) else {
+                            continue;
+                        };
+                        let mut y = b.clone();
+                        y.remove(h);
+                        if let Some((e, t)) = best_slot(&y, &m.labels(&y), u) {
+                            if length(m, &x) + length(m, &y) + c + e + EPS < old {
+                                x.insert(z, v);
+                                y.insert(t, u);
+                                p[i] = x;
+                                p[j] = y;
+                                continue 'improve;
+                            }
                         }
                     }
                 }
             }
-        }}break;
+        }
+        break;
     }
 }
 fn length(m: &Model, r: &[usize]) -> f64 {
@@ -474,14 +502,23 @@ fn distance(m: &Model, p: &Plan) -> f64 {
 fn better(m: &Model, a: &Plan, b: &Plan) -> bool {
     a.len() < b.len() || (a.len() == b.len() && distance(m, a) + EPS < distance(m, b))
 }
-fn ruin(m:&Model,s:&mut Search,rng:&mut Rng,plan:&mut Plan)->bool {
-    let v=1+rng.pick(m.d.len()-1);
-    let mut left:Route=(1..m.d.len()).collect();
-    left.sort_by(|&a,&b|m.d[v][a].total_cmp(&m.d[v][b]));left.truncate(4+rng.pick(14));
-    let mut removed=vec![false;m.d.len()];for &u in &left{removed[u]=true;}
-    for r in plan.iter_mut(){r.retain(|&u|!removed[u]);}
-    if !repair(m,s,plan,left){return false;}
-    plan.retain(|r|!r.is_empty());true
+fn ruin(m: &Model, s: &mut Search, rng: &mut Rng, plan: &mut Plan) -> bool {
+    let v = 1 + rng.pick(m.d.len() - 1);
+    let mut left: Route = (1..m.d.len()).collect();
+    left.sort_by(|&a, &b| m.d[v][a].total_cmp(&m.d[v][b]));
+    left.truncate(4 + rng.pick(14));
+    let mut removed = vec![false; m.d.len()];
+    for &u in &left {
+        removed[u] = true;
+    }
+    for r in plan.iter_mut() {
+        r.retain(|&u| !removed[u]);
+    }
+    if !repair(m, s, plan, left) {
+        return false;
+    }
+    plan.retain(|r| !r.is_empty());
+    true
 }
 pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     let start = Instant::now();
@@ -510,23 +547,43 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     relocate(&m, &mut s, &mut routes);
     tails(&m, &mut s, &mut routes);
     relocate(&m, &mut s, &mut routes);
-    swap_star(&m,&mut s,&mut routes);
-    relocate(&m,&mut s,&mut routes);
-    let mut rng=Rng(seed.max(1));
+    swap_star(&m, &mut s, &mut routes);
+    relocate(&m, &mut s, &mut routes);
+    let mut rng = Rng(seed.max(1));
     for _ in 0..16 {
-        if s.done(){break;}
-        if let Some(mut t)=construct(&m,&mut s,3+rng.pick(66)) {
-            reduce(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);tails(&m,&mut s,&mut t);
-            reduce(&m,&mut s,&mut t);swap_star(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);
-            if better(&m,&t,&routes){routes=t;}
+        if s.done() {
+            break;
+        }
+        if let Some(mut t) = construct(&m, &mut s, 3 + rng.pick(66)) {
+            reduce(&m, &mut s, &mut t);
+            relocate(&m, &mut s, &mut t);
+            tails(&m, &mut s, &mut t);
+            reduce(&m, &mut s, &mut t);
+            swap_star(&m, &mut s, &mut t);
+            relocate(&m, &mut s, &mut t);
+            if better(&m, &t, &routes) {
+                routes = t;
+            }
         }
     }
     for _ in 0..128 {
-        if s.done(){break;}
-        let mut t=routes.clone();if !ruin(&m,&mut s,&mut rng,&mut t){continue;}
-        tails(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);
-        if better(&m,&t,&routes){routes=t;}
+        if s.done() {
+            break;
+        }
+        let mut t = routes.clone();
+        if !ruin(&m, &mut s, &mut rng, &mut t) {
+            continue;
+        }
+        tails(&m, &mut s, &mut t);
+        relocate(&m, &mut s, &mut t);
+        if better(&m, &t, &routes) {
+            routes = t;
+        }
     }
+    squeeze::squeeze(&m, &mut s, &mut rng, &mut routes, 300);
+    tails(&m, &mut s, &mut routes);
+    swap_star(&m, &mut s, &mut routes);
+    relocate(&m, &mut s, &mut routes);
     Some(Report {
         routes,
         first,
