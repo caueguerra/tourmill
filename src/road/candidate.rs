@@ -46,6 +46,19 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
         }}}
         if let Some(t)=next{plan=t;}else{break;}
     }
+    // Only reorder loaded goods on the same driver. Include the actual
+    // endpoint of a locked leg, never the interpolated vehicle location.
+    let mut best_price=price(m,&plan);
+    for i in 0..plan.len(){
+        let mut best=None;
+        for j in 0..plan[i][0].len(){for k in 0..plan[i][0].len(){
+            if k==j {continue;}
+            let mut trial=plan.clone();let v=trial[i][0].remove(j);trial[i][0].insert(k,v);
+            if m.route(i,&trial[i]).is_none(){continue;}
+            let p=price(m,&trial);if p+EPS<best_price {best=Some(trial);best_price=p;}
+        }}
+        if let Some(t)=best{plan=t;}
+    }
     // Hold ready trucks for a future full load when today's optional trip
     // is just one remote stop. Never release a previously promised order.
     if m.state.close-m.state.now>90. {
