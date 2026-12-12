@@ -302,24 +302,26 @@ fn descent(
         active.push(changed);
     }
     let n = routes.len();
-    let mut dirty = vec![false; n * n];
-    for (i, &changed) in active.iter().enumerate() {
-        if changed {
-            dirty[i * n..(i + 1) * n].fill(true);
-            for j in 0..n {
-                dirty[j * n + i] = true;
-            }
-        }
-    }
+    let words=n.div_ceil(64);
+    let mut dirty=vec![0u64;n*words];
+    let mark=|dirty:&mut [u64],i:usize| {
+        dirty[i*words..(i+1)*words].fill(!0);
+        for row in dirty.chunks_exact_mut(words){row[i/64]|=1<<(i%64);}
+    };
+    for (i,&changed) in active.iter().enumerate(){if changed{mark(&mut dirty,i);}}
     let mut changed = true;
     while changed && !s.done() {
         changed = false;
         for i in 0..routes.len() {
-            for j in 0..routes.len() {
-                if i == j || !dirty[i * n + j] {
-                    continue;
-                }
-                dirty[i * n + j] = false;
+            let mut cursor=0;
+            while cursor<n {
+                let idx=i*words+cursor/64;
+                let bits=dirty[idx]&(!0u64<<(cursor%64));
+                if bits==0 {cursor=(cursor/64+1)*64;continue;}
+                let j=cursor/64*64+bits.trailing_zeros() as usize;
+                if j>=n {break;}
+                cursor=j+1;dirty[idx]&=!(1<<(j%64));
+                if i==j {continue;}
                 let (left, right) = routes.split_at_mut(i.max(j));
                 let (a, b) = if i < j {
                     (&mut left[i], &mut right[0])
@@ -329,13 +331,8 @@ fn descent(
                 if !prior.is_empty() && !a.iter().any(|&u| b.iter().any(|&v| nearby[u][v])) {
                     continue;
                 }
-                if improve(a, b, p, d, s, dirty[j * n + i]) {
-                    for k in 0..n {
-                        dirty[i * n + k] = true;
-                        dirty[j * n + k] = true;
-                        dirty[k * n + i] = true;
-                        dirty[k * n + j] = true;
-                    }
+                if improve(a,b,p,d,s,dirty[j*words+i/64]&(1<<(i%64))!=0) {
+                    mark(&mut dirty,i);mark(&mut dirty,j);
                     two_opt(a, d, s);
                     two_opt(b, d, s);
                     changed = true;
