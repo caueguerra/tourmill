@@ -84,14 +84,15 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
     let mut score=value(m,q,&best);let mut next=None;
     for &v in best.declined.iter().chain(&best.external){
         for &(i,k,j) in &slots {
-            let mut plan=best.plan.clone();let u=plan[i][k][j];plan[i][k][j]=v;
-            if m.route(i,&plan[i]).is_none(){continue;}
+            let mut reduced=best.plan.clone();let u=reduced[i][k][j];remove(&mut reduced,u);
+            for here in m.slots(&mut reduced,v).into_iter().filter(|s|s.i==i){
+            let mut plan=reduced.clone();here.put(&mut plan,v);
             for s in m.slots(&mut plan,u){
                 let mut p=plan.clone();s.put(&mut p,u);
                 let mut inside=best.internal.clone();inside.push(v);
                 let x=finish(m,q,p,inside);let gain=value(m,q,&x);
                 if gain>score+EPS {score=gain;next=Some(x);}
-            }
+            }}
         }
     }
     next.unwrap_or(best)
