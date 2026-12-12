@@ -9,3 +9,5 @@ CVRPLIB https://galgos.inf.puc-rio.br/cvrplib/en/cvrp set X: free fleet, nearest
 
 ## What's been tried
 See native log for hypotheses, outcomes and follow-up observations including rejected changes. Start with Clarke–Wright + 2-opt. Count candidate moves, not iterations, for deterministic replay.
+
+#1–8: 5.463 → 4.257 via relocate, swap, suffix exchange, dirty pairs and SWAP*. Reflected cut and hard neighbor pruning alone regressed. #9–16: random geographic ruin was the largest win. Mix it with full-route dissolution, retain neutral moves, and reuse unchanged pairs after repair. Cached symmetric neighbors now amortize over repeated descents (1.613 mean, 4.496 worst). #10 pure regret, #15 wide uphill band, #17 success weights and #18 contiguous split did not beat the respective incumbents. Worst and median sometimes moved opposite the mean. Check config stays at 50; cap disappeared from disk at #17, restored after #18.
