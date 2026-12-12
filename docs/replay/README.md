@@ -1,8 +1,20 @@
-# Tourmill Replay · local historical dispatch pilot
+# Tourmill Replay · private fleet and dispatch review
 
-**Synthetic demonstration — not customer savings.** Which courier deliveries could the vans have covered, at what incremental cost and with what impact on existing orders? This tool replays committed deliveries, not optional demand. It never routes a live vehicle. No account, server, database, telemetry, external routing or paid dependency.
+**Synthetic demonstration — not customer savings.** No live dispatch, accounts, server, database, telemetry, external routing or paid dependencies. Run locally from the checkout root with CPython 3.10+ and a recent installed stable Rust toolchain.
 
-## Run a week
+## V2 · Would a staffed reserve van pay?
+
+```sh
+sh tools/replay/pilot fleet example
+```
+
+Open the printed `report.html` offline. This creates 14 new fictional rush shifts (normal, peak, cancellations and costly couriers). **Committed book** is the default. Compare today's dispatch with the same fleet under alternatives, then compare N+1 against N under the **same** policy. Scheduled and pay-on-use staffing are separate prospective contracts. The nominal quote is not a universal threshold. Expand the switch table, daily losses and invoice trace before trusting a total.
+
+[Full v2 schema, economics and acceptance checks](fleet.md) · [Partner checklist and deletion procedure](partner-request.md). Use `sh tools/replay/pilot fleet example --optional` only to demonstrate a separate book that explicitly records optional offers, including prior declines. `fleet validate`, `fleet replay` and `fleet report` require **replay-v2** inputs; they never convert v1 ETA, cancellation or labor fields into binding handoff terms. Use the generated `input/` as a synthetic template. Never put real inputs or reports in this checkout.
+
+## V1 · Run a week of committed orders
+
+The original commands below retain their replay-v1 contract and need no Wave 6B executable. They screen recoverable courier jobs at existing fleet size under ETA and paid-duty assumptions. V1 alone cannot identify a binding pickup or price a staffed reserve, or infer demand that was declined.
 
 From the checkout root, with CPython 3.10+ (`venv`) and a recent installed stable Rust toolchain on PATH (tested 3.12.6 and 1.100.1, macOS arm64):
 
@@ -29,7 +41,7 @@ diff -qr "$W/results" "$W/check"
 
 The default `example` path and build target are Git-ignored. For authorized, already anonymized records use an access-controlled encrypted folder **outside the checkout** for both input and output. Never copy a customer file to `templates`, research folders or Git. Outputs contain linkable IDs, times and economics: treat them like raw data. No addresses, contact details, names, GPS traces, plates, SKUs or free text. No one has been contacted. See the [one-page partner request and deletion procedure](partner-request.md).
 
-## Exact input contract
+## V1 input contract
 
 [Copy the complete one-day synthetic bundle](templates/) as a layout reference. One UTF-8 config and ten CSVs, with the exact headers/order below; comma separated, no thousands separators, leading/trailing spaces or added columns. Use a single common depot and one shift per UTC date. Integer offsets are **from shift start**, not midnight; `_min` in minutes, `_ms` in milliseconds, `_mm` in millimeters. 60,000 ms/min, 3,600,000 ms/hour, 1,000,000 mm/km. UTC avoids local daylight-saving ambiguity. Money/rates are integer **USD cents** (no tax or exchange conversions). No blank numeric values except the explicit nullable fields below. The clock is a hard service-**start** window; an arrival before opening waits. Distances are independent of duration.
 
@@ -51,7 +63,7 @@ The default `example` path and build target are Git-ignored. For authorized, alr
 
 Use header-only CSVs for empty tables. Missing quote/assignment/outcome/invoice/activity/control files are treated as missing records (null hash), never placeholders for free coverage. A missing required order, fleet, matrix or event file stops the run. Fields, not customer values, are used for error messages. Inputs must be de-identified upstream; format checks cannot recognize names that resemble IDs.
 
-## What is actually compared
+## What v1 compares
 
 1. **Observed.** Join the initial departures and release-time assignments with recorded outcomes, invoices, van activity and independent daily controls. This is the historical evidence, not a position feed. Internal costs use observed km and duty times at the same rates, not an accounting profit statement. Missing invoices give unknown spend, not zero. Coverage and exceptions are shown even when the observed operating total is suppressed.
 2. **Incumbent replay.** Start from the same manifest and simulate the recorded commitments on the common clock. No final sequence lookahead. A recorded `unserved` remains unserved; an external booking has to pass the same fallback rules as every other policy. Unsupported/infeasible release commitments suppress that day's incumbent comparison. Inspect per-day model-minus-observed residuals and van pairs. A mismatch in counts, invoices/quotes, driver, outcomes, appointments, missing evidence, or a van's absolute distance or duty residual **over 10% of its recorded value** blocks the headline (zero must match exactly). This is a conservative screening rule, not a statistical guarantee. Validate against local operations before trusting even small residuals.
@@ -59,7 +71,7 @@ Use header-only CSVs for empty tables. Missing quote/assignment/outcome/invoice/
 4. **Information barrier.** Numeric snapshot header: seed, now, close, reload, capacity, fleet, node count. Depot first, then only revealed orders in stable reveal order, each `[0,0,release,open,due,service,qty]` (unused coordinates). Length-prefixed new and effectively canceled internal ID lists. Per van: projected node, availability, physical load, lock code (0 none / 1 travel / 2 service), lock end, length-prefixed inventory, trip count and length-prefixed trips. Header times in minutes. Newline then two row-major directed squares, little-endian `u32` ms then mm. No raw identifiers, future size, later cancellations, actual dwell, assignments, invoices or quotes enter the native engine. Parse `READY`, nanoseconds, `A`/`R`, indexed manifests, `END`. Only then can a rejected order seek outside service.
 5. **Custody and fallback.** Actions starting at or before a batch are committed first. A started leg ends at its original destination. Service hands off cargo at start and locks the van until finish. Cancel only unstarted work; canceled onboard freight still consumes capacity until depot unload. Trip 0 holds exactly the remaining live inventory of that van. Later trips load only at depot after turnaround. Every published plan is replayed against windows, return, custody, capacity and order coverage; final executed logs are audited again. The common outside option requires contemporaneous eligibility, an unused daily slot and `max(open, release + ETA) ≤ due`. Allocate by ID within a batch. No eligible option means explicit unserved work. A cancellation before modeled carrier service replaces the booking price with the cancellation charge; no slot refund. After service starts, no refund. Unserved decisions stay unserved. Carrier ETA fulfillment is **assumed**, not a prediction or a recorded success.
 
-## Cost and service checks
+## V1 cost and service checks
 
 Per van, sum departure-to-return duty (travel, customer waits and service). Exclude depot idle/reload; no extra drive-time wage. Split at `regular_min` per van/day; sum regular and OT durations separately. Apply the full respective rates; set regular rate to zero for sunk shift wages and use only incremental OT cost. This is **not** a paid-through-end-of-shift model. Use only variable vehicle cost per km. Round each day's distance, regular labor and overtime lines half up once to cents. Add each courier/cancel charge once, one penalty per unserved job or late start, and optional disruption cost. A change counts each previously pending order whose driver or next surviving old order differs between pre/post plans, ignoring new orders, trip boundaries and canceled work. Repeated changes can count again. Shared costs are day-level, not allocated to jobs.
 
@@ -77,4 +89,4 @@ tools/replay/.venv/bin/python -EBs -m unittest discover -s tools/replay/tests -v
 
 The [synthetic goldens](../../tools/replay/tests/test_pilot.py) include a locked outbound drive of 5 min, 2 min service, **7** min return and 5 min reload. Earliest next handoff is minute 24, not 22. A cancellation during the first drive leaves all four units aboard until minute 12. On Monday incumbent costs 600 + 560 + 3550 = 4710 cents vs Tourmill 900 + 600 + 360 + 1350 = 3210. Tuesday's 350-cent avoided booking instead adds 500 cents mileage and 400 cents labor, a 550-cent loss. The full week deliberately has a 0.5 km recorded/model residual. Tests include missing quotes/invoices, limited carriers, dual ledger checks, forged manifests, future-event isolation, export safety and exact regeneration.
 
-**Unsupported:** partial/optional orders, separate driver appointments or hard van affinity after release, preloaded rolling starts, retrospective manifest reshuffles, heterogeneous shifts, pickups, split shipments, traffic, live availability, breaks, multiple depots, route-dependent service times, changing quote menus, fixed-fleet expansion and carrier failure probabilities. Do not flatten these into a v1 bundle. Static tables and estimated service times need prospective validation; never dispatch from this report.
+**Unsupported in v1:** partial/optional orders, separate driver appointments or hard van affinity after release, preloaded rolling starts, retrospective manifest reshuffles, heterogeneous shifts, pickups, split shipments, traffic, live availability, breaks, multiple depots, route-dependent service times, changing quote menus, fixed-fleet expansion and carrier failure probabilities. Do not flatten these into a v1 bundle. Static tables and estimated service times need prospective validation; never dispatch from this report.

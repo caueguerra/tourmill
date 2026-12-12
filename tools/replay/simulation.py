@@ -206,7 +206,7 @@ class State:
             check(record == saved, 'decisions', 'saved decision drift')
         return record
 
-    def audit(self, d):
+    def audit_physical(self, d):
         """Second pass from the executed traces, not forecast leg totals."""
         served, activity = set(), {}
         canceled_at = {i: at for at, e in d.events.items() for i in e['cancel']}
@@ -243,6 +243,10 @@ class State:
               'audit', 'order conservation failed')
         check(sum(r['action'] == 'external' for r in self.results.values()) == self.cfg['courier_slots']-self.slots,
               'audit', 'carrier capacity drift')
+        return activity, served, canceled_at
+
+    def audit(self, d):
+        activity, served, canceled_at = self.audit_physical(d)
         for i, r in self.results.items():
             expected = 'canceled' if i in self.canceled else 'completed' if i in served else None
             if r['action'] == 'internal':

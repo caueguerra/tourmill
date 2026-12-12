@@ -49,7 +49,7 @@ def uint(value, where, maximum=10**12, minimum=0):
     return int(value)
 
 
-def parse_config(raw):
+def parse_config(raw, *, fleet=False):
     def unique(pairs):
         check(len(dict(pairs)) == len(pairs), 'config.json', 'duplicate field')
         return dict(pairs)
@@ -59,6 +59,10 @@ def parse_config(raw):
         if isinstance(exc, Invalid):
             raise
         raise Invalid('config.json: invalid JSON') from None
+    if fleet:
+        import terms
+        terms.validate_config(cfg)
+        return cfg
     fixed = dict(version='replay-v1', timezone='UTC', currency='USD', time_unit='ms', distance_unit='mm')
     limits = dict(start_utc_min=(0, 1439), shift_min=(1, 1440), capacity=(1, 10000),
                   reload_min=(0, 240), regular_min=(0, 1440), courier_slots=(0, 1000),
@@ -81,8 +85,9 @@ def parse_config(raw):
     return cfg
 
 
-def load(folder):
+def load(folder, *, fleet=False):
     hashes = {}
+    fields = FIELDS
 
     def text(name):
         path = folder / name
@@ -91,7 +96,7 @@ def load(folder):
             # Missing historical evidence is not permission to assume a zero.
             # Row-level reconciliation below the importer will gate the report.
             hashes[name] = None
-            return FIELDS[path.stem]+'\n'
+            return fields[path.stem]+'\n'
         check(path.is_file() and not path.is_symlink() and path.stat().st_size <= 16_000_000,
               name, 'missing, linked or larger than 16 MB')
         raw = path.read_bytes()
@@ -103,7 +108,7 @@ def load(folder):
 
     def rows(name):
         reader = csv.reader(io.StringIO(text(name+'.csv'), newline=''), strict=True)
-        keys = FIELDS[name].split(',')
+        keys = fields[name].split(',')
         try:
             check(next(reader, None) == keys, f'{name}.csv:1', 'wrong header or unsupported fields')
             for row in reader:
@@ -118,7 +123,12 @@ def load(folder):
         except csv.Error:
             raise Invalid(f'{name}.csv:{reader.line_num}: malformed CSV') from None
 
-    c = parse_config(text('config.json'))
+    c = parse_config(text('config.json'), fleet=fleet)
+    if fleet:
+        import terms
+        fields = terms.fields(c)
+        check(c['book'] == 'optional' or not (folder/'offers.csv').exists(), 'offers.csv',
+              'unsupported: optional offer file in committed book')
     horizon = c['shift_min']
     days = {}
     for pos, r in rows('orders'):
@@ -138,11 +148,14 @@ def load(folder):
         d.sources[i] = pos
     check(days, 'orders.csv', 'no orders')
     previous = ('', -1, -1, '')
-    for name in list(FIELDS)[1:]:
+    for name in list(fields)[1:]:
         for pos, r in rows(name):
             check(r['day'] in days, pos+':day', 'unknown operating day')
             d = days[r['day']]
-            target = getattr(d, name)
+            target = getattr(d, name, None)
+            if target is None:
+                target = {}
+                setattr(d, name, target)
             key = r.get('id', r.get('van', 'day'))
             if 'id' in r:
                 check(key in d.jobs, pos+':id', 'unknown order')
@@ -151,7 +164,9 @@ def load(folder):
                 key = (r['origin'], r['dest'])
             if name != 'events':
                 check(key not in target, pos+':'+list(r)[1], 'duplicate record')
-            if name == 'fleet':
+            if fleet and name in ('quotes', 'offers', 'activity', 'controls'):
+                terms.read_row(d, name, key, pos, r)
+            elif name == 'fleet':
                 token(key, pos+':van')
                 check(len(target) < 12, pos+':van', 'at most 12 vans')
                 ids = r['initial_manifest'].split('|') if r['initial_manifest'] else []
@@ -182,7 +197,8 @@ def load(folder):
                 check(uint(r['at_min'], pos+':at_min', horizon)*MIN == j['release'] > 0,
                       pos+':at_min', 'decide at release only; use fleet for initial work')
                 action = r['action']
-                check(action in ('internal', 'external', 'unserved'), pos+':action', 'unknown action')
+                check(action in ('internal', 'external', 'unserved') or (fleet and action == 'declined'),
+                      pos+':action', 'unknown action')
                 if action == 'internal':
                     check(r['van'] in d.fleet, pos+':van', 'unknown van')
                     seq = uint(r['sequence'], pos+':sequence', 64, 1)
@@ -199,7 +215,8 @@ def load(folder):
                 q['eligible'] = uint(r['eligible'], pos+':eligible', 1)
                 target[key] = q
             elif name == 'outcomes':
-                check(r['status'] in ('completed', 'canceled', 'unserved'), pos+':status', 'unknown outcome')
+                check(r['status'] in ('completed', 'canceled', 'unserved') or (fleet and r['status'] == 'declined'),
+                      pos+':status', 'unknown outcome')
                 start = None
                 if r['status'] == 'completed':
                     start = uint(r['service_start_ms'], pos+':service_start_ms', horizon*MIN)
@@ -224,6 +241,11 @@ def load(folder):
                 d.sources['controls'] = pos
     for d in days.values():
         finish(d)
+        if fleet:
+            terms.finish(d)
+    if fleet and c['book'] == 'optional':
+        check(any(j['tier'] == 'optional' for d in days.values() for j in d.jobs.values()),
+              'offers.csv:tier', 'unsupported: no identified optional offers')
     return c, [days[k] for k in sorted(days)], hashes
 
 

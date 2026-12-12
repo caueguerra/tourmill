@@ -46,17 +46,26 @@ def run(folder, output, decisions=None):
     for d in days:
         State(d)
     exe = saved = None
+    engine = ENGINE
     if decisions is None:
         exe = road.build()
     else:
         check(decisions.is_file() and decisions.stat().st_size <= 32_000_000, 'decisions', 'missing or too large')
         saved = json.loads(decisions.read_text(encoding='utf-8'))
-        check(saved['inputs'] == fingerprint and saved['engine'] == ENGINE and
+        # Preserve byte-identical reports from the original v1 release only.
+        original = dict(ENGINE, replay_sha256=dict(ENGINE['replay_sha256'], **{
+            'cli.py': '19c3050647301691310025f551ae41059c7be25faaccad65da9ab332490dc19b',
+            'inputs.py': '9593208c605fab11449ed91495320c69a8210be2a73867f2c20be449d36b12ca',
+            'simulation.py': '6b5c195d6019281d5bd1e4643b1d48c04e32a99ff4ae24bee27b97dd770f5045',
+            'ledger.py': '618593d3f9a0feddef60a8c01be0ca17cbe01f9c1a0d502c3d3e077260dd2c6b',
+        }))
+        engine = saved['engine']
+        check(saved['inputs'] == fingerprint and engine in (ENGINE, original) and
               set(saved['days']) == {d.day for d in days}, 'decisions', 'input, engine or day mismatch')
     evaluated = [ledger.evaluate(d, exe, saved['days'][d.day] if saved else None) for d in days]
     notice = report.BANNER if cfg['synthetic'] else 'Private historical model — not realized savings.'
-    data = dict(notice=notice, engine=ENGINE, hashes=hashes, config=cfg, days=evaluated, summary=ledger.aggregate(evaluated))
-    record = dict(notice=notice, engine=ENGINE, inputs=fingerprint,
+    data = dict(notice=notice, engine=engine, hashes=hashes, config=cfg, days=evaluated, summary=ledger.aggregate(evaluated))
+    record = dict(notice=notice, engine=engine, inputs=fingerprint,
                   days={d['day']: {m: d['runs'][m]['decisions'] for m in ('insertion', 'policy')} for d in evaluated})
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -72,8 +81,12 @@ def run(folder, output, decisions=None):
 
 def main():
     os.umask(0o077)
+    if sys.argv[1:2] == ['fleet']:
+        import fleet
+        return fleet.main(sys.argv[2:])
     parser = argparse.ArgumentParser(description='Tourmill Replay · private historical pilot · no live dispatch')
     commands = parser.add_subparsers(dest='command', required=True)
+    commands.add_parser('fleet', help='v2 staffed van decision memo; see fleet --help')
     demo = commands.add_parser('example', help='generate and run a fictional week; optional fresh output directory')
     demo.add_argument('directory', type=Path, nargs='?')
     for name, help_text in [('validate', 'check bundle and historical commitments without invoking Rust'),

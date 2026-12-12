@@ -6,7 +6,7 @@ MODES = ('observed', 'incumbent', 'insertion', 'policy')
 COSTS = ('courier', 'cancellation', 'distance', 'labor', 'overtime', 'penalties', 'disruption')
 
 
-def observed(d):
+def observed(d, *, invoice_rule=None):
     issues, jobs = [], {}
     cancels = {i: at for at, e in d.events.items() for i in e['cancel']}
     initial = {i: v for v, trip in d.fleet.items() for i in trip}
@@ -45,7 +45,10 @@ def observed(d):
         else:
             r.update(invoice)
             if q and out:
-                expected = (0, q['cancel_fee']) if out['status'] == 'canceled' else (q['fee'], 0)
+                if invoice_rule:
+                    expected = invoice_rule(q, cancels.get(i), out['status'])
+                else:
+                    expected = (0, q['cancel_fee']) if out['status'] == 'canceled' else (q['fee'], 0)
                 if (r['fee'], r['cancel_fee']) != expected:
                     issues.append(d.sources['invoice', i]+':fee,cancel_fee — quote/invoice mismatch')
     for van in d.fleet:
