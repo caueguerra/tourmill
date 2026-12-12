@@ -679,6 +679,18 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
             if better(&m,&trial,&routes){routes=trial;}
         }
     }
+    // Use the remaining time for independent ejection attempts, preserving a
+    // small window for post-elimination reordering. Stop at the load bound.
+    let bound=p.stops.iter().map(|x|x.q).sum::<usize>().div_ceil(p.capacity);
+    s.deadline=start+budget.saturating_sub(Duration::from_millis(65));
+    while !s.done() && routes.len()>bound {
+        let n=routes.len();
+        routes.rotate_left(1);
+        squeeze::squeeze(&m,&mut s,&mut rng,&mut routes,1200);
+        if routes.len()<n {break;}
+    }
+    s.deadline=start+budget.saturating_sub(Duration::from_millis(30));
+    tails(&m,&mut s,&mut routes);relocate(&m,&mut s,&mut routes);swap_star(&m,&mut s,&mut routes);
     Some(Report {
         routes,
         first,
