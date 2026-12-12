@@ -1,3 +1,4 @@
+import { isBremen, keyFor, locate, type Roads } from './roads.ts'
 import schema from '../replay/schema.json' with { type: 'json' }
 
 export type XY = [number, number]
@@ -12,6 +13,7 @@ export type Job = {
 }
 export type Travel = {
   kind: 'travel'
+  geometry?: string
   origin: number
   dest: number
   distance: number
@@ -79,6 +81,7 @@ export type Recording = {
   executed: Action[][]
   completed_ids: number[]
   stats: Stats
+  roads?: Roads
 }
 
 // Only the vocabulary in the checked-in, local v1 schema. Never resolve URLs
@@ -149,11 +152,30 @@ export function readRecording(value: unknown): Recording {
   if (d?.version !== 'tourmill.dispatch.v1')
     throw Error('Unsupported dispatch recording. Expected tourmill.dispatch.v1.')
   check(shape(value, schema), 'missing fields or incompatible data types')
+  check(d.day === 'dev-03' && d.seed === 1009, 'unexpected Cartesian day')
+  // Never interpret extension fields on a Cartesian recording as a road index.
+  return validateTimeline({ ...d, roads: undefined })
+}
+
+// Shared fields have the same event algebra. Road v1 does not include the
+// Cartesian envelope, completed_ids or cumulative cancellations.
+export function checkTimelineShape(value: unknown): asserts value is Recording {
+  const frame = {
+    ...schema.$defs.frame,
+    required: schema.$defs.frame.required.filter((k) => k !== 'canceled_to_date'),
+  }
+  const common: Rule = {
+    type: 'object',
+    required: ['initial', 'frames', 'executed', 'decisions'],
+    properties: { ...schema.properties, frames: { ...schema.properties.frames, items: frame } },
+  }
+  check(shape(value, common), 'invalid timeline fields')
+}
+export function validateTimeline(d: Recording) {
+  const roads = d.roads
   const { fleet, capacity, close, reload } = d.initial.spec
   check(
-    d.day === 'dev-03' &&
-      d.seed === 1009 &&
-      fleet > 0 &&
+    fleet > 0 &&
       fleet <= 32 &&
       capacity > 0 &&
       capacity <= 10000 &&
@@ -169,7 +191,7 @@ export function readRecording(value: unknown): Recording {
       !jobs.has(j.id) &&
         j.id >= 0 &&
         j.id <= 100000 &&
-        coordinate(j.xy) &&
+        (roads ? isBremen(j.xy) : coordinate(j.xy)) &&
         j.release === release &&
         j.open >= release &&
         j.open <= j.due &&
@@ -204,14 +226,19 @@ export function readRecording(value: unknown): Recording {
     if (e.kind === 'travel') {
       const a = jobs.get(e.origin),
         b = jobs.get(e.dest)
-      check(
-        a &&
-          b &&
-          b.release <= e.start &&
-          near(length(a.xy, b.xy), e.distance) &&
-          near(e.end - e.start, e.distance),
-        'travel leg',
-      )
+      check(a && b && b.release <= e.start, 'travel endpoints')
+      if (roads) {
+        const key = keyFor(e.origin, e.dest),
+          path = roads.paths.get(key)
+        check(
+          e.geometry === key &&
+            path &&
+            near(path.duration, (e.end - e.start) * 60000) &&
+            Math.abs(path.meters - e.distance) < 0.002,
+          'directed geometry, duration or meters',
+        )
+      } else
+        check(near(length(a.xy, b.xy), e.distance) && near(e.end - e.start, e.distance), 'travel leg')
     } else if (e.kind === 'service') {
       const job = jobs.get(e.id)
       check(
@@ -364,8 +391,11 @@ export function readRecording(value: unknown): Recording {
             (e.kind === 'travel' ? e.dest : e.id) === t.node,
           'locked action',
         )
-        if (e.kind === 'travel')
-          xy = interpolate(jobs.get(e.origin)!.xy, xy, (f.time - e.start) / (e.end - e.start))
+        if (e.kind === 'travel') {
+          xy = roads
+            ? locate(roads.paths.get(keyFor(e.origin, e.dest))!, (f.time - e.start) * 60000).xy
+            : interpolate(jobs.get(e.origin)!.xy, xy, (f.time - e.start) / (e.end - e.start))
+        }
       }
       check(length(t.xy, xy) < 1e-7, 'physical position')
       row(f.schedule[index], t.node, Math.max(f.time, t.ready))

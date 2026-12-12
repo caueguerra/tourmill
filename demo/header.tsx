@@ -36,7 +36,11 @@ export function Header({
       {names && choose ? (
         <label className="preset">
           <Layers />
-          <select aria-label="Scenario" value={preset} onChange={(e) => choose(+e.target.value)}>
+          <select
+            aria-label={mode === 'dispatch' ? 'Recording' : 'Scenario'}
+            value={preset}
+            onChange={(e) => choose(+e.target.value)}
+          >
             {names.map((name, i) => (
               <option value={i} key={name}>
                 {name}

@@ -1,3 +1,254 @@
+.estimate {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 12px;
+}
+.estimate summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.estimate p {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.estimate input {
+  margin-top: 4px;
+}
+.estimate output {
+  font-weight: 580;
+  line-height: 1.5;
+}
+.record-loading {
+  margin: 12vh auto;
+  text-align: center;
+  width: fit-content;
+}
+.record-loading button {
+  margin: auto;
+}
+.stage-title small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.bremen .dispatch-map {
+  background: #f6f6ef;
+}
+.bremen .dispatch-map .driven {
+  opacity: 0.35;
+  stroke-width: 1.65;
+}
+.bremen .dispatch-map .planned {
+  stroke-width: 2.7;
+  stroke-dasharray: 5 4;
+}
+.bremen .dispatch-map .planned-under {
+  stroke: #fffefa;
+  stroke-width: 4.7;
+  opacity: 0.8;
+}
+.bremen .dispatch-map .commit {
+  stroke-width: 4.3;
+}
+.bremen .dispatch-map .commit-under {
+  stroke-width: 7.5;
+}
+.bremen .dispatch-map .zoom,
+.bremen .map-key {
+  bottom: 34px;
+}
+.north,
+.scale-bar,
+.road-context,
+.osm-credit {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: #47544c;
+  font-size: 11px;
+  background: #f7f7f1ed;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.north,
+.scale-bar {
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+.north {
+  top: 13px;
+  right: 18px;
+  font-weight: 700;
+}
+.scale-bar {
+  top: 14px;
+  right: 61px;
+  font-weight: 540;
+}
+.scale-bar i {
+  height: 7px;
+  border: 1.5px solid #37453b;
+  border-top: 0;
+}
+.road-context {
+  left: 14px;
+  bottom: 6px;
+}
+.osm-credit {
+  right: 12px;
+  bottom: 6px;
+  gap: 4px;
+  white-space: nowrap;
+  user-select: text;
+}
+.osm-credit a {
+  color: #284c42;
+  text-underline-offset: 2px;
+}
+.road-story {
+  margin: 10px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #41574c;
+  background: #ecf4ee;
+  border-radius: 7px;
+  padding: 9px 12px;
+  white-space: normal;
+}
+.road-story strong {
+  font-weight: 620;
+  color: #1c382e;
+}
+.road-story button {
+  font-size: 12px;
+  color: var(--jade);
+  padding: 0;
+  min-height: 24px;
+  margin-top: 3px;
+  gap: 4px;
+  font-weight: 640;
+}
+.road-story button[aria-pressed='true'] {
+  padding-inline: 6px;
+}
+.missing-legs {
+  padding: 0 12px 6px var(--side);
+  font-size: 11px;
+  color: #795a22;
+}
+@media (max-width: 1080px) {
+  .bremen .map-key {
+    bottom: auto;
+    top: 65px;
+  }
+  .bremen .road-context {
+    bottom: 32px;
+    left: 6px;
+    max-width: calc(100% - 206px);
+  }
+  .bremen .dispatch-map .zoom {
+    bottom: 33px;
+  }
+  .stage-title {
+    flex-wrap: wrap;
+    max-width: 245px;
+    gap: 3px 8px;
+  }
+  .stage-title small {
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .bremen .dispatch-map .driven {
+    stroke-width: 1.15;
+  }
+  .bremen .dispatch-map .planned {
+    stroke-width: 1.8;
+    stroke-dasharray: 3 3;
+  }
+  .bremen .dispatch-map .planned-under {
+    stroke-width: 3;
+  }
+  .bremen .dispatch-map .commit {
+    stroke-width: 3;
+  }
+  .bremen .dispatch-map .commit-under {
+    stroke-width: 5;
+  }
+  .dispatch.bremen .workspace .dispatch-stage {
+    height: clamp(315px, 41svh, 460px);
+  }
+  .bremen .dispatch-map .map-key {
+    top: auto;
+    bottom: 26px;
+    max-width: calc(100% - 182px);
+  }
+  .bremen .dispatch-map .zoom {
+    bottom: 27px;
+    right: 6px;
+  }
+  .bremen .road-context {
+    top: 40px;
+    left: 6px;
+    bottom: auto;
+    font-size: 10px;
+    max-width: none;
+  }
+  .osm-credit {
+    bottom: 2px;
+    right: 50%;
+    transform: translateX(50%);
+    font-size: 10.5px;
+    gap: 3px;
+  }
+  .north {
+    top: 4px;
+    right: 5px;
+  }
+  .scale-bar {
+    top: 5px;
+    right: 35px;
+    font-size: 10px;
+  }
+  .stage-title small {
+    font-size: 10px;
+  }
+  .road-story {
+    margin: 6px 0;
+    padding: 7px 9px;
+    font-size: 11.5px;
+  }
+  .road-story button {
+    display: inline-flex;
+    margin-left: 6px;
+    min-height: 17px;
+  }
+  .bremen .stage-title {
+    gap: 3px 8px;
+    line-height: 13px;
+  }
+  .bremen .dispatch-map .zoom button:last-child {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .bremen .dispatch-map .zoom button:not(:last-child) {
+    width: 27px;
+  }
+  .bremen .dispatch-map .map-key {
+    font-size: 9px;
+    line-height: 10px;
+    gap: 3px 6px;
+    max-width: calc(100% - 164px);
+  }
+  .bremen .d-rows {
+    max-height: 104px;
+  }
+  .bremen .dispatch-info {
+    max-height: 60svh;
+  }
+}
 @media (max-width: 1280px) {
   header .brand span {
     display: none;
@@ -681,7 +932,31 @@
     padding-block: 5px;
   }
   .delta-list {
-    max-height: 60px;
+    max-height: 72px;
+  }
+  .bremen .incoming button {
+    padding-inline: 5px;
+    min-height: 24px;
+    font-size: 11px;
+  }
+  .bremen .road-story {
+    margin-block: 6px;
+    padding: 6px 9px;
+    line-height: 1.4;
+  }
+  .bremen .road-story button {
+    display: inline-flex;
+    min-height: 16px;
+    margin: 0 0 0 6px;
+  }
+  .bremen .incoming {
+    margin-block: 8px 4px;
+  }
+  .bremen .decision-count {
+    margin-block: 7px;
+  }
+  .bremen .day-counts div {
+    margin-top: 5px;
   }
   .day-counts div {
     margin-top: 6px;
@@ -956,6 +1231,23 @@
   }
 }
 @media (max-width: 360px) {
+  .bremen .stage-title {
+    max-width: 196px;
+  }
+  .bremen .north {
+    top: 1px;
+    gap: 0;
+  }
+  .bremen .scale-bar {
+    top: 3px;
+    right: 36px;
+  }
+  .bremen .road-context {
+    top: 41px;
+  }
+  .bremen .dispatch-map .map-key {
+    max-width: calc(100% - 160px);
+  }
   .replay-controls .next-event {
     font-size: 0;
   }

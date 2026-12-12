@@ -12,9 +12,11 @@ import {
   X,
 } from 'lucide-react'
 import fixture from '../replay/dispatch-v1.json'
+import { readBremen } from './bremen.ts'
 import { readRecording, type Recording } from './recording.ts'
 import {
   dispatchHash,
+  bremenOpening,
   opening,
   place,
   readCursor,
@@ -48,9 +50,17 @@ function load() {
   }
 }
 const recording = load()
+let bremen: Promise<Recording> | undefined
+function loadBremen() {
+  return (bremen ??= import('../report/wave6/development-replay.json').then(({ default: data }) => {
+    const day = readBremen(data)
+    reconcile(day)
+    return day
+  }))
+}
 const mins = (n: number) => Number(n.toFixed(2)) + ' min'
-function turn(s: Snapshot, direction: number) {
-  const frames = recording.day!.frames
+function turn(day: Recording, s: Snapshot, direction: number) {
+  const frames = day.frames
   const frame =
     direction > 0 ? frames.find((f) => f.time > s.time) : frames.findLast((f) => f.time < s.time)
   return frame
@@ -58,13 +68,14 @@ function turn(s: Snapshot, direction: number) {
     : { time: direction > 0 ? s.close : 0, view: 'revised' as const }
 }
 type Controls = Linked & {
+  day: Recording
   jump: (cursor: Cursor, focus?: Focus) => void
   playing: boolean
   toggle: () => void
   rate: number
   setRate: (rate: number) => void
 }
-function FleetTimeline({ state: s, focus, pick, jump, playing, toggle, rate, setRate }: Controls) {
+function FleetTimeline({ day, state: s, focus, pick, jump, playing, toggle, rate, setRate }: Controls) {
   const [folded, fold] = useState(false)
   const selected = focus.truck ?? (focus.order ? owner(s, focus.order) : undefined)
   const rows = useRef<HTMLDivElement>(null)
@@ -107,14 +118,14 @@ function FleetTimeline({ state: s, focus, pick, jump, playing, toggle, rate, set
           aria-label="Previous event"
           title="Previous event"
           disabled={s.time === 0}
-          onClick={() => jump(turn(s, -1))}
+          onClick={() => jump(turn(day, s, -1))}
         >
           <ChevronLeft />
         </button>
         <button className="dark" aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}>
           {playing ? <Pause /> : <Play />}
         </button>
-        <button className="next-event" disabled={s.finished} onClick={() => jump(turn(s, 1))}>
+        <button className="next-event" disabled={s.finished} onClick={() => jump(turn(day, s, 1))}>
           Next event
           <ChevronRight />
         </button>
@@ -148,15 +159,28 @@ function FleetTimeline({ state: s, focus, pick, jump, playing, toggle, rate, set
             step="0.1"
             max={s.close}
             value={s.time}
-            onChange={(e) => jump({ time: +e.target.value, view: 'revised' })}
+            onChange={(e) =>
+              jump(
+                { time: +e.target.value, view: 'revised' },
+                s.road && focus.truck !== undefined ? { truck: focus.truck } : {},
+              )
+            }
           />
-          {[0, 60, 120, 180, 240, 300, 360, s.close].map((n) => (
+          {(s.road
+            ? [0, 50, 100, 150, 200, 250, s.close]
+            : [0, 60, 120, 180, 240, 300, 360, s.close]
+          ).map((n) => (
             <span key={n} style={{ left: percent(n) }}>
               {n}
             </span>
           ))}
         </div>
       </div>
+      {s.road && s.trucks.some((t) => t.incomplete) && (
+        <div className="missing-legs">
+          Some street forecasts aren’t recorded. Select a truck for its stop order.
+        </div>
+      )}
       {!folded && (
         <div className="d-rows" ref={rows}>
           {s.trucks.map((t) => {
@@ -253,6 +277,15 @@ function Batch({ state: s, pick, focus, jump }: Linked & Pick<Controls, 'jump'>)
   const b = s.batch
   if (!b || s.finished) return null
   const result = b.outcome
+  // Editorial focus only; read the changed assignment and stop order from
+  // this frame, never from a later executed trip.
+  const featured = 2
+  const reloaded = result?.plan[featured]?.[1]
+  const moved = reloaded?.find(
+    (id) => result?.disrupted.includes(id) && place(b.previous, id)?.truck !== featured,
+  )
+  const oldTruck = moved !== undefined ? place(b.previous, moved)?.truck : undefined
+  const committed = b.locks[featured]
   function order(id: number) {
     const verdict = b.outcome ? (b.outcome.accepted.includes(id) ? 'Accepted' : 'Rejected') : 'Incoming'
     const assigned = result && place(result.plan, id)?.truck
@@ -279,6 +312,34 @@ function Batch({ state: s, pick, focus, jump }: Linked & Pick<Controls, 'jump'>)
         </h2>
         <span>{mins(b.time)} batch</span>
       </div>
+      {s.road &&
+        b.time === bremenOpening.time &&
+        s.exact &&
+        committed?.kind === 'travel' &&
+        committed.dest === 0 && (
+          <div className="road-story">
+            {result && moved !== undefined && oldTruck !== undefined ? (
+              <>
+                <strong>
+                  Order #{moved} moves from T{oldTruck} to T{featured}.
+                </strong>{' '}
+                T{featured} finishes its drive to the depot, reloads for {s.reload} minutes, then takes{' '}
+                {reloaded!.map(label).join(' → ')}.
+              </>
+            ) : (
+              <>
+                T{featured} is heading back to the depot. Can it take more deliveries without changing
+                that drive?
+              </>
+            )}
+            <button
+              onClick={() => pick(focus.truck === featured ? {} : { truck: featured })}
+              aria-pressed={focus.truck === featured}
+            >
+              {focus.truck === featured ? 'Fleet view' : `Follow T${featured}`} <ChevronRight />
+            </button>
+          </div>
+        )}
       <div className="incoming">{b.incoming.map(order)}</div>
       {b.requested.map((id) => (
         <button className="cancellation" key={id} onClick={() => pick({ order: id })}>
@@ -288,7 +349,10 @@ function Batch({ state: s, pick, focus, jump }: Linked & Pick<Controls, 'jump'>)
         </button>
       ))}
       {s.pending ? (
-        <button className="reveal" onClick={() => jump({ time: b.time, view: 'revised' })}>
+        <button
+          className="reveal"
+          onClick={() => jump({ time: b.time, view: 'revised' }, s.road ? focus : {})}
+        >
           Reveal decision <ChevronRight />
         </button>
       ) : (
@@ -354,6 +418,54 @@ function Batch({ state: s, pick, focus, jump }: Linked & Pick<Controls, 'jump'>)
     </section>
   )
 }
+function Estimate({ state: s }: Pick<Linked, 'state'>) {
+  const [vehicle, price] = useState('0.40'),
+    [labor, wage] = useState('20')
+  const km = s.stats.distance / 1000,
+    hours = (s.stats.active_vehicles * s.close) / 60
+  const valid = [vehicle, labor].every((v) => v !== '' && Number.isFinite(+v) && +v >= 0 && +v <= 10000)
+  return (
+    <details className="estimate">
+      <summary>Hypothetical operating cost</summary>
+      <p>
+        One paid driver per active truck for the full simulated day, including idle time. Vehicle rate
+        excludes labor.
+      </p>
+      <div className="fields">
+        <label className="field">
+          Vehicle · €/km
+          <input
+            type="number"
+            min="0"
+            max="10000"
+            step="any"
+            value={vehicle}
+            onChange={(e) => price(e.target.value)}
+          />
+        </label>
+        <label className="field">
+          Driver · €/hour
+          <input
+            type="number"
+            min="0"
+            max="10000"
+            step="any"
+            value={labor}
+            onChange={(e) => wage(e.target.value)}
+          />
+        </label>
+      </div>
+      <p>
+        {s.stats.active_vehicles} trucks × {s.close} min ÷ 60 = {hours.toFixed(1)} paid hours
+      </p>
+      <output>
+        {valid
+          ? `${km.toFixed(3)} km × €${vehicle} + ${hours.toFixed(1)} h × €${labor} ≈ €${(km * +vehicle + hours * +labor).toFixed(2)}`
+          : 'Use rates from 0 to 10,000.'}
+      </output>
+    </details>
+  )
+}
 function Summary({ state: s }: { state: Snapshot }) {
   const v = s.stats
   return (
@@ -380,6 +492,18 @@ function Summary({ state: s }: { state: Snapshot }) {
         <span>Disrupted stops</span>
         <b>{v.disrupted_stops}</b>
       </div>
+      {s.road && (
+        <>
+          <div>
+            <span>Distance driven</span>
+            <b>{(v.distance / 1000).toFixed(2)} km</b>
+          </div>
+          <div>
+            <span>Driving · fleet total</span>
+            <b>{(s.driveSeconds / 60).toFixed(1)} min</b>
+          </div>
+        </>
+      )}
       {s.finished && (
         <>
           <div>
@@ -396,11 +520,19 @@ function Summary({ state: s }: { state: Snapshot }) {
             <span>Active trucks</span>
             <b>{v.active_vehicles}</b>
           </div>
-          <div>
-            <span>Distance driven</span>
-            <b>{v.distance.toFixed(2)} units</b>
-          </div>
+          {s.road ? (
+            <div>
+              <span>Customer waiting · fleet total</span>
+              <b>{(s.waitSeconds / 60).toFixed(1)} min</b>
+            </div>
+          ) : (
+            <div>
+              <span>Distance driven</span>
+              <b>{v.distance.toFixed(2)} units</b>
+            </div>
+          )}
           <p>All trucks returned to the depot.</p>
+          {s.road && <Estimate state={s} />}
         </>
       )}
     </section>
@@ -439,12 +571,16 @@ function EventLog({ state: s, jump }: Pick<Controls, 'state' | 'jump'>) {
     </section>
   )
 }
-function Playback({ day, ...props }: ModeProps & { day: Recording }) {
+function Playback({
+  day,
+  changeRecording,
+  ...props
+}: ModeProps & { day: Recording; changeRecording: (road: boolean) => void }) {
   const [cursor, setCursor] = useState(() => {
     try {
       return readCursor(day, props.hash)
     } catch {
-      return opening
+      return day.roads ? bremenOpening : opening
     }
   })
   const [notice, notify] = useState(() => {
@@ -456,7 +592,7 @@ function Playback({ day, ...props }: ModeProps & { day: Recording }) {
     }
   })
   const [playing, play] = useState(false),
-    [rate, setRate] = useState(10),
+    [rate, setRate] = useState(day.roads ? 5 : 10),
     [focus, pickFocus] = useState<Focus>({})
   const [drawer, expand] = useState(true)
   const rows = useRef<HTMLDivElement>(null)
@@ -470,7 +606,7 @@ function Playback({ day, ...props }: ModeProps & { day: Recording }) {
   const pause = () => play(false)
   useEffect(() => {
     if (!playing && props.mode === 'dispatch' && !notice)
-      history.replaceState(null, '', dispatchHash(cursor))
+      history.replaceState(null, '', dispatchHash(cursor, day))
   }, [cursor, playing, props.mode, notice])
   function jump(next: Cursor, selection: Focus = {}) {
     notify('')
@@ -491,7 +627,7 @@ function Playback({ day, ...props }: ModeProps & { day: Recording }) {
       pause()
       return
     }
-    pickFocus({})
+    if (!day.roads || focus.truck === undefined || cursor.time >= close) pickFocus({})
     setCursor((c) => ({ view: 'revised', time: c.time >= close ? 0 : c.time }))
     play(true)
   }
@@ -546,18 +682,25 @@ function Playback({ day, ...props }: ModeProps & { day: Recording }) {
     <>
       <Header
         {...props}
+        names={['Bremen · street routes', 'Synthetic · straight lines']}
+        preset={day.roads ? 0 : 1}
+        choose={(i) => {
+          pause()
+          changeRecording(i === 0)
+        }}
         reset={() => jump({ time: 0, view: 'revised' })}
         share={async () => {
           pause()
-          notify(await copyScenario(dispatchHash(cursor)))
+          notify(await copyScenario(dispatchHash(cursor, day)))
         }}
         copied={notice.includes('copied')}
       />
-      <main className="dispatch">
+      <main className={day.roads ? 'dispatch bremen' : 'dispatch'}>
         <div className="workspace">
           <div className="dispatch-stage">
             <DispatchMap {...links} />
             <div className="stage-title">
+              <small>Recorded simulation · {day.day}</small>
               <span>
                 {state.finished
                   ? 'Day complete'
@@ -577,7 +720,14 @@ function Playback({ day, ...props }: ModeProps & { day: Recording }) {
               </div>
             )}
           </div>
-          <FleetTimeline {...links} playing={playing} toggle={toggle} rate={rate} setRate={setRate} />
+          <FleetTimeline
+            day={day}
+            {...links}
+            playing={playing}
+            toggle={toggle}
+            rate={rate}
+            setRate={setRate}
+          />
         </div>
         <aside className={`dispatch-inspector tab-${activeTab} ${drawer ? '' : 'closed'}`}>
           <div className="drawer-tabs">
@@ -610,14 +760,33 @@ function Playback({ day, ...props }: ModeProps & { day: Recording }) {
   )
 }
 export function DispatchWorkspace(props: ModeProps) {
-  if (!recording.day)
+  const [road, changeRecording] = useState(!props.hash.startsWith('#dispatch.dev-03.'))
+  const [streets, loaded] = useState<Recording>()
+  const [error, fail] = useState('')
+  useEffect(() => {
+    if (!road || streets || props.mode !== 'dispatch') return
+    let active = true
+    loadBremen().then(
+      (day) => {
+        if (active) loaded(day)
+      },
+      (e) => {
+        if (active) fail(e.message)
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [road, streets, props.mode])
+  const day = road ? streets : recording.day
+  if (!day)
     return props.mode === 'dispatch' ? (
-      <main>
-        <section>
-          <p role="alert">{recording.error}</p>
-          <button onClick={() => props.switchMode('capacity')}>Return to Capacity</button>
-        </section>
-      </main>
+      <section className="record-loading">
+        <p role="status">{(road ? error : recording.error) || 'Loading Bremen street routes…'}</p>
+        <button onClick={() => changeRecording(!road)}>Switch recording</button>
+        <button onClick={() => props.switchMode('capacity')}>Return to Capacity</button>
+      </section>
     ) : null
-  return <Playback day={recording.day} {...props} />
+  const hash = road === !props.hash.startsWith('#dispatch.dev-03.') ? props.hash : ''
+  return <Playback key={day.day} day={day} {...props} hash={hash} changeRecording={changeRecording} />
 }

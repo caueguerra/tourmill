@@ -1,6 +1,6 @@
 # Tourmill Playground
 
-Explore two editable, synthetic routing problems and one recorded dispatch day. The UI and local server live here. Only Capacity and Time windows call the repository’s unchanged release CLI.
+Explore two editable routing problems and two recorded dispatch days. The UI and local server live here. Only Capacity and Time windows call the repository’s unchanged release CLI.
 
 ## Launch
 
@@ -16,9 +16,30 @@ Open **http://127.0.0.1:4173/**. Use this exact address, not `localhost`: the se
 cd demo && npm ci && TOURMILL_DEMO_PORT=4174 npm start
 ```
 
-## Dispatch replay · 30-second walkthrough
+## Bremen · 30-second walkthrough
 
-[Open dev-03 at minute 105](http://127.0.0.1:4173/#dispatch.dev-03.105.pending) (or [port 4174](http://127.0.0.1:4174/#dispatch.dev-03.105.pending)). Choosing **Dispatch replay** opens the same paused decision. This is a recording, not a live API.
+If the earlier previews are still running, launch from the worktree root with:
+
+```sh
+cd demo && npm ci && TOURMILL_DEMO_PORT=4175 npm start
+```
+
+[Open Bremen at minute 119](http://127.0.0.1:4175/#dispatch.road-v1.bremen.dev-02.119.pending) (or [default port 4173](http://127.0.0.1:4173/#dispatch.road-v1.bremen.dev-02.119.pending)). **Dispatch replay** defaults to **Bremen · street routes**. The landing page without a fragment is still Capacity.
+
+1. The day is paused. Truck **T2** is returning to the depot when 13 orders arrive. Its thick line is the drive already underway. Dashed lines are plans, not guarantees.
+2. **Reveal decision**. Eleven orders were accepted, two were rejected. Order **#93** moved from T1 to T2. Toggle **Previous plan** and **Revised plan**: the next deliveries change, but the truck positions and committed drives do not. Requested cancellations are only effective when marked canceled. The recording supplies no reasons for rejection.
+3. **Follow T2** and press **Play**. It finishes its drive, reloads for five minutes, then heads out for #93, #102 and #111. Pause, choose **Fleet view** and scrub back to 119. **Share** preserves the recording, clock and comparison state. **Synthetic · straight lines** opens the earlier Cartesian example.
+
+### Source, timing and limits
+
+- Recorded simulation `dev-02`, seed 3217. The build lazily bundles the single [development recording](../report/wave6/development-replay.json). No solver or map service runs for replay. Real street geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), via [Geofabrik](https://download.geofabrik.de/), extract dated 2026-12-11. See the [road model](../bench/road/README.md). The map uses a north-up local equirectangular projection centered near the depot. There is no tiled basemap. The scale is local and approximate.
+- Orders are synthetic. Speeds are modeled and static. This is not navigation or live traffic: no turn-restriction relations, intersection delays or live dispatch. Simulated minutes, recorded decision milliseconds, travel meters and per-edge milliseconds are distinct. Playback finds the active directed edge by cumulative duration. Partial distance uses the traversed edges; complete legs use recorded meters. Waiting excludes depot turnaround. Day totals are reconciled to the fixture.
+- Only executed actions supply motion. Old plans use previously revealed directed paths; if a path is unavailable the affected forecast is truncated, not reversed, drawn straight or guessed. Truck details still show the recorded stop sequence. Pending and previous views already reflect effective cancellations. Canceled freight remains onboard until unload. The recorded latency does not advance the simulated clock.
+- At the end of Bremen only, expand **Hypothetical operating cost**. The arithmetic is distance in km × non-labor vehicle rate plus active trucks × full simulated day in hours × driver wage. Defaults are editable illustrations, not observed prices, route savings or a comparison. Full-day pay includes waiting and idle time; no separate labor time is added.
+
+## Synthetic dispatch · 30-second walkthrough
+
+[Open dev-03 at minute 105](http://127.0.0.1:4173/#dispatch.dev-03.105.pending) (or [port 4174](http://127.0.0.1:4174/#dispatch.dev-03.105.pending)). Select **Synthetic · straight lines** in Dispatch replay to open this paused decision. This is a recording, not a live API.
 
 1. Thirteen orders just arrived. Choose **T0** in the fleet timeline: it's already returning to the depot. The thick segment is locked. Check the queued reload, including **#40**. The previous plan already excludes canceled order #10.
 2. **Reveal decision**. Eleven offers were accepted and two rejected. Select **#40** and toggle **Previous plan / Revised plan**. T4 takes #40 after its depot return; T0 now heads to the depot after #37. The trucks stay at the same physical positions throughout the comparison. Only changed routes are emphasized. The fixture contains verdicts, not rejection reasons.
@@ -67,4 +88,4 @@ The time-window editor changes delivery windows only; locations, demands, servic
 
 ## Checks
 
-From `demo/`, `npm test` builds the release CLI and runs Node unit tests, replay validation against dev-03 and real loopback integration tests with generated inputs. `npm run build` type-checks the app, server and tests, then builds the UI. `npm run format` formats the sources. To preview UI changes while the local server runs, rebuild and reload. No research artifacts or benchmark commands are needed.
+From `demo/`, `npm test` builds the release CLI and runs Node unit tests, replay validation against dev-02 and dev-03 and real loopback integration tests with generated inputs. `npm run build` type-checks the app, server and tests, then builds the UI. `npm run format` formats the sources. To preview UI changes while the local server runs, rebuild and reload. No research artifacts or benchmark commands are needed.

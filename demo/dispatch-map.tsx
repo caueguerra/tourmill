@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Maximize, Minus, Plus, LockKeyhole } from 'lucide-react'
 import { colors } from './vehicles.ts'
 import type { XY } from './recording.ts'
+import { projectBremen } from './roads.ts'
 import type { Snapshot } from './replay.ts'
 
 export type Focus = { truck?: number; order?: number }
@@ -40,10 +41,34 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
   } | null>(null)
   const { w, h } = size
   const small = w < 620
-  const scale = Math.min((w - (small ? 44 : 132)) / 82, (h - (small ? 94 : 60)) / 80) * view.k
-  const cx = w / 2 + view.x,
-    cy = h / 2 + view.y - (small ? 7 : 0)
-  const screen = ([x, y]: XY) => [cx + x * scale, cy + y * scale] as XY
+  const selected = focus.truck ?? (focus.order ? owner(s, focus.order) : undefined)
+  const follow = s.road && focus.truck !== undefined ? s.trucks[focus.truck] : undefined
+  const [fx, fy] = follow ? projectBremen(follow.xy) : [0, 0]
+  const legendSpace = small ? 138 : 104
+  const roadScale = follow
+    ? Math.min((w - 90) / (Math.abs(fx) + 2000), (h - legendSpace) / (Math.abs(fy) + 2400), 0.32)
+    : Math.min((w - 44) / 12800, (h - legendSpace) / 11500)
+  const scale =
+    Math.max(
+      0.001,
+      s.road ? roadScale : Math.min((w - (small ? 44 : 132)) / 82, (h - (small ? 94 : 60)) / 80),
+    ) * view.k
+  const cx = w / 2 + view.x - (fx * scale) / 2,
+    cy = h / 2 + view.y - (fy * scale) / 2 - (s.road ? (small ? 3 : 10) : small ? 7 : 0)
+  const screen = (xy: XY) => {
+    const [x, y] = s.road ? projectBremen(xy) : xy
+    return [cx + x * scale, cy + y * scale] as XY
+  }
+  const [depotX, depotY] = screen(s.jobs.get(0)!.xy)
+  const barMeters =
+    [5000, 2000, 1000, 500, 200, 100, 50, 20, 10].find((m) => m * scale <= (small ? 58 : 90)) ?? 10
+  useLayoutEffect(() => {
+    if (s.road) setView(empty)
+  }, [focus.truck, s.road])
+  function fit() {
+    setView(empty)
+    if (s.road) pick({})
+  }
   const point = (id: number) => screen(s.jobs.get(id)!.xy)
   const zoom = (factor: number) =>
     setView((v) => {
@@ -66,14 +91,13 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
       svg.removeEventListener('wheel', wheel)
     }
   }, [])
-  const selected = focus.truck ?? (focus.order ? owner(s, focus.order) : undefined)
   const incoming = s.finished ? [] : (s.batch?.incoming ?? [])
   function opacity(id: number) {
     if (selected !== undefined) return id === selected ? 1 : 0.17
     return s.exact && s.batch?.outcome?.changed.length && !s.trucks[id].changed ? 0.25 : 1
   }
-  const spacing = Math.max(16, 5 * scale)
-  const badges: XY[] = []
+  const spacing = s.road ? barMeters * scale : Math.max(16, 5 * scale)
+  const badges: XY[] = s.road ? incoming.map(point) : []
   function badge(x: number, y: number) {
     const sx = x < cx ? -1 : 1,
       sy = y < cy ? -1 : 1
@@ -85,11 +109,14 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
       [0, sy * 1.7],
       [0, -sy * 1.7],
     ]
-    const [dx, dy] = choices
-      .map(([u, v]) => [u * (small ? 14 : 20), v * (small ? 15 : 18)])
-      .find(([dx, dy]) =>
-        badges.every(([a, b]) => Math.abs(x + dx - a) > 32 || Math.abs(y + dy - b) > 20),
-      ) ?? [0, 18]
+    const offsets = choices.map(([u, v]) => [u * (small ? 15 : 21), v * (small ? 15 : 18)])
+    const [dx, dy] =
+      offsets.find(([dx, dy]) =>
+        badges.every(
+          ([a, b]) =>
+            Math.abs(x + dx - a) > (small ? 21 : 27) || Math.abs(y + dy - b) > (small ? 14 : 18),
+        ),
+      ) ?? offsets[0]
     badges.push([x + dx, y + dy])
     return `translate(${dx} ${dy}) scale(${small ? 0.78 : 1})`
   }
@@ -126,7 +153,7 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
           pan.current = null
         }}
         onKeyDown={(e) => {
-          if (e.key === 'Home') setView(empty)
+          if (e.key === 'Home') fit()
           else if (e.key === '+' || e.key === '=') zoom(1.3)
           else if (e.key === '-') zoom(1 / 1.3)
           else return
@@ -153,35 +180,78 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#dispatch-grid)" />
-        {s.trucks.map((t) => (
+        {s.road ? (
           <g
-            key={t.id}
-            data-truck={t.id}
-            stroke={color(t.id)}
-            opacity={opacity(t.id)}
+            transform={`translate(${cx} ${cy}) scale(${scale})`}
+            fill="none"
+            strokeLinejoin="round"
             strokeLinecap="round"
           >
-            {t.executed.map(
-              (a, i) =>
-                a.kind === 'travel' &&
-                line(
-                  point(a.origin!),
-                  i === t.executed.length - 1 && t.lock?.kind === 'travel' ? screen(t.xy) : point(a.id),
-                  'driven',
-                  'h' + i,
-                ),
-            )}
-            {t.queued.map(
-              (a, i) => a.kind === 'travel' && line(point(a.origin!), point(a.id), 'planned', 'q' + i),
-            )}
-            {t.lock?.kind === 'travel' && (
-              <>
-                {line(screen(t.xy), point(t.lock.dest), 'commit-under', 'u')}
-                {line(screen(t.xy), point(t.lock.dest), 'commit', 'l')}
-              </>
+            {(['driven', 'planned', 'commit'] as const).map((layer) =>
+              s.trucks.map((t) => {
+                const paths =
+                  layer === 'commit'
+                    ? [t.lockedPoints]
+                    : (layer === 'driven' ? t.executed : t.queued).map((a) => a.points)
+                return (
+                  <g key={layer + t.id} data-truck={t.id} opacity={opacity(t.id)} stroke={color(t.id)}>
+                    {paths.map(
+                      (points, i) =>
+                        points && (
+                          <g key={i}>
+                            {layer !== 'driven' && (
+                              <polyline
+                                points={points}
+                                className={layer + '-under'}
+                                vectorEffect="non-scaling-stroke"
+                              />
+                            )}
+                            <polyline
+                              points={points}
+                              className={layer}
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          </g>
+                        ),
+                    )}
+                  </g>
+                )
+              }),
             )}
           </g>
-        ))}
+        ) : (
+          s.trucks.map((t) => (
+            <g
+              key={t.id}
+              data-truck={t.id}
+              stroke={color(t.id)}
+              opacity={opacity(t.id)}
+              strokeLinecap="round"
+            >
+              {t.executed.map(
+                (a, i) =>
+                  a.kind === 'travel' &&
+                  line(
+                    point(a.origin!),
+                    i === t.executed.length - 1 && t.lock?.kind === 'travel'
+                      ? screen(t.xy)
+                      : point(a.id),
+                    'driven',
+                    'h' + i,
+                  ),
+              )}
+              {t.queued.map(
+                (a, i) => a.kind === 'travel' && line(point(a.origin!), point(a.id), 'planned', 'q' + i),
+              )}
+              {t.lock?.kind === 'travel' && (
+                <>
+                  {line(screen(t.xy), point(t.lock.dest), 'commit-under', 'u')}
+                  {line(screen(t.xy), point(t.lock.dest), 'commit', 'l')}
+                </>
+              )}
+            </g>
+          ))
+        )}
         {[...s.jobs.values()]
           .filter(
             (j) => j.id && (!s.rejected.has(j.id) || incoming.includes(j.id) || focus.order === j.id),
@@ -196,7 +266,7 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
               truck = owner(s, id),
               hot = focus.order === id
             const ink = bad ? '#a74838' : truck === undefined ? '#a66510' : color(truck)
-            const r = small ? 3.5 : 5
+            const r = s.road ? (small ? 2.7 : 4) : small ? 3.5 : 5
             return (
               <g
                 key={id}
@@ -250,7 +320,7 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
               </g>
             )
           })}
-        <g transform={`translate(${cx} ${cy})`}>
+        <g transform={`translate(${depotX} ${depotY})`}>
           <rect
             x="-13"
             y="-13"
@@ -262,7 +332,7 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
             strokeWidth="2"
           />
           <path d="M-7 6V-2L0 -7L7 -2V6H-7M-3 6V0H3V6" fill="none" stroke="white" strokeWidth="1.6" />
-          <title>Depot · six-minute turnaround</title>
+          <title>Depot · {s.reload}-minute turnaround</title>
         </g>
         {s.trucks.map((t) => {
           const [x, y] = screen(t.xy)
@@ -298,6 +368,32 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
           )
         })}
       </svg>
+      {s.road && (
+        <>
+          <div className="north" aria-label="North is up">
+            N
+            <svg width="15" height="19" viewBox="0 0 16 20" aria-hidden="true">
+              <path d="M8 1L15 18L8 14L1 18Z" fill="#273930" />
+            </svg>
+          </div>
+          <div className="scale-bar">
+            {barMeters >= 1000 ? `${barMeters / 1000} km` : `${barMeters} m`}
+            <i style={{ width: barMeters * scale }} />
+          </div>
+          <div className="road-context">
+            Bremen · Real streets · Synthetic orders · Static travel times
+          </div>
+          <div className="osm-credit">
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+              © OpenStreetMap contributors
+            </a>{' '}
+            · Geofabrik ·{' '}
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">
+              ODbL 1.0
+            </a>
+          </div>
+        </>
+      )}
       <div className="map-key floating">
         <span>
           <i className="key-past" />
@@ -328,9 +424,9 @@ export function DispatchMap({ state: s, focus, pick }: Linked) {
         <button aria-label="Zoom in" onClick={() => zoom(1.3)}>
           <Plus />
         </button>
-        <button onClick={() => setView(empty)}>
+        <button onClick={fit}>
           <Maximize />
-          Fit all
+          {s.road ? 'Fleet view' : 'Fit all'}
         </button>
       </div>
     </section>

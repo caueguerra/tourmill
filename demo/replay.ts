@@ -1,3 +1,4 @@
+import { keyFor, progress, type Roads } from './roads.ts'
 import {
   interpolate,
   length,
@@ -13,18 +14,24 @@ import {
 
 export type Cursor = { time: number; view: 'pending' | 'previous' | 'revised' }
 export const opening: Cursor = { time: 105, view: 'pending' }
-export function dispatchHash(cursor: Cursor) {
-  return `#dispatch.dev-03.${cursor.time}.${cursor.view}`
+export const bremenOpening: Cursor = { time: 119, view: 'pending' }
+export function dispatchHash(cursor: Cursor, day?: Recording) {
+  const name = day?.roads ? 'road-v1.bremen.dev-02' : 'dev-03'
+  return `#dispatch.${name}.${cursor.time}.${cursor.view}`
 }
 export function readCursor(day: Recording, hash: string): Cursor {
-  if (!hash || hash === '#dispatch') return opening
-  const match = /^#dispatch\.dev-03\.(\d+(?:\.\d+)?)\.(pending|previous|revised)$/.exec(hash)
+  if (!hash || hash === '#dispatch') return day.roads ? bremenOpening : opening
+  const match = (
+    day.roads
+      ? /^#dispatch\.road-v1\.bremen\.dev-02\.(\d+(?:\.\d+)?)\.(pending|previous|revised)$/
+      : /^#dispatch\.dev-03\.(\d+(?:\.\d+)?)\.(pending|previous|revised)$/
+  ).exec(hash)
   if (
     !match ||
     +match[1] > day.initial.spec.close ||
     (match[2] !== 'revised' && !day.frames.some((f) => f.time === +match[1]))
   )
-    throw Error('Unknown recording, time or decision. Open dev-03 instead.')
+    throw Error('Unknown recording, time or decision. Showing the opening event.')
   return { time: +match[1], view: match[2] as Cursor['view'] }
 }
 export type Segment = {
@@ -33,6 +40,7 @@ export type Segment = {
   end: number
   id: number
   origin?: number
+  points?: string
 }
 export type Feed = {
   time: number
@@ -60,30 +68,38 @@ export function project(
   trips: number[][],
   reload: number,
   truck?: Truck,
+  roads?: Roads,
+  before = 0,
 ): Action[] {
   const actions: Action[] = []
   let node = truck?.node ?? 0,
     time = truck?.available ?? 0
   function travel(dest: number) {
-    if (dest === node) return
-    const distance = length(jobs.get(node)!.xy, jobs.get(dest)!.xy)
-    actions.push({ kind: 'travel', origin: node, dest, distance, start: time, end: time + distance })
-    time += distance
+    if (dest === node) return true
+    const key = keyFor(node, dest)
+    // No forecast time can be inferred downstream of a missing directed edge.
+    if (roads && (roads.firstForecast.get(key) ?? Infinity) >= before) return false
+    const path = roads?.paths.get(key)
+    const distance = path?.meters ?? length(jobs.get(node)!.xy, jobs.get(dest)!.xy)
+    const duration = path ? path.duration / 60000 : distance
+    actions.push({ kind: 'travel', origin: node, dest, distance, start: time, end: time + duration })
+    time += duration
     node = dest
+    return true
   }
   if (truck?.lock?.kind === 'travel' && !truck.node)
     actions.push({ kind: 'unload', start: truck.ready, end: truck.ready })
   for (const [i, trip] of trips.entries()) {
     if (i > 0) actions.push({ kind: 'load', manifest: trip, start: time, end: time })
     for (const id of trip) {
-      travel(id)
+      if (!travel(id)) return actions
       const job = jobs.get(id)!,
         start = Math.max(time, job.open)
       actions.push({ kind: 'service', arrival: time, id, start, end: start + job.service })
       time = start + job.service
     }
     if (node !== 0) {
-      travel(0)
+      if (!travel(0)) return actions
       actions.push({ kind: 'unload', start: time, end: time })
       time += reload
     }
@@ -93,13 +109,14 @@ export function project(
 
 // Historical gaps at a customer include waits that straddle a replanning
 // boundary (the next forecast's arrival may be reset to the decision time).
-function segments(actions: Action[], reload: number): Segment[] {
+function segments(actions: Action[], reload: number, roads?: Roads, through = Infinity): Segment[] {
   const result: Segment[] = []
   let last = 0,
     node = 0
   for (const a of actions) {
     if (a.kind === 'travel') {
-      result.push({ kind: 'travel', id: a.dest, origin: a.origin, start: a.start, end: a.end })
+      const points = roads ? progress(roads, a, through).driven : undefined
+      result.push({ kind: 'travel', id: a.dest, origin: a.origin, start: a.start, end: a.end, points })
       node = a.dest
     } else if (a.kind === 'service') {
       const arrival = node === a.id ? last : a.arrival
@@ -114,7 +131,7 @@ function segments(actions: Action[], reload: number): Segment[] {
 }
 export function replay(day: Recording, cursor: Cursor) {
   const { time, view } = cursor,
-    { initial, frames } = day,
+    { initial, frames, roads } = day,
     { close, reload } = initial.spec
   const index = frames.findLastIndex((f) => f.time <= time)
   const frame = frames[index],
@@ -183,6 +200,7 @@ export function replay(day: Recording, cursor: Cursor) {
   const trucks = day.executed.map((actions, id) => {
     // At a decision, starts exactly on that tick belong to the revised plan.
     // Completion is inclusive. A locked leg is never replaced by a forecast.
+    let lockedPoints: string | undefined
     const past = actions.filter((e) => e.start < time || (!previous && e.start === time))
     let xy: XY = jobs.get(0)!.xy,
       lock: Lock | null = null,
@@ -203,8 +221,15 @@ export function replay(day: Recording, cursor: Cursor) {
         feed.push({ time: e.end, title: `T${id} · Returned`, truck: id, detail: 'Unloaded at depot' })
       } else if (e.kind === 'travel') {
         const ratio = e.end <= time ? 1 : (time - e.start) / (e.end - e.start)
-        xy = interpolate(jobs.get(e.origin)!.xy, jobs.get(e.dest)!.xy, ratio)
-        distance += e.distance * ratio
+        if (roads) {
+          const position = progress(roads, e, time)
+          xy = position.xy
+          distance += position.meters
+          if (e.end > time) lockedPoints = position.locked
+        } else {
+          xy = interpolate(jobs.get(e.origin)!.xy, jobs.get(e.dest)!.xy, ratio)
+          distance += e.distance * ratio
+        }
         node = e.dest
         if (e.end > time) lock = e
       } else {
@@ -230,24 +255,38 @@ export function replay(day: Recording, cursor: Cursor) {
         lock = snapshot.lock
       }
     }
-    const forecast = frame && !previous ? frame.schedule[id] : project(jobs, plan[id], reload, snapshot)
-    const history = segments(past, reload)
+    const forecast =
+      frame && !previous
+        ? frame.schedule[id]
+        : project(jobs, plan[id], reload, snapshot, roads, frame?.time)
+    const history = segments(past, reload, roads, time)
     const last = past.at(-1)
     if (node && last?.kind === 'travel' && last.end < time)
       history.push({ kind: 'wait', id: node, start: last.end, end: time })
     const executed = history
       .filter((s) => s.start < time)
       .map((s) => ({ ...s, end: Math.min(time, s.end) }))
-    const queued = segments(forecast, reload)
+    const queued = segments(forecast, reload, roads)
       .filter((s) => s.end > time && s.start >= (lock?.end ?? 0) - 1e-7)
       .map((s) => ({ ...s, start: Math.max(time, s.start) }))
     const turnaround = history.find((s) => s.kind === 'reload' && s.end > time)
     if (turnaround && !queued.some((s) => s.kind === 'reload' && s.start === time))
       queued.unshift({ ...turnaround, start: time })
-    const remaining = forecast.flatMap((e) =>
-      e.kind === 'service' && e.start >= time && e.start >= (lock?.end ?? 0) - 1e-7 ? [e.id] : [],
+    // Initial and post-cancellation sequences can outlive the available
+    // geometry. Keep their stop lists, without making up a path or ETA.
+    const orderOnly = roads && (!frame || previous)
+    const loads = past.filter((e) => e.kind === 'load').length
+    const manifests = orderOnly
+      ? plan[id].slice(frame ? 1 : loads + 1)
+      : forecast.flatMap((e) => (e.kind === 'load' && e.start > time ? [e.manifest] : []))
+    const remaining = orderOnly
+      ? [...plan[id].flat().filter((n) => onboard.includes(n)), ...manifests.flat()]
+      : forecast.flatMap((e) =>
+          e.kind === 'service' && e.start >= time && e.start >= (lock?.end ?? 0) - 1e-7 ? [e.id] : [],
+        )
+    const incomplete = Boolean(
+      orderOnly && remaining.length > queued.filter((e) => e.kind === 'service').length,
     )
-    const manifests = forecast.flatMap((e) => (e.kind === 'load' && e.start > time ? [e.manifest] : []))
     const load = onboard.reduce((n, i) => n + jobs.get(i)!.demand, 0)
     return {
       id,
@@ -255,6 +294,8 @@ export function replay(day: Recording, cursor: Cursor) {
       lock,
       onboard,
       load,
+      lockedPoints,
+      incomplete,
       remaining,
       manifests,
       executed,
@@ -283,7 +324,17 @@ export function replay(day: Recording, cursor: Cursor) {
     detail: `${initial.requests.length - 1} initial deliveries`,
   })
   feed.sort((a, b) => b.time - a.time || Number(!!b.decision) - Number(!!a.decision))
+  const seconds = (kind: 'travel' | 'wait') =>
+    trucks.reduce(
+      (total, t) =>
+        total + t.executed.reduce((n, a) => n + (a.kind === kind ? (a.end - a.start) * 60 : 0), 0),
+      0,
+    )
   return {
+    road: !!roads,
+    driveSeconds: seconds('travel'),
+    waitSeconds: seconds('wait'),
+    reload,
     time,
     close,
     view,
@@ -302,7 +353,16 @@ export function replay(day: Recording, cursor: Cursor) {
   }
 }
 export function reconcile(day: Recording) {
-  const { stats } = replay(day, { time: day.initial.spec.close, view: 'revised' })
+  const { stats, driveSeconds, waitSeconds } = replay(day, {
+    time: day.initial.spec.close,
+    view: 'revised',
+  })
+  if (
+    day.roads &&
+    (Math.abs(driveSeconds - day.roads.driveSeconds) > 1e-6 ||
+      Math.abs(waitSeconds - day.roads.waitSeconds) > 1e-6)
+  )
+    throw Error('Bremen driving or waiting time disagrees with recording.')
   for (const key of Object.keys(stats) as (keyof Stats)[]) {
     if (Math.abs(stats[key] - day.stats[key]) > 1e-7)
       throw Error(`Dispatch totals disagree with recording: ${key}.`)
