@@ -691,6 +691,13 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     }
     s.deadline=start+budget.saturating_sub(Duration::from_millis(30));
     tails(&m,&mut s,&mut routes);relocate(&m,&mut s,&mut routes);swap_star(&m,&mut s,&mut routes);
+    for _ in 0..256 {
+        if s.done() {break;}
+        let mut candidate=routes.clone();
+        if !ruin(&m,&mut s,&mut rng,&mut candidate){continue;}
+        tails(&m,&mut s,&mut candidate);relocate(&m,&mut s,&mut candidate);
+        if better(&m,&candidate,&routes){routes=candidate;}
+    }
     Some(Report {
         routes,
         first,
