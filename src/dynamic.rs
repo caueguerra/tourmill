@@ -170,7 +170,7 @@ fn admit(m: &Model, plan: &mut Plan, order: &[usize]) -> Trip {
     accepted
 }
 fn cost(m:&Model,plan:&Plan)->f64 {
-    plan.iter().enumerate().map(|(i,t)|m.route(i,t).unwrap().0).sum()
+    plan.iter().enumerate().map(|(i,t)| {let (d,end)=m.route(i,t).unwrap();d+0.005*(end-m.state.now).powi(2)}).sum()
 }
 fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
     let mut plan = m.state.plan.clone();
