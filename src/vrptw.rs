@@ -252,6 +252,15 @@ fn reduce(m:&Model,s:&mut Search,plan:&mut Plan){
         break;
     }
 }
+fn length(m:&Model,r:&[usize])->f64 {
+    let mut last=0;let mut cost=0.0;
+    for &v in r {cost+=m.d[last][v];last=v;}
+    cost+m.d[last][0]
+}
+fn distance(m:&Model,p:&Plan)->f64 {p.iter().map(|r|length(m,r)).sum()}
+fn better(m:&Model,a:&Plan,b:&Plan)->bool {
+    a.len()<b.len() || (a.len()==b.len() && distance(m,a)+EPS<distance(m,b))
+}
 pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     let start = Instant::now();
     let mut s = Search {
@@ -262,6 +271,12 @@ pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     let mut routes = (0..3).find_map(|policy| construct(&m, &mut s, policy))?;
     let first = start.elapsed();
     reduce(&m,&mut s,&mut routes);
+    for policy in 1..=2 {
+        if let Some(mut trial)=construct(&m,&mut s,policy){
+            reduce(&m,&mut s,&mut trial);
+            if better(&m,&trial,&routes){routes=trial;}
+        }
+    }
     Some(Report {
         routes,
         first,
