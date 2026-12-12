@@ -584,6 +584,14 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     tails(&m, &mut s, &mut routes);
     swap_star(&m, &mut s, &mut routes);
     relocate(&m, &mut s, &mut routes);
+    // Repair the detours from successful eliminations on the new fleet.
+    for _ in 0..128 {
+        if s.done() {break;}
+        let mut t=routes.clone();
+        if !ruin(&m,&mut s,&mut rng,&mut t) {continue;}
+        relocate(&m,&mut s,&mut t);tails(&m,&mut s,&mut t);
+        if better(&m,&t,&routes){routes=t;}
+    }
     Some(Report {
         routes,
         first,
