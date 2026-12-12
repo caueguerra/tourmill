@@ -74,7 +74,16 @@ fn construct(p: &Problem, d: &Dist, s: &mut Search) -> Routes {
             savings.push((d[i][j] - d[0][i] - d[0][j], i, j));
         }
     }
-    savings.sort_unstable();
+    // Construction savings are bounded integers on the X coordinate scale.
+    // Stable counting sort preserves lexicographic ties from generation order.
+    let span = d[0].iter().max().copied().unwrap_or(0) as usize * 2;
+    if span <= n * 64 {
+        let mut buckets=vec![Vec::new();span+1];
+        for (delta,i,j) in savings.drain(..) {
+            if delta<=0 { buckets[(-delta) as usize].push((delta,i,j)); }
+        }
+        savings.extend(buckets.into_iter().rev().flatten());
+    } else {savings.sort_unstable();}
     for (delta, i, j) in savings {
         if delta > 0 || !s.tick() {
             break;
