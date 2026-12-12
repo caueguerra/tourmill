@@ -75,6 +75,26 @@ class Physics(unittest.TestCase):
             return prefix
         self.assertEqual(replay(day),replay(changed))
 
+    def test_locked_return_survives_multiple_batches(self):
+        state=fixture()
+        state.reveal(batch(3,[1,2]));state.decide(state.plan,[],[])
+        for now in (6,11,14,19,21,25):
+            state.reveal(batch(now))
+            truck=state.snapshot()[0]
+            self.assertEqual(truck['load'],4 if now<20 else 0)
+            if 10<now<20:
+                self.assertEqual(truck['lock']['dest'],0)
+                self.assertAlmostEqual(truck['xy'][0],20-now)
+            if now>10:self.assertEqual(truck['available'],26)
+            state.decide(state.plan,[],[])
+        self.assertEqual(state.finish()['distance'],20)
+
+    def test_rejection_is_permanent(self):
+        state=fixture();b=batch(4);b['arrivals']=[dict(state.jobs[1],id=3,release=4)]
+        state.reveal(b);state.decide(state.plan,[],[3]);self.assertEqual(state.reveal(batch(5,[3])),[])
+        state.decide(state.plan,[],[]);stats=state.finish()
+        self.assertEqual((stats['rejected'],stats['completed'],stats['canceled_after_accept']),(1,0,0))
+
     def test_fixture(self):
         path=ROOT/'replay/dispatch-v1.json'
         if path.exists():
