@@ -1,0 +1,2803 @@
+{
+  "errors": [],
+  "panels": {
+    "road": {
+      "urgent_usd": 2400.5008333333335,
+      "urgent_service": 0.8616852146263911,
+      "dense_usd": 972.23625,
+      "dense_service": 0.8953427524856097,
+      "expensive_usd": 1351.0445833333333,
+      "expensive_service": 0.8559276980329612,
+      "low_service": 0.8863993710691824,
+      "internal_completed": 4738,
+      "external_completed": 209,
+      "rejections": 410,
+      "canceled": 322,
+      "fees_usd": 2823.07,
+      "paid_hours": 179.6579602777778,
+      "km": 36059.573934,
+      "churn": 1690,
+      "p95_ms": 6.149875,
+      "max_ms": 8.072792,
+      "deadline_misses": 0,
+      "contribution_per_day": 1574.593888888889
+    },
+    "myopic": {
+      "urgent_usd": 2303.09625,
+      "urgent_service": 0.8171701112877583,
+      "dense_usd": 949.65,
+      "dense_service": 0.8084772370486656,
+      "expensive_usd": 1299.51,
+      "expensive_service": 0.7639553429027113,
+      "low_service": 0.7712264150943396,
+      "internal_completed": 4155,
+      "external_completed": 369,
+      "rejections": 825,
+      "canceled": 330,
+      "fees_usd": 4593.87,
+      "paid_hours": 129.65457333333333,
+      "km": 38169.230391,
+      "churn": 0,
+      "p95_ms": 0.08475,
+      "max_ms": 0.265416,
+      "deadline_misses": 0,
+      "contribution_per_day": 1517.41875
+    },
+    "champion": {
+      "urgent_usd": 2492.0204166666667,
+      "urgent_service": 0.8722840487546369,
+      "dense_usd": 1011.16125,
+      "dense_service": 0.8545264259549974,
+      "expensive_usd": 1394.6925,
+      "expensive_service": 0.8160552897395003,
+      "low_service": 0.8164308176100629,
+      "internal_completed": 4478,
+      "external_completed": 336,
+      "rejections": 531,
+      "canceled": 334,
+      "fees_usd": 4001.51,
+      "paid_hours": 128.125695,
+      "km": 35274.602135,
+      "churn": 711,
+      "p95_ms": 7.277,
+      "max_ms": 9.510291,
+      "deadline_misses": 0,
+      "contribution_per_day": 1632.6247222222223
+    }
+  },
+  "profiles": {
+    "urgent": {
+      "road": {
+        "totals": {
+          "earned": 7014469,
+          "fee": 148911,
+          "penalty": 48600,
+          "disruption": 85050,
+          "vehicle": 803994,
+          "labor": 166712,
+          "paid_ms": 184657633,
+          "mm": 12106217005,
+          "net": 5761202,
+          "offered": 1887,
+          "internal": 1495,
+          "external": 131,
+          "rejected": 172,
+          "canceled": 89,
+          "completed": 1626,
+          "low": 300,
+          "low_completed": 265,
+          "low_canceled": 12,
+          "mandatory": 216,
+          "changes": 506,
+          "initial": 1248
+        },
+        "usd": 2400.5008333333335,
+        "service": 0.8616852146263911,
+        "low": 0.8833333333333333,
+        "negative_days": 0
+      },
+      "myopic": {
+        "totals": {
+          "earned": 6851568,
+          "fee": 266559,
+          "penalty": 62550,
+          "disruption": 0,
+          "vehicle": 856113,
+          "labor": 138915,
+          "paid_ms": 156219324,
+          "mm": 12970911969,
+          "net": 5527431,
+          "offered": 1887,
+          "internal": 1305,
+          "external": 237,
+          "rejected": 261,
+          "canceled": 84,
+          "completed": 1542,
+          "low": 300,
+          "low_completed": 216,
+          "low_canceled": 9,
+          "mandatory": 216,
+          "changes": 0,
+          "initial": 1248
+        },
+        "usd": 2303.09625,
+        "service": 0.8171701112877583,
+        "low": 0.72,
+        "negative_days": 0
+      },
+      "champion": {
+        "totals": {
+          "earned": 7218614,
+          "fee": 246383,
+          "penalty": 41550,
+          "disruption": 23325,
+          "vehicle": 789800,
+          "labor": 136707,
+          "paid_ms": 152397958,
+          "mm": 11963035980,
+          "net": 5980849,
+          "offered": 1887,
+          "internal": 1427,
+          "external": 219,
+          "rejected": 158,
+          "canceled": 83,
+          "completed": 1646,
+          "low": 300,
+          "low_completed": 235,
+          "low_canceled": 11,
+          "mandatory": 216,
+          "changes": 195,
+          "initial": 1248
+        },
+        "usd": 2492.0204166666667,
+        "service": 0.8722840487546369,
+        "low": 0.7833333333333333,
+        "negative_days": 0
+      }
+    },
+    "dense": {
+      "road": {
+        "totals": {
+          "earned": 3372516,
+          "fee": 53797,
+          "penalty": 20400,
+          "disruption": 106250,
+          "vehicle": 690213,
+          "labor": 168489,
+          "paid_ms": 186168091,
+          "mm": 11735979945,
+          "net": 2333367,
+          "offered": 1911,
+          "internal": 1658,
+          "external": 53,
+          "rejected": 82,
+          "canceled": 118,
+          "completed": 1711,
+          "low": 1716,
+          "low_completed": 1528,
+          "low_canceled": 111,
+          "mandatory": 216,
+          "changes": 634,
+          "initial": 1248
+        },
+        "usd": 972.23625,
+        "service": 0.8953427524856097,
+        "low": 0.8904428904428905,
+        "negative_days": 0
+      },
+      "myopic": {
+        "totals": {
+          "earned": 3227271,
+          "fee": 113142,
+          "penalty": 46800,
+          "disruption": 0,
+          "vehicle": 706926,
+          "labor": 81243,
+          "paid_ms": 91169043,
+          "mm": 12273781503,
+          "net": 2279160,
+          "offered": 1911,
+          "internal": 1440,
+          "external": 105,
+          "rejected": 228,
+          "canceled": 138,
+          "completed": 1545,
+          "low": 1716,
+          "low_completed": 1380,
+          "low_canceled": 126,
+          "mandatory": 216,
+          "changes": 0,
+          "initial": 1248
+        },
+        "usd": 949.65,
+        "service": 0.8084772370486656,
+        "low": 0.8041958041958042,
+        "negative_days": 0
+      },
+      "champion": {
+        "totals": {
+          "earned": 3315434,
+          "fee": 99253,
+          "penalty": 25200,
+          "disruption": 29650,
+          "vehicle": 652097,
+          "labor": 82447,
+          "paid_ms": 92325572,
+          "mm": 11279866263,
+          "net": 2426787,
+          "offered": 1911,
+          "internal": 1533,
+          "external": 100,
+          "rejected": 155,
+          "canceled": 123,
+          "completed": 1633,
+          "low": 1716,
+          "low_completed": 1450,
+          "low_canceled": 116,
+          "mandatory": 216,
+          "changes": 238,
+          "initial": 1248
+        },
+        "usd": 1011.16125,
+        "service": 0.8545264259549974,
+        "low": 0.844988344988345,
+        "negative_days": 0
+      }
+    },
+    "expensive": {
+      "road": {
+        "totals": {
+          "earned": 4610694,
+          "fee": 79599,
+          "penalty": 39300,
+          "disruption": 123650,
+          "vehicle": 883232,
+          "labor": 242406,
+          "paid_ms": 275942933,
+          "mm": 12217376984,
+          "net": 3242507,
+          "offered": 1881,
+          "internal": 1585,
+          "external": 25,
+          "rejected": 156,
+          "canceled": 115,
+          "completed": 1610,
+          "low": 528,
+          "low_completed": 462,
+          "low_canceled": 22,
+          "mandatory": 216,
+          "changes": 550,
+          "initial": 1248
+        },
+        "usd": 1351.0445833333333,
+        "service": 0.8559276980329612,
+        "low": 0.875,
+        "negative_days": 0
+      },
+      "myopic": {
+        "totals": {
+          "earned": 4393548,
+          "fee": 79686,
+          "penalty": 76050,
+          "disruption": 0,
+          "vehicle": 929067,
+          "labor": 189921,
+          "paid_ms": 219368097,
+          "mm": 12924536919,
+          "net": 3118824,
+          "offered": 1881,
+          "internal": 1410,
+          "external": 27,
+          "rejected": 336,
+          "canceled": 108,
+          "completed": 1437,
+          "low": 528,
+          "low_completed": 366,
+          "low_canceled": 15,
+          "mandatory": 216,
+          "changes": 0,
+          "initial": 1248
+        },
+        "usd": 1299.51,
+        "service": 0.7639553429027113,
+        "low": 0.6931818181818182,
+        "negative_days": 0
+      },
+      "champion": {
+        "totals": {
+          "earned": 4557890,
+          "fee": 54515,
+          "penalty": 47850,
+          "disruption": 55150,
+          "vehicle": 864820,
+          "labor": 188293,
+          "paid_ms": 216528972,
+          "mm": 12031699892,
+          "net": 3347262,
+          "offered": 1881,
+          "internal": 1518,
+          "external": 17,
+          "rejected": 218,
+          "canceled": 128,
+          "completed": 1535,
+          "low": 528,
+          "low_completed": 392,
+          "low_canceled": 21,
+          "mandatory": 216,
+          "changes": 278,
+          "initial": 1248
+        },
+        "usd": 1394.6925,
+        "service": 0.8160552897395003,
+        "low": 0.7424242424242424,
+        "negative_days": 0
+      }
+    }
+  },
+  "paired": {
+    "road": {
+      "lift": {
+        "usd": 58.030833333333334,
+        "ci95": [
+          40.416805555555555,
+          78.37124999999999
+        ]
+      },
+      "win_tie_loss": [
+        22,
+        0,
+        2
+      ],
+      "service_delta": -1.847222222222222,
+      "sensitivity": {
+        "vehicle": [
+          56.06633333333333,
+          59.995333333333335
+        ],
+        "labor": [
+          53.30416666666667,
+          62.7575
+        ],
+        "fee": [
+          61.30427777777778,
+          54.75738888888889
+        ],
+        "penalty": [
+          58.20583333333333,
+          57.85583333333334
+        ],
+        "disruption": [
+          52.285694444444445,
+          63.77597222222222
+        ],
+        "earned": [
+          55.412527777777775,
+          60.649138888888885
+        ]
+      },
+      "days": [
+        {
+          "day": "econ-sealed-00",
+          "profile": "urgent",
+          "delta": {
+            "net": 13213.666666666666,
+            "earned": 5252,
+            "vehicle": 885.6666666666666,
+            "labor": -1782.3333333333333,
+            "fee": -1040,
+            "penalty": 300,
+            "disruption": -6325,
+            "completed": -1.3333333333333333,
+            "low_completed": -2.3333333333333335,
+            "internal": -0.3333333333333333,
+            "external": -1,
+            "canceled": -0.6666666666666666,
+            "rejected": 2,
+            "changes": -23,
+            "mm": 15827877,
+            "paid_ms": -1645236
+          }
+        },
+        {
+          "day": "econ-sealed-01",
+          "profile": "urgent",
+          "delta": {
+            "net": 5359.333333333333,
+            "earned": 3002,
+            "vehicle": -1568,
+            "labor": -3196,
+            "fee": 2231.6666666666665,
+            "penalty": 400,
+            "disruption": -225,
+            "completed": -0.6666666666666666,
+            "low_completed": -1,
+            "internal": -2.6666666666666665,
+            "external": 2,
+            "canceled": 0,
+            "rejected": 0.6666666666666666,
+            "changes": -3,
+            "mm": -21193990.333333332,
+            "paid_ms": -3653190
+          }
+        },
+        {
+          "day": "econ-sealed-02",
+          "profile": "urgent",
+          "delta": {
+            "net": 9678,
+            "earned": 6750.666666666667,
+            "vehicle": -3376,
+            "labor": -1201.6666666666667,
+            "fee": 4917,
+            "penalty": 400,
+            "disruption": -3666.6666666666665,
+            "completed": -1.3333333333333333,
+            "low_completed": -3.3333333333333335,
+            "internal": -6,
+            "external": 4.666666666666667,
+            "canceled": 0,
+            "rejected": 1.3333333333333333,
+            "changes": -13.333333333333334,
+            "mm": -35919239.666666664,
+            "paid_ms": -1801970.3333333333
+          }
+        },
+        {
+          "day": "econ-sealed-03",
+          "profile": "urgent",
+          "delta": {
+            "net": -980.3333333333334,
+            "earned": 4903.666666666667,
+            "vehicle": 19,
+            "labor": -605.6666666666666,
+            "fee": 7970.666666666667,
+            "penalty": -900,
+            "disruption": -600,
+            "completed": 1,
+            "low_completed": 0,
+            "internal": -6.333333333333333,
+            "external": 7.333333333333333,
+            "canceled": 1,
+            "rejected": -2,
+            "changes": -8,
+            "mm": 433251.6666666667,
+            "paid_ms": -906796.6666666666
+          }
+        },
+        {
+          "day": "econ-sealed-04",
+          "profile": "dense",
+          "delta": {
+            "net": 5181,
+            "earned": -181.33333333333334,
+            "vehicle": -197.66666666666666,
+            "labor": -2691.3333333333335,
+            "fee": 1518.3333333333333,
+            "penalty": 150,
+            "disruption": -4141.666666666667,
+            "completed": -1,
+            "low_completed": -1,
+            "internal": -3.3333333333333335,
+            "external": 2.3333333333333335,
+            "canceled": 0,
+            "rejected": 1,
+            "changes": -23.666666666666668,
+            "mm": -3538339,
+            "paid_ms": -2484630.6666666665
+          }
+        },
+        {
+          "day": "econ-sealed-05",
+          "profile": "dense",
+          "delta": {
+            "net": 2535,
+            "earned": -2584.3333333333335,
+            "vehicle": -3912.3333333333335,
+            "labor": -1917,
+            "fee": 3060,
+            "penalty": 450,
+            "disruption": -2800,
+            "completed": -3,
+            "low_completed": -3,
+            "internal": -5.666666666666667,
+            "external": 2.6666666666666665,
+            "canceled": -0.6666666666666666,
+            "rejected": 3.6666666666666665,
+            "changes": -16,
+            "mm": -52869602.666666664,
+            "paid_ms": -2874369.6666666665
+          }
+        },
+        {
+          "day": "econ-sealed-06",
+          "profile": "dense",
+          "delta": {
+            "net": 6399.666666666667,
+            "earned": -2827.3333333333335,
+            "vehicle": 1133.3333333333333,
+            "labor": -2530,
+            "fee": 394.6666666666667,
+            "penalty": 300,
+            "disruption": -8525,
+            "completed": -4.666666666666667,
+            "low_completed": -4.666666666666667,
+            "internal": -5,
+            "external": 0.3333333333333333,
+            "canceled": 0.6666666666666666,
+            "rejected": 4,
+            "changes": -31,
+            "mm": 26947026.666666668,
+            "paid_ms": -2335358
+          }
+        },
+        {
+          "day": "econ-sealed-07",
+          "profile": "dense",
+          "delta": {
+            "net": -56,
+            "earned": -1893.6666666666667,
+            "vehicle": -539.3333333333334,
+            "labor": -1576,
+            "fee": 302.6666666666667,
+            "penalty": 150,
+            "disruption": -175,
+            "completed": -2.3333333333333335,
+            "low_completed": -2.6666666666666665,
+            "internal": -2.6666666666666665,
+            "external": 0.3333333333333333,
+            "canceled": 0.6666666666666666,
+            "rejected": 1.6666666666666667,
+            "changes": -2.3333333333333335,
+            "mm": -9621565,
+            "paid_ms": -1800834.6666666667
+          }
+        },
+        {
+          "day": "econ-sealed-08",
+          "profile": "expensive",
+          "delta": {
+            "net": 1999.6666666666667,
+            "earned": 461,
+            "vehicle": -533,
+            "labor": -480.6666666666667,
+            "fee": 0,
+            "penalty": -250,
+            "disruption": -275,
+            "completed": -0.3333333333333333,
+            "low_completed": -1,
+            "internal": -0.3333333333333333,
+            "external": 0,
+            "canceled": -0.3333333333333333,
+            "rejected": 0.6666666666666666,
+            "changes": -3.6666666666666665,
+            "mm": -5673335.666666667,
+            "paid_ms": -719844.6666666666
+          }
+        },
+        {
+          "day": "econ-sealed-09",
+          "profile": "expensive",
+          "delta": {
+            "net": 2812,
+            "earned": -7664.333333333333,
+            "vehicle": -2631.6666666666665,
+            "labor": -4428,
+            "fee": 0,
+            "penalty": 1350,
+            "disruption": -4766.666666666667,
+            "completed": -7.666666666666667,
+            "low_completed": -6.666666666666667,
+            "internal": -7.666666666666667,
+            "external": 0,
+            "canceled": 2,
+            "rejected": 5.666666666666667,
+            "changes": -17.333333333333332,
+            "mm": -35563886,
+            "paid_ms": -5060656
+          }
+        },
+        {
+          "day": "econ-sealed-10",
+          "profile": "expensive",
+          "delta": {
+            "net": 2415,
+            "earned": 400,
+            "vehicle": -826.3333333333334,
+            "labor": -848.3333333333334,
+            "fee": 801.3333333333334,
+            "penalty": 200,
+            "disruption": -1341.6666666666667,
+            "completed": -1.3333333333333333,
+            "low_completed": -2,
+            "internal": -1.6666666666666667,
+            "external": 0.3333333333333333,
+            "canceled": -0.3333333333333333,
+            "rejected": 1.6666666666666667,
+            "changes": -7.666666666666667,
+            "mm": -8790560.333333334,
+            "paid_ms": -782927.6666666666
+          }
+        },
+        {
+          "day": "econ-sealed-11",
+          "profile": "expensive",
+          "delta": {
+            "net": 5241,
+            "earned": -7430.333333333333,
+            "vehicle": -4725.333333333333,
+            "labor": -7746,
+            "fee": 0,
+            "penalty": 850,
+            "disruption": -1050,
+            "completed": -7.333333333333333,
+            "low_completed": -5,
+            "internal": -7.333333333333333,
+            "external": 0,
+            "canceled": 0.6666666666666666,
+            "rejected": 6.666666666666667,
+            "changes": -6,
+            "mm": -63867808,
+            "paid_ms": -7149043.666666667
+          }
+        },
+        {
+          "day": "econ-sealed-12",
+          "profile": "urgent",
+          "delta": {
+            "net": 8474.666666666666,
+            "earned": 7552.333333333333,
+            "vehicle": 1288.3333333333333,
+            "labor": -416.3333333333333,
+            "fee": 2172.3333333333335,
+            "penalty": -300,
+            "disruption": -3666.6666666666665,
+            "completed": 2,
+            "low_completed": -0.3333333333333333,
+            "internal": -0.3333333333333333,
+            "external": 2.3333333333333335,
+            "canceled": -0.6666666666666666,
+            "rejected": -1.3333333333333333,
+            "changes": -13.333333333333334,
+            "mm": 17427241,
+            "paid_ms": -384350.3333333333
+          }
+        },
+        {
+          "day": "econ-sealed-13",
+          "profile": "urgent",
+          "delta": {
+            "net": 14794.333333333334,
+            "earned": 13239.333333333334,
+            "vehicle": 239.66666666666666,
+            "labor": -501,
+            "fee": 3098,
+            "penalty": -950,
+            "disruption": -3441.6666666666665,
+            "completed": 0.6666666666666666,
+            "low_completed": -2.3333333333333335,
+            "internal": -1.6666666666666667,
+            "external": 2.3333333333333335,
+            "canceled": -0.6666666666666666,
+            "rejected": 0,
+            "changes": -19.666666666666668,
+            "mm": 5709191.333333333,
+            "paid_ms": -462143.3333333333
+          }
+        },
+        {
+          "day": "econ-sealed-14",
+          "profile": "urgent",
+          "delta": {
+            "net": 2457.3333333333335,
+            "earned": 3433,
+            "vehicle": -3018.3333333333335,
+            "labor": -2685,
+            "fee": 7554,
+            "penalty": 200,
+            "disruption": -1075,
+            "completed": 1.3333333333333333,
+            "low_completed": 0.3333333333333333,
+            "internal": -6.333333333333333,
+            "external": 7.666666666666667,
+            "canceled": 0,
+            "rejected": -1.3333333333333333,
+            "changes": -14.333333333333334,
+            "mm": -40781693.333333336,
+            "paid_ms": -2478924
+          }
+        },
+        {
+          "day": "econ-sealed-15",
+          "profile": "urgent",
+          "delta": {
+            "net": 20218.666666666668,
+            "earned": 23915.333333333332,
+            "vehicle": 798.3333333333334,
+            "labor": 386.3333333333333,
+            "fee": 5587,
+            "penalty": -1500,
+            "disruption": -1575,
+            "completed": 5,
+            "low_completed": -1,
+            "internal": 1,
+            "external": 4,
+            "canceled": -1,
+            "rejected": -4,
+            "changes": -9,
+            "mm": 10770354,
+            "paid_ms": 579385.6666666666
+          }
+        },
+        {
+          "day": "econ-sealed-16",
+          "profile": "dense",
+          "delta": {
+            "net": 6617.666666666667,
+            "earned": -577,
+            "vehicle": 279.6666666666667,
+            "labor": -1817,
+            "fee": 692.6666666666666,
+            "penalty": -300,
+            "disruption": -6050,
+            "completed": -1,
+            "low_completed": -1,
+            "internal": -1.6666666666666667,
+            "external": 0.6666666666666666,
+            "canceled": 0,
+            "rejected": 1,
+            "changes": -22,
+            "mm": 6673437,
+            "paid_ms": -2077021
+          }
+        },
+        {
+          "day": "econ-sealed-17",
+          "profile": "dense",
+          "delta": {
+            "net": 7746.666666666667,
+            "earned": -9423,
+            "vehicle": -8714,
+            "labor": -13003,
+            "fee": 5314,
+            "penalty": 1100,
+            "disruption": -1866.6666666666667,
+            "completed": -11.666666666666666,
+            "low_completed": -11.333333333333334,
+            "internal": -17,
+            "external": 5.333333333333333,
+            "canceled": 0,
+            "rejected": 11.666666666666666,
+            "changes": -10.666666666666666,
+            "mm": -117750932.33333333,
+            "paid_ms": -14861361
+          }
+        },
+        {
+          "day": "econ-sealed-18",
+          "profile": "dense",
+          "delta": {
+            "net": 1503,
+            "earned": -2495.6666666666665,
+            "vehicle": -1565,
+            "labor": -4979.666666666667,
+            "fee": 2871,
+            "penalty": 450,
+            "disruption": -775,
+            "completed": -3.6666666666666665,
+            "low_completed": -3.6666666666666665,
+            "internal": -5.666666666666667,
+            "external": 2,
+            "canceled": 0.6666666666666666,
+            "rejected": 3,
+            "changes": -10.333333333333334,
+            "mm": -21142550,
+            "paid_ms": -4596876
+          }
+        },
+        {
+          "day": "econ-sealed-19",
+          "profile": "dense",
+          "delta": {
+            "net": 1213,
+            "earned": 955,
+            "vehicle": 810,
+            "labor": -166.66666666666666,
+            "fee": 998.6666666666666,
+            "penalty": -700,
+            "disruption": -1200,
+            "completed": 1.3333333333333333,
+            "low_completed": 1.3333333333333333,
+            "internal": -0.6666666666666666,
+            "external": 2,
+            "canceled": 0.3333333333333333,
+            "rejected": -1.6666666666666667,
+            "changes": -16,
+            "mm": 19264631.333333332,
+            "paid_ms": -250388.66666666666
+          }
+        },
+        {
+          "day": "econ-sealed-20",
+          "profile": "expensive",
+          "delta": {
+            "net": 3906.6666666666665,
+            "earned": 1776,
+            "vehicle": 1124.6666666666667,
+            "labor": -172,
+            "fee": 0,
+            "penalty": -150,
+            "disruption": -2933.3333333333335,
+            "completed": 0.3333333333333333,
+            "low_completed": -1,
+            "internal": 0.3333333333333333,
+            "external": 0,
+            "canceled": -0.3333333333333333,
+            "rejected": 0,
+            "changes": -10.666666666666666,
+            "mm": 15194317,
+            "paid_ms": -158860.66666666666
+          }
+        },
+        {
+          "day": "econ-sealed-21",
+          "profile": "expensive",
+          "delta": {
+            "net": 8513.666666666666,
+            "earned": -973.3333333333334,
+            "vehicle": -266.3333333333333,
+            "labor": -1714,
+            "fee": -5731.666666666667,
+            "penalty": 700,
+            "disruption": -2475,
+            "completed": -3.6666666666666665,
+            "low_completed": -3.6666666666666665,
+            "internal": -1.6666666666666667,
+            "external": -2,
+            "canceled": -0.6666666666666666,
+            "rejected": 4.333333333333333,
+            "changes": -9,
+            "mm": -3600749.6666666665,
+            "paid_ms": -1960319.6666666667
+          }
+        },
+        {
+          "day": "econ-sealed-22",
+          "profile": "expensive",
+          "delta": {
+            "net": 5491,
+            "earned": -1064.6666666666667,
+            "vehicle": 1622.3333333333333,
+            "labor": -1303,
+            "fee": 0,
+            "penalty": 0,
+            "disruption": -6875,
+            "completed": -1,
+            "low_completed": -0.6666666666666666,
+            "internal": -1,
+            "external": 0,
+            "canceled": 1,
+            "rejected": 0,
+            "changes": -25,
+            "mm": 38658409.333333336,
+            "paid_ms": -1955485
+          }
+        },
+        {
+          "day": "econ-sealed-23",
+          "profile": "expensive",
+          "delta": {
+            "net": 4539.333333333333,
+            "earned": -3105.6666666666665,
+            "vehicle": 98.33333333333333,
+            "labor": -1345.6666666666667,
+            "fee": -3431,
+            "penalty": 150,
+            "disruption": -3116.6666666666665,
+            "completed": -4,
+            "low_completed": -3.3333333333333335,
+            "internal": -3,
+            "external": -1,
+            "canceled": 2.3333333333333335,
+            "rejected": 1.6666666666666667,
+            "changes": -11.333333333333334,
+            "mm": 1751249.3333333333,
+            "paid_ms": -2017516.3333333333
+          }
+        }
+      ],
+      "profiles": {
+        "urgent": {
+          "lift": {
+            "usd": 91.51958333333333,
+            "ci95": [
+              47.82875,
+              136.47708333333333
+            ]
+          },
+          "win_tie_loss": [
+            7,
+            0,
+            1
+          ],
+          "service_delta": 0.8333333333333334,
+          "sensitivity": {
+            "vehicle": [
+              90.33675,
+              92.70241666666666
+            ],
+            "labor": [
+              89.01916666666666,
+              94.02
+            ],
+            "fee": [
+              99.64225,
+              83.39691666666667
+            ],
+            "penalty": [
+              90.93208333333334,
+              92.10708333333334
+            ],
+            "disruption": [
+              86.37583333333333,
+              96.66333333333334
+            ],
+            "earned": [
+              74.50750000000001,
+              108.53166666666667
+            ]
+          },
+          "days": [
+            {
+              "day": "econ-sealed-00",
+              "profile": "urgent",
+              "delta": {
+                "net": 13213.666666666666,
+                "earned": 5252,
+                "vehicle": 885.6666666666666,
+                "labor": -1782.3333333333333,
+                "fee": -1040,
+                "penalty": 300,
+                "disruption": -6325,
+                "completed": -1.3333333333333333,
+                "low_completed": -2.3333333333333335,
+                "internal": -0.3333333333333333,
+                "external": -1,
+                "canceled": -0.6666666666666666,
+                "rejected": 2,
+                "changes": -23,
+                "mm": 15827877,
+                "paid_ms": -1645236
+              }
+            },
+            {
+              "day": "econ-sealed-01",
+              "profile": "urgent",
+              "delta": {
+                "net": 5359.333333333333,
+                "earned": 3002,
+                "vehicle": -1568,
+                "labor": -3196,
+                "fee": 2231.6666666666665,
+                "penalty": 400,
+                "disruption": -225,
+                "completed": -0.6666666666666666,
+                "low_completed": -1,
+                "internal": -2.6666666666666665,
+                "external": 2,
+                "canceled": 0,
+                "rejected": 0.6666666666666666,
+                "changes": -3,
+                "mm": -21193990.333333332,
+                "paid_ms": -3653190
+              }
+            },
+            {
+              "day": "econ-sealed-02",
+              "profile": "urgent",
+              "delta": {
+                "net": 9678,
+                "earned": 6750.666666666667,
+                "vehicle": -3376,
+                "labor": -1201.6666666666667,
+                "fee": 4917,
+                "penalty": 400,
+                "disruption": -3666.6666666666665,
+                "completed": -1.3333333333333333,
+                "low_completed": -3.3333333333333335,
+                "internal": -6,
+                "external": 4.666666666666667,
+                "canceled": 0,
+                "rejected": 1.3333333333333333,
+                "changes": -13.333333333333334,
+                "mm": -35919239.666666664,
+                "paid_ms": -1801970.3333333333
+              }
+            },
+            {
+              "day": "econ-sealed-03",
+              "profile": "urgent",
+              "delta": {
+                "net": -980.3333333333334,
+                "earned": 4903.666666666667,
+                "vehicle": 19,
+                "labor": -605.6666666666666,
+                "fee": 7970.666666666667,
+                "penalty": -900,
+                "disruption": -600,
+                "completed": 1,
+                "low_completed": 0,
+                "internal": -6.333333333333333,
+                "external": 7.333333333333333,
+                "canceled": 1,
+                "rejected": -2,
+                "changes": -8,
+                "mm": 433251.6666666667,
+                "paid_ms": -906796.6666666666
+              }
+            },
+            {
+              "day": "econ-sealed-12",
+              "profile": "urgent",
+              "delta": {
+                "net": 8474.666666666666,
+                "earned": 7552.333333333333,
+                "vehicle": 1288.3333333333333,
+                "labor": -416.3333333333333,
+                "fee": 2172.3333333333335,
+                "penalty": -300,
+                "disruption": -3666.6666666666665,
+                "completed": 2,
+                "low_completed": -0.3333333333333333,
+                "internal": -0.3333333333333333,
+                "external": 2.3333333333333335,
+                "canceled": -0.6666666666666666,
+                "rejected": -1.3333333333333333,
+                "changes": -13.333333333333334,
+                "mm": 17427241,
+                "paid_ms": -384350.3333333333
+              }
+            },
+            {
+              "day": "econ-sealed-13",
+              "profile": "urgent",
+              "delta": {
+                "net": 14794.333333333334,
+                "earned": 13239.333333333334,
+                "vehicle": 239.66666666666666,
+                "labor": -501,
+                "fee": 3098,
+                "penalty": -950,
+                "disruption": -3441.6666666666665,
+                "completed": 0.6666666666666666,
+                "low_completed": -2.3333333333333335,
+                "internal": -1.6666666666666667,
+                "external": 2.3333333333333335,
+                "canceled": -0.6666666666666666,
+                "rejected": 0,
+                "changes": -19.666666666666668,
+                "mm": 5709191.333333333,
+                "paid_ms": -462143.3333333333
+              }
+            },
+            {
+              "day": "econ-sealed-14",
+              "profile": "urgent",
+              "delta": {
+                "net": 2457.3333333333335,
+                "earned": 3433,
+                "vehicle": -3018.3333333333335,
+                "labor": -2685,
+                "fee": 7554,
+                "penalty": 200,
+                "disruption": -1075,
+                "completed": 1.3333333333333333,
+                "low_completed": 0.3333333333333333,
+                "internal": -6.333333333333333,
+                "external": 7.666666666666667,
+                "canceled": 0,
+                "rejected": -1.3333333333333333,
+                "changes": -14.333333333333334,
+                "mm": -40781693.333333336,
+                "paid_ms": -2478924
+              }
+            },
+            {
+              "day": "econ-sealed-15",
+              "profile": "urgent",
+              "delta": {
+                "net": 20218.666666666668,
+                "earned": 23915.333333333332,
+                "vehicle": 798.3333333333334,
+                "labor": 386.3333333333333,
+                "fee": 5587,
+                "penalty": -1500,
+                "disruption": -1575,
+                "completed": 5,
+                "low_completed": -1,
+                "internal": 1,
+                "external": 4,
+                "canceled": -1,
+                "rejected": -4,
+                "changes": -9,
+                "mm": 10770354,
+                "paid_ms": 579385.6666666666
+              }
+            }
+          ]
+        },
+        "dense": {
+          "lift": {
+            "usd": 38.925000000000004,
+            "ci95": [
+              20.670833333333334,
+              58.00625
+            ]
+          },
+          "win_tie_loss": [
+            7,
+            0,
+            1
+          ],
+          "service_delta": -3.25,
+          "sensitivity": {
+            "vehicle": [
+              35.748666666666665,
+              42.101333333333336
+            ],
+            "labor": [
+              31.754833333333334,
+              46.09516666666667
+            ],
+            "fee": [
+              42.713,
+              35.137
+            ],
+            "penalty": [
+              39.325,
+              38.525
+            ],
+            "disruption": [
+              32.541666666666664,
+              45.30833333333334
+            ],
+            "earned": [
+              43.68183333333333,
+              34.16816666666667
+            ]
+          },
+          "days": [
+            {
+              "day": "econ-sealed-04",
+              "profile": "dense",
+              "delta": {
+                "net": 5181,
+                "earned": -181.33333333333334,
+                "vehicle": -197.66666666666666,
+                "labor": -2691.3333333333335,
+                "fee": 1518.3333333333333,
+                "penalty": 150,
+                "disruption": -4141.666666666667,
+                "completed": -1,
+                "low_completed": -1,
+                "internal": -3.3333333333333335,
+                "external": 2.3333333333333335,
+                "canceled": 0,
+                "rejected": 1,
+                "changes": -23.666666666666668,
+                "mm": -3538339,
+                "paid_ms": -2484630.6666666665
+              }
+            },
+            {
+              "day": "econ-sealed-05",
+              "profile": "dense",
+              "delta": {
+                "net": 2535,
+                "earned": -2584.3333333333335,
+                "vehicle": -3912.3333333333335,
+                "labor": -1917,
+                "fee": 3060,
+                "penalty": 450,
+                "disruption": -2800,
+                "completed": -3,
+                "low_completed": -3,
+                "internal": -5.666666666666667,
+                "external": 2.6666666666666665,
+                "canceled": -0.6666666666666666,
+                "rejected": 3.6666666666666665,
+                "changes": -16,
+                "mm": -52869602.666666664,
+                "paid_ms": -2874369.6666666665
+              }
+            },
+            {
+              "day": "econ-sealed-06",
+              "profile": "dense",
+              "delta": {
+                "net": 6399.666666666667,
+                "earned": -2827.3333333333335,
+                "vehicle": 1133.3333333333333,
+                "labor": -2530,
+                "fee": 394.6666666666667,
+                "penalty": 300,
+                "disruption": -8525,
+                "completed": -4.666666666666667,
+                "low_completed": -4.666666666666667,
+                "internal": -5,
+                "external": 0.3333333333333333,
+                "canceled": 0.6666666666666666,
+                "rejected": 4,
+                "changes": -31,
+                "mm": 26947026.666666668,
+                "paid_ms": -2335358
+              }
+            },
+            {
+              "day": "econ-sealed-07",
+              "profile": "dense",
+              "delta": {
+                "net": -56,
+                "earned": -1893.6666666666667,
+                "vehicle": -539.3333333333334,
+                "labor": -1576,
+                "fee": 302.6666666666667,
+                "penalty": 150,
+                "disruption": -175,
+                "completed": -2.3333333333333335,
+                "low_completed": -2.6666666666666665,
+                "internal": -2.6666666666666665,
+                "external": 0.3333333333333333,
+                "canceled": 0.6666666666666666,
+                "rejected": 1.6666666666666667,
+                "changes": -2.3333333333333335,
+                "mm": -9621565,
+                "paid_ms": -1800834.6666666667
+              }
+            },
+            {
+              "day": "econ-sealed-16",
+              "profile": "dense",
+              "delta": {
+                "net": 6617.666666666667,
+                "earned": -577,
+                "vehicle": 279.6666666666667,
+                "labor": -1817,
+                "fee": 692.6666666666666,
+                "penalty": -300,
+                "disruption": -6050,
+                "completed": -1,
+                "low_completed": -1,
+                "internal": -1.6666666666666667,
+                "external": 0.6666666666666666,
+                "canceled": 0,
+                "rejected": 1,
+                "changes": -22,
+                "mm": 6673437,
+                "paid_ms": -2077021
+              }
+            },
+            {
+              "day": "econ-sealed-17",
+              "profile": "dense",
+              "delta": {
+                "net": 7746.666666666667,
+                "earned": -9423,
+                "vehicle": -8714,
+                "labor": -13003,
+                "fee": 5314,
+                "penalty": 1100,
+                "disruption": -1866.6666666666667,
+                "completed": -11.666666666666666,
+                "low_completed": -11.333333333333334,
+                "internal": -17,
+                "external": 5.333333333333333,
+                "canceled": 0,
+                "rejected": 11.666666666666666,
+                "changes": -10.666666666666666,
+                "mm": -117750932.33333333,
+                "paid_ms": -14861361
+              }
+            },
+            {
+              "day": "econ-sealed-18",
+              "profile": "dense",
+              "delta": {
+                "net": 1503,
+                "earned": -2495.6666666666665,
+                "vehicle": -1565,
+                "labor": -4979.666666666667,
+                "fee": 2871,
+                "penalty": 450,
+                "disruption": -775,
+                "completed": -3.6666666666666665,
+                "low_completed": -3.6666666666666665,
+                "internal": -5.666666666666667,
+                "external": 2,
+                "canceled": 0.6666666666666666,
+                "rejected": 3,
+                "changes": -10.333333333333334,
+                "mm": -21142550,
+                "paid_ms": -4596876
+              }
+            },
+            {
+              "day": "econ-sealed-19",
+              "profile": "dense",
+              "delta": {
+                "net": 1213,
+                "earned": 955,
+                "vehicle": 810,
+                "labor": -166.66666666666666,
+                "fee": 998.6666666666666,
+                "penalty": -700,
+                "disruption": -1200,
+                "completed": 1.3333333333333333,
+                "low_completed": 1.3333333333333333,
+                "internal": -0.6666666666666666,
+                "external": 2,
+                "canceled": 0.3333333333333333,
+                "rejected": -1.6666666666666667,
+                "changes": -16,
+                "mm": 19264631.333333332,
+                "paid_ms": -250388.66666666666
+              }
+            }
+          ]
+        },
+        "expensive": {
+          "lift": {
+            "usd": 43.64791666666666,
+            "ci95": [
+              30.846666666666664,
+              58.04041666666666
+            ]
+          },
+          "win_tie_loss": [
+            8,
+            0,
+            0
+          ],
+          "service_delta": -3.125,
+          "sensitivity": {
+            "vehicle": [
+              42.11358333333333,
+              45.182249999999996
+            ],
+            "labor": [
+              39.1385,
+              48.157333333333334
+            ],
+            "fee": [
+              41.557583333333326,
+              45.738249999999994
+            ],
+            "penalty": [
+              44.360416666666666,
+              42.93541666666667
+            ],
+            "disruption": [
+              37.93958333333333,
+              49.356249999999996
+            ],
+            "earned": [
+              48.048249999999996,
+              39.24758333333333
+            ]
+          },
+          "days": [
+            {
+              "day": "econ-sealed-08",
+              "profile": "expensive",
+              "delta": {
+                "net": 1999.6666666666667,
+                "earned": 461,
+                "vehicle": -533,
+                "labor": -480.6666666666667,
+                "fee": 0,
+                "penalty": -250,
+                "disruption": -275,
+                "completed": -0.3333333333333333,
+                "low_completed": -1,
+                "internal": -0.3333333333333333,
+                "external": 0,
+                "canceled": -0.3333333333333333,
+                "rejected": 0.6666666666666666,
+                "changes": -3.6666666666666665,
+                "mm": -5673335.666666667,
+                "paid_ms": -719844.6666666666
+              }
+            },
+            {
+              "day": "econ-sealed-09",
+              "profile": "expensive",
+              "delta": {
+                "net": 2812,
+                "earned": -7664.333333333333,
+                "vehicle": -2631.6666666666665,
+                "labor": -4428,
+                "fee": 0,
+                "penalty": 1350,
+                "disruption": -4766.666666666667,
+                "completed": -7.666666666666667,
+                "low_completed": -6.666666666666667,
+                "internal": -7.666666666666667,
+                "external": 0,
+                "canceled": 2,
+                "rejected": 5.666666666666667,
+                "changes": -17.333333333333332,
+                "mm": -35563886,
+                "paid_ms": -5060656
+              }
+            },
+            {
+              "day": "econ-sealed-10",
+              "profile": "expensive",
+              "delta": {
+                "net": 2415,
+                "earned": 400,
+                "vehicle": -826.3333333333334,
+                "labor": -848.3333333333334,
+                "fee": 801.3333333333334,
+                "penalty": 200,
+                "disruption": -1341.6666666666667,
+                "completed": -1.3333333333333333,
+                "low_completed": -2,
+                "internal": -1.6666666666666667,
+                "external": 0.3333333333333333,
+                "canceled": -0.3333333333333333,
+                "rejected": 1.6666666666666667,
+                "changes": -7.666666666666667,
+                "mm": -8790560.333333334,
+                "paid_ms": -782927.6666666666
+              }
+            },
+            {
+              "day": "econ-sealed-11",
+              "profile": "expensive",
+              "delta": {
+                "net": 5241,
+                "earned": -7430.333333333333,
+                "vehicle": -4725.333333333333,
+                "labor": -7746,
+                "fee": 0,
+                "penalty": 850,
+                "disruption": -1050,
+                "completed": -7.333333333333333,
+                "low_completed": -5,
+                "internal": -7.333333333333333,
+                "external": 0,
+                "canceled": 0.6666666666666666,
+                "rejected": 6.666666666666667,
+                "changes": -6,
+                "mm": -63867808,
+                "paid_ms": -7149043.666666667
+              }
+            },
+            {
+              "day": "econ-sealed-20",
+              "profile": "expensive",
+              "delta": {
+                "net": 3906.6666666666665,
+                "earned": 1776,
+                "vehicle": 1124.6666666666667,
+                "labor": -172,
+                "fee": 0,
+                "penalty": -150,
+                "disruption": -2933.3333333333335,
+                "completed": 0.3333333333333333,
+                "low_completed": -1,
+                "internal": 0.3333333333333333,
+                "external": 0,
+                "canceled": -0.3333333333333333,
+                "rejected": 0,
+                "changes": -10.666666666666666,
+                "mm": 15194317,
+                "paid_ms": -158860.66666666666
+              }
+            },
+            {
+              "day": "econ-sealed-21",
+              "profile": "expensive",
+              "delta": {
+                "net": 8513.666666666666,
+                "earned": -973.3333333333334,
+                "vehicle": -266.3333333333333,
+                "labor": -1714,
+                "fee": -5731.666666666667,
+                "penalty": 700,
+                "disruption": -2475,
+                "completed": -3.6666666666666665,
+                "low_completed": -3.6666666666666665,
+                "internal": -1.6666666666666667,
+                "external": -2,
+                "canceled": -0.6666666666666666,
+                "rejected": 4.333333333333333,
+                "changes": -9,
+                "mm": -3600749.6666666665,
+                "paid_ms": -1960319.6666666667
+              }
+            },
+            {
+              "day": "econ-sealed-22",
+              "profile": "expensive",
+              "delta": {
+                "net": 5491,
+                "earned": -1064.6666666666667,
+                "vehicle": 1622.3333333333333,
+                "labor": -1303,
+                "fee": 0,
+                "penalty": 0,
+                "disruption": -6875,
+                "completed": -1,
+                "low_completed": -0.6666666666666666,
+                "internal": -1,
+                "external": 0,
+                "canceled": 1,
+                "rejected": 0,
+                "changes": -25,
+                "mm": 38658409.333333336,
+                "paid_ms": -1955485
+              }
+            },
+            {
+              "day": "econ-sealed-23",
+              "profile": "expensive",
+              "delta": {
+                "net": 4539.333333333333,
+                "earned": -3105.6666666666665,
+                "vehicle": 98.33333333333333,
+                "labor": -1345.6666666666667,
+                "fee": -3431,
+                "penalty": 150,
+                "disruption": -3116.6666666666665,
+                "completed": -4,
+                "low_completed": -3.3333333333333335,
+                "internal": -3,
+                "external": -1,
+                "canceled": 2.3333333333333335,
+                "rejected": 1.6666666666666667,
+                "changes": -11.333333333333334,
+                "mm": 1751249.3333333333,
+                "paid_ms": -2017516.3333333333
+              }
+            }
+          ]
+        }
+      }
+    },
+    "myopic": {
+      "lift": {
+        "usd": 115.20597222222223,
+        "ci95": [
+          88.53694444444444,
+          142.77916666666667
+        ]
+      },
+      "win_tie_loss": [
+        24,
+        0,
+        0
+      ],
+      "service_delta": 4.027777777777778,
+      "sensitivity": {
+        "vehicle": [
+          110.05627777777778,
+          120.35566666666666
+        ],
+        "labor": [
+          115.13286111111111,
+          115.27908333333333
+        ],
+        "fee": [
+          113.56052777777778,
+          116.85141666666667
+        ],
+        "penalty": [
+          113.23930555555556,
+          117.17263888888888
+        ],
+        "disruption": [
+          118.20944444444444,
+          112.2025
+        ],
+        "earned": [
+          97.99622222222222,
+          132.41572222222223
+        ]
+      },
+      "days": [
+        {
+          "day": "econ-sealed-00",
+          "profile": "urgent",
+          "delta": {
+            "net": 11787,
+            "earned": 9300.333333333334,
+            "vehicle": -659.3333333333334,
+            "labor": 1071.6666666666667,
+            "fee": -3999,
+            "penalty": 0,
+            "disruption": 1100,
+            "completed": 4.333333333333333,
+            "low_completed": 3,
+            "internal": 8.333333333333334,
+            "external": -4,
+            "canceled": -0.3333333333333333,
+            "rejected": -4,
+            "changes": 4,
+            "mm": -11772971.666666666,
+            "paid_ms": 988629.6666666666
+          }
+        },
+        {
+          "day": "econ-sealed-01",
+          "profile": "urgent",
+          "delta": {
+            "net": 22474.333333333332,
+            "earned": 15344.333333333334,
+            "vehicle": -4632,
+            "labor": -1504.6666666666667,
+            "fee": -3593.3333333333335,
+            "penalty": 950,
+            "disruption": 1650,
+            "completed": 4,
+            "low_completed": 1.6666666666666667,
+            "internal": 7.333333333333333,
+            "external": -3.3333333333333335,
+            "canceled": 0.3333333333333333,
+            "rejected": -4.333333333333333,
+            "changes": 22,
+            "mm": -62589448.666666664,
+            "paid_ms": -1719828.6666666667
+          }
+        },
+        {
+          "day": "econ-sealed-02",
+          "profile": "urgent",
+          "delta": {
+            "net": 15396,
+            "earned": 11077,
+            "vehicle": -1219.3333333333333,
+            "labor": 362,
+            "fee": -2611.6666666666665,
+            "penalty": -850,
+            "disruption": 0,
+            "completed": 4.666666666666667,
+            "low_completed": 2.6666666666666665,
+            "internal": 6.666666666666667,
+            "external": -2,
+            "canceled": -1,
+            "rejected": -3.6666666666666665,
+            "changes": 0,
+            "mm": -12975079,
+            "paid_ms": 543117
+          }
+        },
+        {
+          "day": "econ-sealed-03",
+          "profile": "urgent",
+          "delta": {
+            "net": 12463.333333333334,
+            "earned": 10323.666666666666,
+            "vehicle": -3079,
+            "labor": -1058.3333333333333,
+            "fee": 3497.6666666666665,
+            "penalty": -2250,
+            "disruption": 750,
+            "completed": 4,
+            "low_completed": 2,
+            "internal": 1.6666666666666667,
+            "external": 2.3333333333333335,
+            "canceled": 2,
+            "rejected": -6,
+            "changes": 10,
+            "mm": -73325112.66666667,
+            "paid_ms": -1584275
+          }
+        },
+        {
+          "day": "econ-sealed-04",
+          "profile": "dense",
+          "delta": {
+            "net": 5395.333333333333,
+            "earned": 2298.3333333333335,
+            "vehicle": -3692.6666666666665,
+            "labor": -707,
+            "fee": 194.33333333333334,
+            "penalty": 0,
+            "disruption": 1108.3333333333333,
+            "completed": 1.6666666666666667,
+            "low_completed": 0.6666666666666666,
+            "internal": 1.3333333333333333,
+            "external": 0.3333333333333333,
+            "canceled": -0.6666666666666666,
+            "rejected": -1,
+            "changes": 6.333333333333333,
+            "mm": -65966827.666666664,
+            "paid_ms": -652398
+          }
+        },
+        {
+          "day": "econ-sealed-05",
+          "profile": "dense",
+          "delta": {
+            "net": 3917.3333333333335,
+            "earned": 3091,
+            "vehicle": -4021.3333333333335,
+            "labor": -392.6666666666667,
+            "fee": 1996,
+            "penalty": -450,
+            "disruption": 2041.6666666666667,
+            "completed": 4,
+            "low_completed": 4,
+            "internal": 2.3333333333333335,
+            "external": 1.6666666666666667,
+            "canceled": -1.6666666666666667,
+            "rejected": -2.3333333333333335,
+            "changes": 11.666666666666666,
+            "mm": -54339447.666666664,
+            "paid_ms": -588782.3333333334
+          }
+        },
+        {
+          "day": "econ-sealed-06",
+          "profile": "dense",
+          "delta": {
+            "net": 9471,
+            "earned": 3500.6666666666665,
+            "vehicle": -2733.3333333333335,
+            "labor": -2089,
+            "fee": 102,
+            "penalty": -1800,
+            "disruption": 550,
+            "completed": 3.6666666666666665,
+            "low_completed": 2.6666666666666665,
+            "internal": 3.6666666666666665,
+            "external": 0,
+            "canceled": -1.6666666666666667,
+            "rejected": -2,
+            "changes": 2,
+            "mm": -65088557,
+            "paid_ms": -1927321
+          }
+        },
+        {
+          "day": "econ-sealed-07",
+          "profile": "dense",
+          "delta": {
+            "net": 10261.333333333334,
+            "earned": 3987.6666666666665,
+            "vehicle": -4183.333333333333,
+            "labor": -534,
+            "fee": -2706.3333333333335,
+            "penalty": -450,
+            "disruption": 1600,
+            "completed": 4,
+            "low_completed": 2.6666666666666665,
+            "internal": 5.666666666666667,
+            "external": -1.6666666666666667,
+            "canceled": -0.6666666666666666,
+            "rejected": -3.3333333333333335,
+            "changes": 21.333333333333332,
+            "mm": -74701962.66666667,
+            "paid_ms": -610144
+          }
+        },
+        {
+          "day": "econ-sealed-08",
+          "profile": "expensive",
+          "delta": {
+            "net": 20764.333333333332,
+            "earned": 15935,
+            "vehicle": -1600,
+            "labor": 675.6666666666666,
+            "fee": -2480,
+            "penalty": -2450,
+            "disruption": 1025,
+            "completed": 10.666666666666666,
+            "low_completed": 3,
+            "internal": 11.666666666666666,
+            "external": -1,
+            "canceled": 1.3333333333333333,
+            "rejected": -12,
+            "changes": 13.666666666666666,
+            "mm": -17026236.333333332,
+            "paid_ms": 1015308.3333333334
+          }
+        },
+        {
+          "day": "econ-sealed-09",
+          "profile": "expensive",
+          "delta": {
+            "net": 10183.333333333334,
+            "earned": 7112.666666666667,
+            "vehicle": -2583.6666666666665,
+            "labor": -795.3333333333334,
+            "fee": 0,
+            "penalty": -1800,
+            "disruption": 2108.3333333333335,
+            "completed": 4.333333333333333,
+            "low_completed": 0.3333333333333333,
+            "internal": 4.333333333333333,
+            "external": 0,
+            "canceled": 1,
+            "rejected": -5.333333333333333,
+            "changes": 7.666666666666667,
+            "mm": -34922296,
+            "paid_ms": -910975.6666666666
+          }
+        },
+        {
+          "day": "econ-sealed-10",
+          "profile": "expensive",
+          "delta": {
+            "net": 5098.666666666667,
+            "earned": 4381,
+            "vehicle": -2322.3333333333335,
+            "labor": -802,
+            "fee": -468.3333333333333,
+            "penalty": -1500,
+            "disruption": 4375,
+            "completed": 3.6666666666666665,
+            "low_completed": 3,
+            "internal": 4,
+            "external": -0.3333333333333333,
+            "canceled": 0.6666666666666666,
+            "rejected": -4.333333333333333,
+            "changes": 25,
+            "mm": -24706371.666666668,
+            "paid_ms": -739439
+          }
+        },
+        {
+          "day": "econ-sealed-11",
+          "profile": "expensive",
+          "delta": {
+            "net": 4369.333333333333,
+            "earned": 1687.6666666666667,
+            "vehicle": -5836.333333333333,
+            "labor": 38,
+            "fee": 0,
+            "penalty": -150,
+            "disruption": 3266.6666666666665,
+            "completed": 2.3333333333333335,
+            "low_completed": 3,
+            "internal": 2.3333333333333335,
+            "external": 0,
+            "canceled": 1.6666666666666667,
+            "rejected": -4,
+            "changes": 18.666666666666668,
+            "mm": -78874823.66666667,
+            "paid_ms": 34330.666666666664
+          }
+        },
+        {
+          "day": "econ-sealed-12",
+          "profile": "urgent",
+          "delta": {
+            "net": 20597,
+            "earned": 17363,
+            "vehicle": -4234,
+            "labor": -265,
+            "fee": 1765,
+            "penalty": -1050,
+            "disruption": 550,
+            "completed": 5,
+            "low_completed": 0,
+            "internal": 3,
+            "external": 2,
+            "canceled": -2,
+            "rejected": -3,
+            "changes": 2,
+            "mm": -57200848.666666664,
+            "paid_ms": -244489
+          }
+        },
+        {
+          "day": "econ-sealed-13",
+          "profile": "urgent",
+          "delta": {
+            "net": 24137.666666666668,
+            "earned": 18537,
+            "vehicle": -603.3333333333334,
+            "labor": 278.3333333333333,
+            "fee": -4942.333333333333,
+            "penalty": -1500,
+            "disruption": 1166.6666666666667,
+            "completed": 3.3333333333333335,
+            "low_completed": -1.6666666666666667,
+            "internal": 7,
+            "external": -3.6666666666666665,
+            "canceled": -0.3333333333333333,
+            "rejected": -3,
+            "changes": 6.666666666666667,
+            "mm": -14351606,
+            "paid_ms": 257123.66666666666
+          }
+        },
+        {
+          "day": "econ-sealed-14",
+          "profile": "urgent",
+          "delta": {
+            "net": 23753.333333333332,
+            "earned": 21127.333333333332,
+            "vehicle": -5666.333333333333,
+            "labor": 145,
+            "fee": 2395.3333333333335,
+            "penalty": -250,
+            "disruption": 750,
+            "completed": 5,
+            "low_completed": -0.3333333333333333,
+            "internal": 2.6666666666666665,
+            "external": 2.3333333333333335,
+            "canceled": -0.3333333333333333,
+            "rejected": -4.666666666666667,
+            "changes": 10,
+            "mm": -76554331.66666667,
+            "paid_ms": 133905.66666666666
+          }
+        },
+        {
+          "day": "econ-sealed-15",
+          "profile": "urgent",
+          "delta": {
+            "net": 20530.666666666668,
+            "earned": 19276,
+            "vehicle": -2011,
+            "labor": 235,
+            "fee": 763,
+            "penalty": -2050,
+            "disruption": 1808.3333333333333,
+            "completed": 4.333333333333333,
+            "low_completed": -1,
+            "internal": 4,
+            "external": 0.3333333333333333,
+            "canceled": 1.3333333333333333,
+            "rejected": -5.666666666666667,
+            "changes": 10.333333333333334,
+            "mm": -27189264.666666668,
+            "paid_ms": 352028
+          }
+        },
+        {
+          "day": "econ-sealed-16",
+          "profile": "dense",
+          "delta": {
+            "net": 5539.666666666667,
+            "earned": 4282,
+            "vehicle": 25.666666666666668,
+            "labor": 2473.6666666666665,
+            "fee": -3407,
+            "penalty": -900,
+            "disruption": 550,
+            "completed": 5,
+            "low_completed": 5,
+            "internal": 8,
+            "external": -3,
+            "canceled": -2,
+            "rejected": -3,
+            "changes": 2,
+            "mm": 640806,
+            "paid_ms": 2825846.3333333335
+          }
+        },
+        {
+          "day": "econ-sealed-17",
+          "profile": "dense",
+          "delta": {
+            "net": 993.3333333333334,
+            "earned": 1477.3333333333333,
+            "vehicle": -2113,
+            "labor": 37.333333333333336,
+            "fee": 976.3333333333334,
+            "penalty": -750,
+            "disruption": 2333.3333333333335,
+            "completed": -0.3333333333333333,
+            "low_completed": -1,
+            "internal": -1.3333333333333333,
+            "external": 1,
+            "canceled": 3,
+            "rejected": -2.6666666666666665,
+            "changes": 13.333333333333334,
+            "mm": -28537218.333333332,
+            "paid_ms": 41342.666666666664
+          }
+        },
+        {
+          "day": "econ-sealed-18",
+          "profile": "dense",
+          "delta": {
+            "net": 6439,
+            "earned": 6651.666666666667,
+            "vehicle": 602.6666666666666,
+            "labor": 1945,
+            "fee": -1710,
+            "penalty": -1800,
+            "disruption": 1175,
+            "completed": 7.333333333333333,
+            "low_completed": 6.333333333333333,
+            "internal": 8.333333333333334,
+            "external": -1,
+            "canceled": 0.6666666666666666,
+            "rejected": -8,
+            "changes": 15.666666666666666,
+            "mm": 8156301.333333333,
+            "paid_ms": 1795921.3333333333
+          }
+        },
+        {
+          "day": "econ-sealed-19",
+          "profile": "dense",
+          "delta": {
+            "net": 7192,
+            "earned": 4099,
+            "vehicle": -2161,
+            "labor": -332,
+            "fee": -75,
+            "penalty": -1050,
+            "disruption": 525,
+            "completed": 4,
+            "low_completed": 3,
+            "internal": 3,
+            "external": 1,
+            "canceled": -2,
+            "rejected": -2,
+            "changes": 7,
+            "mm": -51468174,
+            "paid_ms": -498955.3333333333
+          }
+        },
+        {
+          "day": "econ-sealed-20",
+          "profile": "expensive",
+          "delta": {
+            "net": 7968,
+            "earned": 3281,
+            "vehicle": -5276.333333333333,
+            "labor": 856,
+            "fee": 0,
+            "penalty": -450,
+            "disruption": 183.33333333333334,
+            "completed": 1,
+            "low_completed": -1,
+            "internal": 1,
+            "external": 0,
+            "canceled": 0,
+            "rejected": -1,
+            "changes": 0.6666666666666666,
+            "mm": -71307158,
+            "paid_ms": 790089
+          }
+        },
+        {
+          "day": "econ-sealed-21",
+          "profile": "expensive",
+          "delta": {
+            "net": 12351.333333333334,
+            "earned": 13154.333333333334,
+            "vehicle": -1807.6666666666667,
+            "labor": 1018.3333333333334,
+            "fee": -2441,
+            "penalty": -1650,
+            "disruption": 5683.333333333333,
+            "completed": 7.333333333333333,
+            "low_completed": 1,
+            "internal": 8.333333333333334,
+            "external": -1,
+            "canceled": 1,
+            "rejected": -8.333333333333334,
+            "changes": 20.666666666666668,
+            "mm": -24409101.333333332,
+            "paid_ms": 1163149
+          }
+        },
+        {
+          "day": "econ-sealed-22",
+          "profile": "expensive",
+          "delta": {
+            "net": 5673,
+            "earned": -839,
+            "vehicle": -1816,
+            "labor": -1695,
+            "fee": -3001,
+            "penalty": 0,
+            "disruption": 0,
+            "completed": -1,
+            "low_completed": -1,
+            "internal": 0,
+            "external": -1,
+            "canceled": 1,
+            "rejected": 0,
+            "changes": 0,
+            "mm": -43273083.666666664,
+            "paid_ms": -2542336
+          }
+        },
+        {
+          "day": "econ-sealed-23",
+          "profile": "expensive",
+          "delta": {
+            "net": 9738,
+            "earned": 10068,
+            "vehicle": -173.33333333333334,
+            "labor": 161.66666666666666,
+            "fee": 0,
+            "penalty": -1400,
+            "disruption": 1741.6666666666667,
+            "completed": 4.333333333333333,
+            "low_completed": 0.3333333333333333,
+            "internal": 4.333333333333333,
+            "external": 0,
+            "canceled": 0,
+            "rejected": -4.333333333333333,
+            "changes": 6.333333333333333,
+            "mm": -3093271.6666666665,
+            "paid_ms": 243498.66666666666
+          }
+        }
+      ],
+      "profiles": {
+        "urgent": {
+          "lift": {
+            "usd": 188.92416666666668,
+            "ci95": [
+              156.16166666666666,
+              219.69958333333332
+            ]
+          },
+          "win_tie_loss": [
+            8,
+            0,
+            0
+          ],
+          "service_delta": 4.333333333333333,
+          "sensitivity": {
+            "vehicle": [
+              183.39808333333332,
+              194.45025
+            ],
+            "labor": [
+              188.74016666666668,
+              189.10816666666665
+            ],
+            "fee": [
+              187.24283333333332,
+              190.6055
+            ],
+            "penalty": [
+              187.17416666666668,
+              190.67416666666668
+            ],
+            "disruption": [
+              190.86791666666667,
+              186.98041666666666
+            ],
+            "earned": [
+              158.337,
+              219.51133333333334
+            ]
+          },
+          "days": [
+            {
+              "day": "econ-sealed-00",
+              "profile": "urgent",
+              "delta": {
+                "net": 11787,
+                "earned": 9300.333333333334,
+                "vehicle": -659.3333333333334,
+                "labor": 1071.6666666666667,
+                "fee": -3999,
+                "penalty": 0,
+                "disruption": 1100,
+                "completed": 4.333333333333333,
+                "low_completed": 3,
+                "internal": 8.333333333333334,
+                "external": -4,
+                "canceled": -0.3333333333333333,
+                "rejected": -4,
+                "changes": 4,
+                "mm": -11772971.666666666,
+                "paid_ms": 988629.6666666666
+              }
+            },
+            {
+              "day": "econ-sealed-01",
+              "profile": "urgent",
+              "delta": {
+                "net": 22474.333333333332,
+                "earned": 15344.333333333334,
+                "vehicle": -4632,
+                "labor": -1504.6666666666667,
+                "fee": -3593.3333333333335,
+                "penalty": 950,
+                "disruption": 1650,
+                "completed": 4,
+                "low_completed": 1.6666666666666667,
+                "internal": 7.333333333333333,
+                "external": -3.3333333333333335,
+                "canceled": 0.3333333333333333,
+                "rejected": -4.333333333333333,
+                "changes": 22,
+                "mm": -62589448.666666664,
+                "paid_ms": -1719828.6666666667
+              }
+            },
+            {
+              "day": "econ-sealed-02",
+              "profile": "urgent",
+              "delta": {
+                "net": 15396,
+                "earned": 11077,
+                "vehicle": -1219.3333333333333,
+                "labor": 362,
+                "fee": -2611.6666666666665,
+                "penalty": -850,
+                "disruption": 0,
+                "completed": 4.666666666666667,
+                "low_completed": 2.6666666666666665,
+                "internal": 6.666666666666667,
+                "external": -2,
+                "canceled": -1,
+                "rejected": -3.6666666666666665,
+                "changes": 0,
+                "mm": -12975079,
+                "paid_ms": 543117
+              }
+            },
+            {
+              "day": "econ-sealed-03",
+              "profile": "urgent",
+              "delta": {
+                "net": 12463.333333333334,
+                "earned": 10323.666666666666,
+                "vehicle": -3079,
+                "labor": -1058.3333333333333,
+                "fee": 3497.6666666666665,
+                "penalty": -2250,
+                "disruption": 750,
+                "completed": 4,
+                "low_completed": 2,
+                "internal": 1.6666666666666667,
+                "external": 2.3333333333333335,
+                "canceled": 2,
+                "rejected": -6,
+                "changes": 10,
+                "mm": -73325112.66666667,
+                "paid_ms": -1584275
+              }
+            },
+            {
+              "day": "econ-sealed-12",
+              "profile": "urgent",
+              "delta": {
+                "net": 20597,
+                "earned": 17363,
+                "vehicle": -4234,
+                "labor": -265,
+                "fee": 1765,
+                "penalty": -1050,
+                "disruption": 550,
+                "completed": 5,
+                "low_completed": 0,
+                "internal": 3,
+                "external": 2,
+                "canceled": -2,
+                "rejected": -3,
+                "changes": 2,
+                "mm": -57200848.666666664,
+                "paid_ms": -244489
+              }
+            },
+            {
+              "day": "econ-sealed-13",
+              "profile": "urgent",
+              "delta": {
+                "net": 24137.666666666668,
+                "earned": 18537,
+                "vehicle": -603.3333333333334,
+                "labor": 278.3333333333333,
+                "fee": -4942.333333333333,
+                "penalty": -1500,
+                "disruption": 1166.6666666666667,
+                "completed": 3.3333333333333335,
+                "low_completed": -1.6666666666666667,
+                "internal": 7,
+                "external": -3.6666666666666665,
+                "canceled": -0.3333333333333333,
+                "rejected": -3,
+                "changes": 6.666666666666667,
+                "mm": -14351606,
+                "paid_ms": 257123.66666666666
+              }
+            },
+            {
+              "day": "econ-sealed-14",
+              "profile": "urgent",
+              "delta": {
+                "net": 23753.333333333332,
+                "earned": 21127.333333333332,
+                "vehicle": -5666.333333333333,
+                "labor": 145,
+                "fee": 2395.3333333333335,
+                "penalty": -250,
+                "disruption": 750,
+                "completed": 5,
+                "low_completed": -0.3333333333333333,
+                "internal": 2.6666666666666665,
+                "external": 2.3333333333333335,
+                "canceled": -0.3333333333333333,
+                "rejected": -4.666666666666667,
+                "changes": 10,
+                "mm": -76554331.66666667,
+                "paid_ms": 133905.66666666666
+              }
+            },
+            {
+              "day": "econ-sealed-15",
+              "profile": "urgent",
+              "delta": {
+                "net": 20530.666666666668,
+                "earned": 19276,
+                "vehicle": -2011,
+                "labor": 235,
+                "fee": 763,
+                "penalty": -2050,
+                "disruption": 1808.3333333333333,
+                "completed": 4.333333333333333,
+                "low_completed": -1,
+                "internal": 4,
+                "external": 0.3333333333333333,
+                "canceled": 1.3333333333333333,
+                "rejected": -5.666666666666667,
+                "changes": 10.333333333333334,
+                "mm": -27189264.666666668,
+                "paid_ms": 352028
+              }
+            }
+          ]
+        },
+        "dense": {
+          "lift": {
+            "usd": 61.511250000000004,
+            "ci95": [
+              41.9975,
+              80.03833333333334
+            ]
+          },
+          "win_tie_loss": [
+            8,
+            0,
+            0
+          ],
+          "service_delta": 3.6666666666666665,
+          "sensitivity": {
+            "vehicle": [
+              56.94216666666667,
+              66.08033333333333
+            ],
+            "labor": [
+              61.611583333333336,
+              61.410916666666665
+            ],
+            "fee": [
+              60.353833333333334,
+              62.66866666666667
+            ],
+            "penalty": [
+              59.71125,
+              63.31125
+            ],
+            "disruption": [
+              63.982083333333335,
+              59.040416666666665
+            ],
+            "earned": [
+              54.16433333333333,
+              68.85816666666666
+            ]
+          },
+          "days": [
+            {
+              "day": "econ-sealed-04",
+              "profile": "dense",
+              "delta": {
+                "net": 5395.333333333333,
+                "earned": 2298.3333333333335,
+                "vehicle": -3692.6666666666665,
+                "labor": -707,
+                "fee": 194.33333333333334,
+                "penalty": 0,
+                "disruption": 1108.3333333333333,
+                "completed": 1.6666666666666667,
+                "low_completed": 0.6666666666666666,
+                "internal": 1.3333333333333333,
+                "external": 0.3333333333333333,
+                "canceled": -0.6666666666666666,
+                "rejected": -1,
+                "changes": 6.333333333333333,
+                "mm": -65966827.666666664,
+                "paid_ms": -652398
+              }
+            },
+            {
+              "day": "econ-sealed-05",
+              "profile": "dense",
+              "delta": {
+                "net": 3917.3333333333335,
+                "earned": 3091,
+                "vehicle": -4021.3333333333335,
+                "labor": -392.6666666666667,
+                "fee": 1996,
+                "penalty": -450,
+                "disruption": 2041.6666666666667,
+                "completed": 4,
+                "low_completed": 4,
+                "internal": 2.3333333333333335,
+                "external": 1.6666666666666667,
+                "canceled": -1.6666666666666667,
+                "rejected": -2.3333333333333335,
+                "changes": 11.666666666666666,
+                "mm": -54339447.666666664,
+                "paid_ms": -588782.3333333334
+              }
+            },
+            {
+              "day": "econ-sealed-06",
+              "profile": "dense",
+              "delta": {
+                "net": 9471,
+                "earned": 3500.6666666666665,
+                "vehicle": -2733.3333333333335,
+                "labor": -2089,
+                "fee": 102,
+                "penalty": -1800,
+                "disruption": 550,
+                "completed": 3.6666666666666665,
+                "low_completed": 2.6666666666666665,
+                "internal": 3.6666666666666665,
+                "external": 0,
+                "canceled": -1.6666666666666667,
+                "rejected": -2,
+                "changes": 2,
+                "mm": -65088557,
+                "paid_ms": -1927321
+              }
+            },
+            {
+              "day": "econ-sealed-07",
+              "profile": "dense",
+              "delta": {
+                "net": 10261.333333333334,
+                "earned": 3987.6666666666665,
+                "vehicle": -4183.333333333333,
+                "labor": -534,
+                "fee": -2706.3333333333335,
+                "penalty": -450,
+                "disruption": 1600,
+                "completed": 4,
+                "low_completed": 2.6666666666666665,
+                "internal": 5.666666666666667,
+                "external": -1.6666666666666667,
+                "canceled": -0.6666666666666666,
+                "rejected": -3.3333333333333335,
+                "changes": 21.333333333333332,
+                "mm": -74701962.66666667,
+                "paid_ms": -610144
+              }
+            },
+            {
+              "day": "econ-sealed-16",
+              "profile": "dense",
+              "delta": {
+                "net": 5539.666666666667,
+                "earned": 4282,
+                "vehicle": 25.666666666666668,
+                "labor": 2473.6666666666665,
+                "fee": -3407,
+                "penalty": -900,
+                "disruption": 550,
+                "completed": 5,
+                "low_completed": 5,
+                "internal": 8,
+                "external": -3,
+                "canceled": -2,
+                "rejected": -3,
+                "changes": 2,
+                "mm": 640806,
+                "paid_ms": 2825846.3333333335
+              }
+            },
+            {
+              "day": "econ-sealed-17",
+              "profile": "dense",
+              "delta": {
+                "net": 993.3333333333334,
+                "earned": 1477.3333333333333,
+                "vehicle": -2113,
+                "labor": 37.333333333333336,
+                "fee": 976.3333333333334,
+                "penalty": -750,
+                "disruption": 2333.3333333333335,
+                "completed": -0.3333333333333333,
+                "low_completed": -1,
+                "internal": -1.3333333333333333,
+                "external": 1,
+                "canceled": 3,
+                "rejected": -2.6666666666666665,
+                "changes": 13.333333333333334,
+                "mm": -28537218.333333332,
+                "paid_ms": 41342.666666666664
+              }
+            },
+            {
+              "day": "econ-sealed-18",
+              "profile": "dense",
+              "delta": {
+                "net": 6439,
+                "earned": 6651.666666666667,
+                "vehicle": 602.6666666666666,
+                "labor": 1945,
+                "fee": -1710,
+                "penalty": -1800,
+                "disruption": 1175,
+                "completed": 7.333333333333333,
+                "low_completed": 6.333333333333333,
+                "internal": 8.333333333333334,
+                "external": -1,
+                "canceled": 0.6666666666666666,
+                "rejected": -8,
+                "changes": 15.666666666666666,
+                "mm": 8156301.333333333,
+                "paid_ms": 1795921.3333333333
+              }
+            },
+            {
+              "day": "econ-sealed-19",
+              "profile": "dense",
+              "delta": {
+                "net": 7192,
+                "earned": 4099,
+                "vehicle": -2161,
+                "labor": -332,
+                "fee": -75,
+                "penalty": -1050,
+                "disruption": 525,
+                "completed": 4,
+                "low_completed": 3,
+                "internal": 3,
+                "external": 1,
+                "canceled": -2,
+                "rejected": -2,
+                "changes": 7,
+                "mm": -51468174,
+                "paid_ms": -498955.3333333333
+              }
+            }
+          ]
+        },
+        "expensive": {
+          "lift": {
+            "usd": 95.1825,
+            "ci95": [
+              65.30291666666668,
+              132.48916666666665
+            ]
+          },
+          "win_tie_loss": [
+            8,
+            0,
+            0
+          ],
+          "service_delta": 4.083333333333333,
+          "sensitivity": {
+            "vehicle": [
+              89.82858333333334,
+              100.53641666666667
+            ],
+            "labor": [
+              95.04683333333334,
+              95.31816666666667
+            ],
+            "fee": [
+              93.08491666666666,
+              97.28008333333334
+            ],
+            "penalty": [
+              92.8325,
+              97.5325
+            ],
+            "disruption": [
+              99.77833333333334,
+              90.58666666666667
+            ],
+            "earned": [
+              81.48733333333332,
+              108.87766666666667
+            ]
+          },
+          "days": [
+            {
+              "day": "econ-sealed-08",
+              "profile": "expensive",
+              "delta": {
+                "net": 20764.333333333332,
+                "earned": 15935,
+                "vehicle": -1600,
+                "labor": 675.6666666666666,
+                "fee": -2480,
+                "penalty": -2450,
+                "disruption": 1025,
+                "completed": 10.666666666666666,
+                "low_completed": 3,
+                "internal": 11.666666666666666,
+                "external": -1,
+                "canceled": 1.3333333333333333,
+                "rejected": -12,
+                "changes": 13.666666666666666,
+                "mm": -17026236.333333332,
+                "paid_ms": 1015308.3333333334
+              }
+            },
+            {
+              "day": "econ-sealed-09",
+              "profile": "expensive",
+              "delta": {
+                "net": 10183.333333333334,
+                "earned": 7112.666666666667,
+                "vehicle": -2583.6666666666665,
+                "labor": -795.3333333333334,
+                "fee": 0,
+                "penalty": -1800,
+                "disruption": 2108.3333333333335,
+                "completed": 4.333333333333333,
+                "low_completed": 0.3333333333333333,
+                "internal": 4.333333333333333,
+                "external": 0,
+                "canceled": 1,
+                "rejected": -5.333333333333333,
+                "changes": 7.666666666666667,
+                "mm": -34922296,
+                "paid_ms": -910975.6666666666
+              }
+            },
+            {
+              "day": "econ-sealed-10",
+              "profile": "expensive",
+              "delta": {
+                "net": 5098.666666666667,
+                "earned": 4381,
+                "vehicle": -2322.3333333333335,
+                "labor": -802,
+                "fee": -468.3333333333333,
+                "penalty": -1500,
+                "disruption": 4375,
+                "completed": 3.6666666666666665,
+                "low_completed": 3,
+                "internal": 4,
+                "external": -0.3333333333333333,
+                "canceled": 0.6666666666666666,
+                "rejected": -4.333333333333333,
+                "changes": 25,
+                "mm": -24706371.666666668,
+                "paid_ms": -739439
+              }
+            },
+            {
+              "day": "econ-sealed-11",
+              "profile": "expensive",
+              "delta": {
+                "net": 4369.333333333333,
+                "earned": 1687.6666666666667,
+                "vehicle": -5836.333333333333,
+                "labor": 38,
+                "fee": 0,
+                "penalty": -150,
+                "disruption": 3266.6666666666665,
+                "completed": 2.3333333333333335,
+                "low_completed": 3,
+                "internal": 2.3333333333333335,
+                "external": 0,
+                "canceled": 1.6666666666666667,
+                "rejected": -4,
+                "changes": 18.666666666666668,
+                "mm": -78874823.66666667,
+                "paid_ms": 34330.666666666664
+              }
+            },
+            {
+              "day": "econ-sealed-20",
+              "profile": "expensive",
+              "delta": {
+                "net": 7968,
+                "earned": 3281,
+                "vehicle": -5276.333333333333,
+                "labor": 856,
+                "fee": 0,
+                "penalty": -450,
+                "disruption": 183.33333333333334,
+                "completed": 1,
+                "low_completed": -1,
+                "internal": 1,
+                "external": 0,
+                "canceled": 0,
+                "rejected": -1,
+                "changes": 0.6666666666666666,
+                "mm": -71307158,
+                "paid_ms": 790089
+              }
+            },
+            {
+              "day": "econ-sealed-21",
+              "profile": "expensive",
+              "delta": {
+                "net": 12351.333333333334,
+                "earned": 13154.333333333334,
+                "vehicle": -1807.6666666666667,
+                "labor": 1018.3333333333334,
+                "fee": -2441,
+                "penalty": -1650,
+                "disruption": 5683.333333333333,
+                "completed": 7.333333333333333,
+                "low_completed": 1,
+                "internal": 8.333333333333334,
+                "external": -1,
+                "canceled": 1,
+                "rejected": -8.333333333333334,
+                "changes": 20.666666666666668,
+                "mm": -24409101.333333332,
+                "paid_ms": 1163149
+              }
+            },
+            {
+              "day": "econ-sealed-22",
+              "profile": "expensive",
+              "delta": {
+                "net": 5673,
+                "earned": -839,
+                "vehicle": -1816,
+                "labor": -1695,
+                "fee": -3001,
+                "penalty": 0,
+                "disruption": 0,
+                "completed": -1,
+                "low_completed": -1,
+                "internal": 0,
+                "external": -1,
+                "canceled": 1,
+                "rejected": 0,
+                "changes": 0,
+                "mm": -43273083.666666664,
+                "paid_ms": -2542336
+              }
+            },
+            {
+              "day": "econ-sealed-23",
+              "profile": "expensive",
+              "delta": {
+                "net": 9738,
+                "earned": 10068,
+                "vehicle": -173.33333333333334,
+                "labor": 161.66666666666666,
+                "fee": 0,
+                "penalty": -1400,
+                "disruption": 1741.6666666666667,
+                "completed": 4.333333333333333,
+                "low_completed": 0.3333333333333333,
+                "internal": 4.333333333333333,
+                "external": 0,
+                "canceled": 0,
+                "rejected": -4.333333333333333,
+                "changes": 6.333333333333333,
+                "mm": -3093271.6666666665,
+                "paid_ms": 243498.66666666666
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "service_flags": [
+    "dense_service 0.8545 < 0.8553",
+    "low_service 0.8164 < 0.8464"
+  ]
+}
