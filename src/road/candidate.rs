@@ -146,6 +146,19 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
             if let Some(t)=winner{plan=t;}
         }
     }}
+    // Protect scarce outbound access when the fastest depot approach is
+    // much shorter than the required return leg.
+    for &v in &m.state.new {
+        if jobs.contains(&v) || m.d[v][0]>=m.d[0][v] {continue;}
+        for &u in &jobs.clone(){
+            let mut tmp=plan.clone();
+            for t in &mut tmp {for k in (1..t.len()).rev(){t[k].retain(|&x|x!=u);if t[k].is_empty(){t.remove(k);}}}
+            if let Some(slot)=m.slots(&mut tmp,v).first(){
+                slot.put(&mut tmp,v);
+                if price(m,&tmp)+EPS<price(m,&plan){plan=tmp;let idx=jobs.iter().position(|&w|w==u).unwrap();jobs[idx]=v;break;}
+            }
+        }
+    }
     // Hold ready trucks for a future full load when today's optional trip
     // is just one remote stop. Never release a previously promised order.
     if m.state.close-m.state.now>90. {
