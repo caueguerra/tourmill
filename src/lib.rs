@@ -247,8 +247,10 @@ fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng)->bo
     for r in routes.iter_mut(){r.retain(|&v|!gone[v]);}
     routes.retain(|r|!r.is_empty());
     let mut loads:Vec<_>=routes.iter().map(|r|load(r,p)).collect();
+    let heavy=rng.pick(4)==0;
+    if heavy {ids.sort_unstable_by_key(|&v|p.demand[v]);}
     while !ids.is_empty(){
-        let k=rng.pick(ids.len()); let v=ids.swap_remove(k);
+        let k=if heavy {ids.len()-1}else{rng.pick(ids.len())}; let v=ids.swap_remove(k);
         let mut best=(2*d[0][v],routes.len(),0);
         for (i,r) in routes.iter().enumerate(){
             if loads[i]+p.demand[v]>p.capacity {continue;}
