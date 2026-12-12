@@ -1,0 +1,4 @@
+- Capacity-feasible relocate, swap, 2-opt*, Or-opt and SWAP*; validate deltas independently.
+- Skip unchanged pairs; candidate lists with unrestricted fallback.
+- Regret repair, adaptive ruin, non-greedy acceptance, restart diversity.
+- Consider split DP / population crossover on plateau. Separate PyVRP context only if comparable.

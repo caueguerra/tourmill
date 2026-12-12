@@ -1,0 +1,45 @@
+//! Parsed data only: no instance metadata enters the solver.
+use std::io::{self, Read, Write};
+use std::time::{Duration, Instant};
+use tourmill::{Budget, Problem};
+
+fn main() {
+    let mut args = std::env::args().skip(1);
+    let seed = args.next().unwrap().parse().unwrap();
+    let mode = args.next().unwrap();
+    let value = args.next().unwrap().parse().unwrap();
+    let budget = match mode.as_str() {
+        "--ms" => Budget::Wall(Duration::from_millis(value)),
+        "--moves" => Budget::Moves(value),
+        _ => panic!("usage: tourmill SEED --ms N | --moves N < sanitized-input"),
+    };
+    let mut input = String::new();
+    io::stdin().read_to_string(&mut input).unwrap();
+    let mut tokens = input.split_whitespace().map(|x| x.parse::<i32>().unwrap());
+    let capacity = tokens.next().unwrap();
+    let mut xy = vec![];
+    let mut demand = vec![];
+    while let Some(x) = tokens.next() {
+        xy.push((x, tokens.next().unwrap()));
+        demand.push(tokens.next().unwrap());
+    }
+    let problem = Problem {
+        capacity,
+        xy,
+        demand,
+    };
+    println!("READY");
+    io::stdout().flush().unwrap();
+    let start = Instant::now();
+    let (routes, moves) = tourmill::solve(&problem, seed, budget);
+    let elapsed = start.elapsed().as_nanos();
+    println!("{elapsed} {moves}");
+    for route in routes {
+        print!("0");
+        for i in route {
+            print!(" {i}");
+        }
+        println!(" 0");
+    }
+    println!("END");
+}
