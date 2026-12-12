@@ -22,16 +22,19 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
     if a.len()>jobs.len() || (a.len()==jobs.len() && price(m,&alt)+EPS<price(m,&plan)){plan=alt.clone();jobs=a;}
     let mut required=vec![false;m.d.len()];
     for &v in m.state.plan.iter().flatten().flatten(){required[v]=true;}
-    if parent.len()<=10 {
-        for mask in 1..(1usize<<parent.len())-1 {
+    let differing:Vec<_>=(0..parent.len()).filter(|&i|parent[i]!=alt[i]).collect();
+    if differing.len()<=10 && !differing.is_empty() {
+        for subset in 1..(1usize<<differing.len())-1 {
+            let mut use_alt=vec![false;parent.len()];
+            for (k,&i) in differing.iter().enumerate(){use_alt[i]=subset>>k&1!=0;}
             if m.done(){break;}
             let mut seen=vec![false;m.d.len()];let mut fresh=vec![];let mut valid=true;
-            for i in 0..parent.len(){let t=if mask>>i&1==0 {&parent[i]}else{&alt[i]};
+            for i in 0..parent.len(){let t=if !use_alt[i] {&parent[i]}else{&alt[i]};
                 for &v in t.iter().flatten(){if seen[v]{valid=false;break;}seen[v]=true;if !required[v]{fresh.push(v);}}
                 if !valid{break;}
             }
             if !valid || fresh.len()<jobs.len() || required.iter().zip(seen).any(|(&a,b)|a&&!b){continue;}
-            let t:Plan=(0..parent.len()).map(|i|if mask>>i&1==0{parent[i].clone()}else{alt[i].clone()}).collect();
+            let t:Plan=(0..parent.len()).map(|i|if !use_alt[i]{parent[i].clone()}else{alt[i].clone()}).collect();
             if fresh.len()>jobs.len() || price(m,&t)+EPS<price(m,&plan){plan=t;jobs=fresh;}
         }
     }
