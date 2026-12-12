@@ -321,6 +321,20 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
     }
     // Release small groups of unloaded requests near a new stop. Rebuild
     // mandatory freight first and never publish a partial reconstruction.
+    // Simulate a small distribution of future depot opportunities using
+    // only requests already observed. Value uncommitted return options.
+    let known:Vec<_>=m.state.jobs.iter().enumerate().filter(|(_,j)|j.release>0.).collect();
+    let value=|p:&Plan| {
+        let ends:Vec<_>=p.iter().enumerate().map(|(i,t)|m.route(i,t).unwrap().1).collect();
+        let mut reachable=0;
+        for &(idx,j) in known.iter().rev().take(16){
+            let horizon=j.due-j.release;
+            let when=m.state.now+30.;
+            let choices=ends.iter().filter(|&&end|end.max(when)+m.d[0][idx]<=when+horizon).count();
+            reachable+=choices.min(2);
+        }
+        reachable as f64
+    };
     for _ in 0..96 {
         if m.done() || m.state.new.is_empty() {
             break;
@@ -383,7 +397,7 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
         let price = |p: &Plan| {
             let mut next:Vec<_>=p.iter().enumerate().map(|(i,t)|m.route(i,t).unwrap().1).collect();
             next.sort_by(f64::total_cmp);
-            cost(m,p)+2.*changes(m,p) as f64+2.*(next[0]-m.state.now)
+            cost(m,p)+2.*changes(m,p) as f64+2.*(next[0]-m.state.now)-value(p)
         };
         if jobs.len() > accepted.len()
             || (jobs.len() == accepted.len() && price(&trial) + EPS < price(&plan))
