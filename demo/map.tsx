@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent, ReactNode } from 'react'
 import {
   CirclePlus,
@@ -20,6 +20,11 @@ type View = XY & { scale: number }
 type Mode = 'select' | 'pan' | 'add'
 type Gesture = { id: number; pointer: number; start: XY; view: View; moved: boolean; route?: number }
 type Props = {
+  appointment?: {
+    stop?: number
+    pick: (id: number) => void
+    markers: (XY & { id: number; color: string })[]
+  }
   editing?: number
   setEditing: (id?: number) => void
   fitPoints: Point[]
@@ -90,7 +95,8 @@ function Playback({ paths, done }: { paths: { d: string; color: string }[]; done
 }
 
 export function RouteMap(p: Props) {
-  const { points, routes, selected, hover, stop, disabled } = p
+  const { points, routes, selected, hover, stop, disabled, appointment } = p
+  const grid = useId()
   const svg = useRef<SVGSVGElement>(null)
   const gesture = useRef<Gesture | null>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
@@ -115,7 +121,7 @@ export function RouteMap(p: Props) {
     const width = Math.max(...xs) - x,
       height = Math.max(...ys) - y
     const padX = matchMedia('(max-width:620px)').matches ? 24 : small ? 74 : 94,
-      padY = small ? 78 : 91
+      padY = appointment ? (small ? 64 : 59) : small ? 78 : 91
     const scale = Math.max(
       0.001,
       Math.min(12, (w - padX * 2) / Math.max(1, width), (h - padY * 2) / Math.max(1, height)),
@@ -152,8 +158,8 @@ export function RouteMap(p: Props) {
     }
   }, [])
   useLayoutEffect(() => {
-    fit(focus?.stops)
-  }, [w, h, selected, p.fitKey])
+    fit(appointment?.stop ? undefined : focus?.stops)
+  }, [w, h, selected, p.fitKey, appointment?.stop])
   useEffect(() => {
     setMode('select')
     setDrag(undefined)
@@ -208,7 +214,7 @@ export function RouteMap(p: Props) {
       dy = pos.y - g.start.y
     if (!g.moved && Math.hypot(dx, dy) < 3) return
     g.moved = true
-    if (g.id < 0) setView({ ...g.view, x: g.view.x + dx, y: g.view.y + dy })
+    if (g.id < 0 || appointment) setView({ ...g.view, x: g.view.x + dx, y: g.view.y + dy })
     else setDrag({ id: g.id, ...fromScreen(pos) })
   }
   function add(pos: XY) {
@@ -228,10 +234,15 @@ export function RouteMap(p: Props) {
     const pos = local(e)
     if (Math.hypot(pos.x - g.start.x, pos.y - g.start.y) > 3) g.moved = true
     if (g.moved) {
-      if (g.id >= 0) update(g.id, fromScreen(pos))
+      if (!appointment && g.id >= 0) update(g.id, fromScreen(pos))
       return
     }
     if (mode === 'pan') return
+    if (appointment) {
+      if (g.id > 0) appointment.pick(g.id)
+      else p.select(g.route)
+      return
+    }
     if (g.id >= 0) setEditing(g.id)
     else if (mode === 'add') add(pos)
     else {
@@ -255,6 +266,7 @@ export function RouteMap(p: Props) {
   })
   const active = drag ? undefined : (hover ?? selected)
   const dim = (id?: number) => active !== undefined && active !== id
+  const faded = appointment?.stop && hover === undefined
   const spacing = 50 * view.scale * 2 ** Math.ceil(Math.log2(32 / (50 * view.scale)))
   const nodeSize = (small ? 3.65 : 5.4) * (points.length > 190 ? 0.75 : 1)
   const edited = editing !== undefined && points[editing]
@@ -264,7 +276,11 @@ export function RouteMap(p: Props) {
       <svg
         ref={svg}
         className={`canvas ${mode}`}
-        aria-label="Route map. Arrow keys pan, plus or minus zoom, Home fits all. In add mode press Enter to add at center."
+        aria-label={
+          appointment
+            ? 'Route map. Select a delivery to edit its window. Arrow keys pan, plus or minus zoom, Home fits all.'
+            : 'Route map. Arrow keys pan, plus or minus zoom, Home fits all. In add mode press Enter to add at center.'
+        }
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
@@ -301,7 +317,7 @@ export function RouteMap(p: Props) {
       >
         <defs>
           <pattern
-            id="grid"
+            id={grid}
             width={spacing}
             height={spacing}
             patternUnits="userSpaceOnUse"
@@ -312,12 +328,12 @@ export function RouteMap(p: Props) {
             <circle r="1.7" fill="#c3c8be" />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#grid)" />
+        <rect width="100%" height="100%" fill={`url(#${grid})`} />
         <g className="plans" strokeLinejoin="round" strokeLinecap="round" fill="none">
           {paths
             .sort((a, b) => Number(dim(b.id)) - Number(dim(a.id)))
             .map(({ id, color, d, list }) => (
-              <g key={id} opacity={dim(id) ? 0.13 : 1} data-route={id}>
+              <g key={id} opacity={dim(id) ? (faded ? 0.59 : 0.13) : 1} data-route={id}>
                 <path d={d} stroke="#fffefa" strokeWidth={small ? 4.2 : 6.8} />
                 <path
                   d={d}
@@ -347,9 +363,9 @@ export function RouteMap(p: Props) {
           {screen.map(({ x, y }, i) => {
             if (!i) return null
             const route = colorByStop.get(i),
-              selectedNode = route && route.id === selected
+              selectedNode = route && route.id === selected && !appointment?.stop
             const color = route?.color ?? '#82918b',
-              hot = drag?.id === i || stop === i || i === editing
+              hot = drag?.id === i || stop === i || i === editing || appointment?.stop === i
             const r = selectedNode ? 10 : hot ? nodeSize + 2 : nodeSize
             return (
               <g
@@ -357,7 +373,7 @@ export function RouteMap(p: Props) {
                 data-stop={i}
                 data-route={route?.id}
                 transform={`translate(${x},${y})`}
-                opacity={dim(route?.id) && !hot ? 0.19 : 1}
+                opacity={dim(route?.id) && !hot ? (faded ? 0.76 : 0.19) : 1}
               >
                 <circle r={small ? 11 : 10} fill="transparent" />
                 {hot && <circle r={r + 5} stroke={color} strokeWidth={1.5} fill="white" />}
@@ -395,6 +411,40 @@ export function RouteMap(p: Props) {
               Depot
             </text>
           </g>
+          {appointment?.markers.map((m) => {
+            const q = toScreen(m)
+            return (
+              <g
+                key={m.id}
+                data-marker={m.id}
+                transform={`translate(${q.x} ${q.y})`}
+                pointerEvents="none"
+              >
+                <rect
+                  x="-9"
+                  y="-9"
+                  width="18"
+                  height="18"
+                  rx="5"
+                  stroke="white"
+                  strokeWidth="2"
+                  fill={m.color}
+                />
+                <circle r="3" fill="white" />
+              </g>
+            )
+          })}
+          {appointment?.stop && (
+            <g
+              pointerEvents="none"
+              transform={`translate(${Math.min(w - 30, Math.max(30, screen[appointment.stop].x))} ${screen[appointment.stop].y + (screen[appointment.stop].y < 98 && screen[appointment.stop].x < 300 ? 60 : 0)})`}
+            >
+              <rect x="-28" y="-41" width="56" height="22" rx="6" fill="#202927" />
+              <text y="-26" textAnchor="middle" fontSize="11" fill="white" fontWeight="600">
+                Stop {appointment.stop}
+              </text>
+            </g>
+          )}
           {p.playing && <Playback paths={paths} done={p.stopReplay} />}
         </g>
         {proposed && (
@@ -403,23 +453,25 @@ export function RouteMap(p: Props) {
       </svg>
       {p.children}
       <div className="tools floating">
-        {modes.map(([name, label, Icon]) => (
-          <button
-            key={name}
-            title={label}
-            aria-label={label}
-            aria-pressed={mode === name}
-            disabled={name === 'add' && points.length > 400}
-            onClick={() => {
-              setMode(name)
-              setEditing(undefined)
-              p.highlight()
-              svg.current?.focus()
-            }}
-          >
-            <Icon />
-          </button>
-        ))}
+        {modes
+          .filter(([name]) => !appointment || name !== 'add')
+          .map(([name, label, Icon]) => (
+            <button
+              key={name}
+              title={label}
+              aria-label={label}
+              aria-pressed={mode === name}
+              disabled={name === 'add' && points.length > 400}
+              onClick={() => {
+                setMode(name)
+                if (!appointment) setEditing(undefined)
+                p.highlight()
+                svg.current?.focus()
+              }}
+            >
+              <Icon />
+            </button>
+          ))}
         <hr />
         <button title="Undo" aria-label="Undo" disabled={!p.undo} onClick={p.undo}>
           <Undo2 />
@@ -500,7 +552,7 @@ export function RouteMap(p: Props) {
           </div>
         </form>
       )}
-      {!edited && !disabled && (mode === 'add' || drag || stop !== undefined) && (
+      {!appointment && !edited && !disabled && (mode === 'add' || drag || stop !== undefined) && (
         <div className="map-note floating">
           {drag
             ? `Move ${drag.id ? 'stop ' + drag.id : 'depot'} · release to solve`

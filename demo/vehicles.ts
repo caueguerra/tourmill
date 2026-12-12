@@ -1,4 +1,4 @@
-import type { Plan, Route, Result } from './solver.ts'
+import type { Route, Result } from './solver.ts'
 import type { Scenario } from './scenario.ts'
 
 const colors = [
@@ -20,7 +20,12 @@ export type Snapshot = { input: Scenario; result: Result; after: Vehicle[]; befo
 
 // Prefer the largest shared stop sets first. Index shifts after removal are
 // handled by matching the unchanged point objects in adjacent edits.
-function identify(plan: Plan, input: Scenario, previous?: Vehicle[], priorInput?: Scenario): Vehicle[] {
+export function identify<T extends Route>(
+  plan: { routes: T[] },
+  input: Pick<Scenario, 'points'>,
+  previous?: Vehicle[],
+  priorInput?: Pick<Scenario, 'points'>,
+): (T & Vehicle)[] {
   const owners = new Map<number, number>()
   const positions = new Map(input.points.map((p, i) => [p, i]))
   previous?.forEach((v) =>

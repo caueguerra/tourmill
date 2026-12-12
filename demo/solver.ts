@@ -1,3 +1,5 @@
+import { parseTimed, type Schedule } from './schedule.ts'
+import { noPlan, type TimedInput } from './windows.ts'
 import type { Scenario } from './scenario.ts'
 
 export type Route = { stops: number[]; load: number; distance: number }
@@ -68,17 +70,29 @@ export function parse(s: Scenario, text: string): Result {
   }
 }
 
-export const nativeSolve: Solver = async (input, signal) => {
+export async function solveTimed(input: TimedInput, signal: AbortSignal, prior?: Schedule) {
   const start = performance.now()
-  const response = await fetch('/solve', {
+  const text = await request('/solve/windows', input, signal)
+  const elapsed = performance.now() - start
+  return { ...parseTimed(input, text, prior), latency: elapsed }
+}
+
+async function request(path: string, input: Scenario | TimedInput, signal: AbortSignal) {
+  const response = await fetch(path, {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   })
+  if (response.status === 204 && path === '/solve/windows') throw Error(noPlan)
   const text = await response.text()
   if (!response.ok) throw Error(text || `Solver returned ${response.status}. Restart npm start.`)
-  const result = parse(input, text)
+  return text
+}
+
+export const nativeSolve: Solver = async (input, signal) => {
+  const start = performance.now()
+  const result = parse(input, await request('/solve', input, signal))
   result.latency = performance.now() - start
   return result
 }

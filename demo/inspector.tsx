@@ -203,6 +203,7 @@ export function Metrics({
 
 type FleetProps = {
   data?: Snapshot
+  timed?: { fleet: number; chosen?: number; start: (id: number) => string }
   capacity: number
   routes: Vehicle[]
   selected?: number
@@ -216,15 +217,28 @@ type FleetProps = {
 export function Fleet(p: FleetProps) {
   const list = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (p.selected !== undefined)
-      list.current?.querySelector('.chosen')?.scrollIntoView({ block: 'nearest' })
-  }, [p.selected])
+    const container = list.current
+    if (!container || p.selected === undefined) return
+    const item =
+      container.querySelector('[aria-current=true]') ?? container.querySelector('.chosen>.columns')
+    if (!item) return
+    const row = item.getBoundingClientRect(),
+      bounds = container.getBoundingClientRect()
+    const inset = p.timed?.chosen ? 44 : 0
+    if (row.top < bounds.top + inset || row.bottom > bounds.bottom)
+      container.scrollTop += row.top - bounds.top - inset - 8
+  }, [p.selected, p.timed?.chosen, p.routes])
   return (
     <section className="fleet">
       <div className="between">
         <h2>
           Vehicles <span>{p.routes.length}</span>
         </h2>
+        {p.timed && (
+          <span className="count">
+            {p.timed.fleet - p.routes.length} idle · {p.timed.fleet} available
+          </span>
+        )}
         {p.data && (
           <span className="count">
             {p.data.before.length} <ArrowRight /> {p.data.after.length} routes
@@ -269,16 +283,17 @@ export function Fleet(p: FleetProps) {
                     <i style={{ background: r.color, width: `${(100 * r.load) / p.capacity}%` }} />
                   </i>
                 </span>
-                <b>{fmt(r.distance)}</b>
+                <b>{p.timed ? r.distance.toFixed(1) : fmt(r.distance)}</b>
                 <Icon />
               </button>
               {open && (
                 <div className="stops">
-                  <button onClick={() => p.editStop(0)}>Depot</button>
+                  {!p.timed && <button onClick={() => p.editStop(0)}>Depot</button>}
                   {r.stops.map((id, index) => (
                     <button
                       key={id}
-                      className={p.stop === id ? 'linked' : ''}
+                      aria-current={p.timed?.chosen === id || undefined}
+                      className={p.stop === id || p.timed?.chosen === id ? 'linked' : ''}
                       onClick={() => p.editStop(id)}
                       onFocus={() => p.highlightStop(id)}
                       onBlur={() => p.highlightStop()}
@@ -286,7 +301,9 @@ export function Fleet(p: FleetProps) {
                       onMouseLeave={() => p.highlightStop()}
                     >
                       <span>{index + 1}</span> Stop {id}
-                      <small>Demand {p.data!.input.points[id].demand}</small>
+                      <small>
+                        {p.timed ? p.timed.start(id) : `Demand ${p.data!.input.points[id].demand}`}
+                      </small>
                     </button>
                   ))}
                   <span>Return to depot</span>
