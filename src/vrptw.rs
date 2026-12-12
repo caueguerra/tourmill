@@ -431,6 +431,27 @@ fn tails(m: &Model, s: &mut Search, p: &mut Plan) {
         break;
     }
 }
+fn swap_star(m:&Model,s:&mut Search,p:&mut Plan){
+    'improve: while !s.done(){
+        for i in 0..p.len(){for j in 0..i {
+            let (a,b)=(&p[i],&p[j]);let old=length(m,a)+length(m,b);
+            for (k,&u) in a.iter().enumerate(){
+                let mut x=a.clone();x.remove(k);let lx=m.labels(&x);
+                for (h,&v) in b.iter().enumerate(){
+                    if !s.tick(){return;}
+                    let best_slot=|r:&Route,l:&Labels,w| (0..=r.len()).filter_map(|z|m.insert(r,l,w,z).map(|(c,_)|(c,z))).min_by(|a,b|a.0.total_cmp(&b.0));
+                    let Some((c,z))=best_slot(&x,&lx,v) else {continue;};
+                    let mut y=b.clone();y.remove(h);
+                    if let Some((e,t))=best_slot(&y,&m.labels(&y),u){
+                        if length(m,&x)+length(m,&y)+c+e+EPS<old {
+                            x.insert(z,v);y.insert(t,u);p[i]=x;p[j]=y;continue 'improve;
+                        }
+                    }
+                }
+            }
+        }}break;
+    }
+}
 fn length(m: &Model, r: &[usize]) -> f64 {
     let mut last = 0;
     let mut cost = 0.0;
@@ -473,6 +494,8 @@ pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     relocate(&m, &mut s, &mut routes);
     tails(&m, &mut s, &mut routes);
     relocate(&m, &mut s, &mut routes);
+    swap_star(&m,&mut s,&mut routes);
+    relocate(&m,&mut s,&mut routes);
     Some(Report {
         routes,
         first,
