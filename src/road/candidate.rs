@@ -59,6 +59,24 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
         }}
         if let Some(t)=best{plan=t;}
     }
+    // Compare both directed approaches to each blocked stop. Repair by
+    // resequencing its nearest depot neighbors before admitting it.
+    for &v in &m.state.new {
+        if jobs.contains(&v)||m.done(){continue;}
+        let mut near:Trip=plan.iter().flat_map(|t|t[1..].iter().flatten().copied()).collect();
+        near.sort_by(|&a,&b|m.d[v][a].min(m.d[a][v]).total_cmp(&m.d[v][b].min(m.d[b][v])));
+        near.truncate(5);
+        let mut tmp=plan.clone();
+        for t in &mut tmp {for k in (1..t.len()).rev(){t[k].retain(|x|!near.contains(x));if t[k].is_empty(){t.remove(k);}}}
+        let mut best=None;
+        near.push(v);
+        for _ in 0..48 {
+            for k in 1..near.len(){random^=random<<13;random^=random>>7;random^=random<<17;near.swap(k,random as usize%(k+1));}
+            let mut trial=tmp.clone();if admit(m,&mut trial,&near).len()!=near.len(){continue;}
+            let p=price(m,&trial);if best.as_ref().is_none_or(|(c,_)|p<*c){best=Some((p,trial));}
+        }
+        if let Some((_,t))=best{plan=t;jobs.push(v);}
+    }
     // Hold ready trucks for a future full load when today's optional trip
     // is just one remote stop. Never release a previously promised order.
     if m.state.close-m.state.now>90. {
