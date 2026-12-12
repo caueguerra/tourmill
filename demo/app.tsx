@@ -1,37 +1,34 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { Activity, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Check,
   ChevronDown,
   ChevronUp,
-  Copy,
   FlaskConical,
-  Layers,
   MousePointer2,
   Play,
-  RotateCcw,
-  Share2,
   Square,
   X,
 } from 'lucide-react'
-import mark from './mark.svg?no-inline'
+import { Header, copyScenario, type ModeProps } from './header.tsx'
+import { TimedWorkspace } from './timed-workspace.tsx'
 import './style.css'
+import './windows.css'
 import { decode, encode, generate, presets, type Scenario } from './scenario.ts'
 import { latest, nativeSolve, type Solver } from './solver.ts'
 import { snapshot, type Snapshot } from './vehicles.ts'
 import { RouteMap } from './map.tsx'
 import { Experiment, Fleet, Metrics, Settings } from './inspector.tsx'
 
-function initial() {
+function initial(hash: string) {
   try {
-    return { input: location.hash ? decode(location.hash) : generate(), warning: '' }
+    return { input: hash ? decode(hash) : generate(), warning: '' }
   } catch {
     return { input: generate(), warning: 'Invalid scenario link. Showing the default instead.' }
   }
 }
-const boot = initial()
-
-function App({ solve }: { solve: Solver }) {
+function Capacity({ solve, ...mode }: ModeProps & { solve: Solver }) {
+  const [boot] = useState(() => initial(mode.hash))
   const [input, setInput] = useState(boot.input)
   const [past, setPast] = useState<Scenario[]>([]),
     [future, setFuture] = useState<Scenario[]>([])
@@ -164,31 +161,21 @@ function App({ solve }: { solve: Solver }) {
       window.removeEventListener('blur', release)
     }
   })
-  useEffect(() => {
-    function restore() {
-      const { input, warning } = initial()
-      replace(input)
-      setPast([])
-      setFuture([])
-      setNotice(warning)
-      history.replaceState(null, '', encode(input))
-    }
-    window.addEventListener('hashchange', restore)
-    return () => window.removeEventListener('hashchange', restore)
-  }, [])
+  useEffect(
+    () => () => {
+      setPlaying(false)
+      setBefore(false)
+      setExperiment(false)
+    },
+    [],
+  )
   useEffect(() => {
     if (!notice) return
     const id = setTimeout(() => setNotice(''), 4000)
     return () => clearTimeout(id)
   }, [notice])
   async function share() {
-    history.replaceState(null, '', encode(input))
-    try {
-      await navigator.clipboard.writeText(location.href)
-      setNotice('Scenario link copied')
-    } catch {
-      setNotice('Copy the scenario link from the address bar.')
-    }
+    setNotice(await copyScenario(encode(input)))
   }
   const links = {
     selected,
@@ -204,40 +191,18 @@ function App({ solve }: { solve: Solver }) {
     highlight,
     highlightStop,
   }
+  if (mode.timed) return null
   return (
     <>
-      <header>
-        <div className="brand">
-          <img src={mark} width="34" height="34" alt="" />
-          Tourmill<span>Routing playground</span>
-        </div>
-        <label className="preset">
-          <Layers />
-          <select
-            aria-label="Scenario"
-            value={input.preset}
-            onChange={(e) =>
-              change(generate(+e.target.value, input.seed, input.points.length - 1, input.budget), true)
-            }
-          >
-            {presets.map((name, i) => (
-              <option value={i} key={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-          <ChevronDown />
-        </label>
-        <div className="actions">
-          <button onClick={reset}>
-            <RotateCcw />
-            Reset
-          </button>
-          <button className="dark" onClick={share}>
-            {notice.includes('copied') ? <Copy /> : <Share2 />}Share
-          </button>
-        </div>
-      </header>
+      <Header
+        {...mode}
+        preset={input.preset}
+        names={presets}
+        choose={(i) => change(generate(i, input.seed, input.points.length - 1, input.budget), true)}
+        reset={reset}
+        share={share}
+        copied={notice.includes('copied')}
+      />
       <main className={collapsed ? 'collapsed' : ''}>
         <RouteMap
           {...links}
@@ -378,4 +343,50 @@ function App({ solve }: { solve: Solver }) {
     </>
   )
 }
-createRoot(document.getElementById('root')!).render(<App solve={nativeSolve} />)
+function App() {
+  const [timed, setTimed] = useState(location.hash.startsWith('#tw2.'))
+  const [revision, reload] = useState({ windows: 0, capacity: 0 })
+  const [links, setLinks] = useState(() => ({
+    capacity: timed ? '' : location.hash,
+    windows: timed ? location.hash : '',
+  }))
+  useEffect(() => {
+    function restore() {
+      const hash = location.hash,
+        tw = hash.startsWith('#tw2.')
+      const target = tw ? 'windows' : 'capacity'
+      setLinks((old) => ({ ...old, [target]: hash }))
+      reload((old) => ({ ...old, [target]: old[target] + 1 }))
+      setTimed(tw)
+    }
+    window.addEventListener('hashchange', restore)
+    return () => window.removeEventListener('hashchange', restore)
+  }, [])
+  function switchMode(next: boolean) {
+    if (next === timed) return
+    history.replaceState(null, '', location.pathname)
+    setTimed(next)
+  }
+  return (
+    <>
+      <Activity mode={timed ? 'hidden' : 'visible'}>
+        <Capacity
+          key={revision.capacity}
+          hash={links.capacity}
+          solve={nativeSolve}
+          timed={timed}
+          switchMode={switchMode}
+        />
+      </Activity>
+      <Activity mode={timed ? 'visible' : 'hidden'}>
+        <TimedWorkspace
+          key={revision.windows}
+          hash={links.windows}
+          timed={timed}
+          switchMode={switchMode}
+        />
+      </Activity>
+    </>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)
