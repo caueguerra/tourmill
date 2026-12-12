@@ -214,12 +214,40 @@ fn repair(m:&Model,s:&mut Search,plan:&mut Plan,mut left:Route)->bool {
     }
     true
 }
+fn eject(m:&Model,s:&mut Search,plan:&mut Plan,v:usize,blocked:usize,depth:usize)->bool {
+    let mut direct=(f64::INFINITY,0,0);
+    for (j,r) in plan.iter().enumerate() {
+        if j==blocked {continue;}
+        let l=m.labels(r);
+        for i in 0..=r.len(){if !s.tick(){return false;}
+            if let Some((c,_))=m.insert(r,&l,v,i){if c<direct.0 {direct=(c,j,i);}}
+        }
+    }
+    if direct.0.is_finite(){plan[direct.1].insert(direct.2,v);return true;}
+    if depth==0{return false;}
+    let mut options=vec![];
+    for (j,r) in plan.iter().enumerate(){if j==blocked {continue;}
+        for k in 0..r.len(){let mut rest=r.clone();let u=rest.remove(k);let l=m.labels(&rest);
+            for i in 0..=rest.len(){if !s.tick(){return false;}
+                if let Some((c,_))=m.insert(&rest,&l,v,i){options.push((c+m.d[u][v],j,k,i));}
+            }
+        }
+    }
+    options.sort_by(|a,b|a.0.total_cmp(&b.0));
+    for (_,j,k,i) in options.into_iter().take(6){let u=plan[j].remove(k);plan[j].insert(i,v);
+        if eject(m,s,plan,u,j,depth-1){return true;}
+        plan[j].remove(i);plan[j].insert(k,u);
+    }
+    false
+}
 fn reduce(m:&Model,s:&mut Search,plan:&mut Plan){
     'again: while plan.len()>1 && !s.done(){
         let mut order:Vec<_>=(0..plan.len()).collect();order.sort_by_key(|&i|plan[i].len());
         for i in order {
             let mut trial=plan.clone();let left=trial.remove(i);
-            if repair(m,s,&mut trial,left){*plan=trial;continue 'again;}
+            if repair(m,s,&mut trial,left.clone()){*plan=trial;continue 'again;}
+            let mut trial=plan.clone();trial.remove(i);
+            if left.iter().all(|&v|eject(m,s,&mut trial,v,usize::MAX,2)){*plan=trial;continue 'again;}
         }
         break;
     }
