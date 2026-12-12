@@ -1,8 +1,14 @@
 # Tourmill
 
-A single-threaded Rust CVRP solver and a frozen CVRPLIB X experiment. **Stopped after 50 logged attempts.** All Git history and tags are local.
+A single-threaded Rust CVRP solver and frozen CVRPLIB X benchmarks. **Paused after 100 logged attempts.** All Git history and tags are local.
 
-## Result
+## Wave 2 · 20 fresh maps × three paired seeds
+
+`tourmill-wave2-champion` averaged **0.7731% above BKS**, compared with **0.8434%** for `tourmill-champion` on the same maps. Wave 2 won 17 of 20 map means. Its paired gain was 0.0703 percentage points (95% map bootstrap interval 0.0074–0.1336), below the 0.10-point threshold for automatic continuation. Wave 3 has not started. Both prior holdouts are now spent.
+
+All 180 results passed independent verification, including PyVRP 0.11.3. Its stop margin and a severe singleton-route outlier matter for interpretation. See the [Wave 2 report](report/wave2/README.md) for all methods, per-map W/T/L, timing, uncertainty and route plots. Recheck the [archived trials](report/wave2/raw.jsonl) without rerunning the benchmark: `python3 bench/audit2.py`.
+
+## Wave 1 · original result
 
 On the 12 held-out maps × three paired seeds, the champion averaged **1.0587% above published best known**, versus 5.3524% for Clarke–Wright + intra-route 2-opt. Worst individual gaps were 3.2011% and 8.6749% respectively. The champion won all 36 comparisons against the baseline; it did not reach the 1% stretch goal. The slowest champion solve took 962.68 ms or less. All 72 outputs were independently verified. The comparisons are paired on maps and seeds; these are 12 layouts, not 36 independent layouts. BKS is not necessarily optimal.
 
@@ -20,6 +26,6 @@ Use Rust with Clippy and Python 3.10+. On Homebrew, add `/opt/homebrew/opt/rustu
 
 For deterministic debugging, substitute `--moves N` or use `python3 bench/measure.py X-n101-k25 100000` after building. The move limit is an upper bound on counted candidate steps, not a timing surrogate. Data access is restricted by design: the solver receives the problem struct, seed and budget, not file metadata or reference tours. There is no security sandbox.
 
-## Revisions
+## Wave 1 revisions
 
 `tourmill-baseline` is the first passing revision. `tourmill-champion` marks the cap with solver code from #42. The one-shot holdout script used release binaries saved under `target/results/` by SHA-256 of the respective `src/lib.rs`. Build artifacts are ignored; the full holdout outputs are committed. Do not rerun holdout for selection. The benchmark, seeds, input data, executable wrapper, verification and scoring were unchanged from baseline through the cap.
