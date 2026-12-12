@@ -36,6 +36,28 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
         }
         if accepted.len()>jobs.len() || (accepted.len()==jobs.len() && price(m,&trial)+EPS<price(m,&plan)){plan=trial;jobs=accepted;}
     }
+    // For rushes with many alternatives, build manifests by marginal
+    // opportunity cost instead of committing to an offer order.
+    for round in 0..12 {
+        let mut t=m.state.plan.clone();let mut left=m.state.new.clone();let mut a=vec![];
+        while !left.is_empty() && !m.done(){
+            let mut best=None;
+            for (k,&v) in left.iter().enumerate(){
+                let mut choices=m.slots(&mut t,v).into_iter().map(|slot|{
+                    let end=m.route(slot.i,&t[slot.i]).unwrap().1;
+                    (slot,slot.extra+(round%4) as f64*(slot.finish-end))
+                }).collect::<Vec<_>>();
+                choices.sort_by(|a,b|a.1.total_cmp(&b.1));
+                if let Some(&(slot,c))=choices.first(){
+                    let penalty=choices.iter().find(|(x,_)|x.i!=slot.i).map_or(100.,|p|p.1)-c;
+                    let rank=c-(round/4) as f64*penalty;
+                    if best.is_none_or(|(p,_,_)|rank<p){best=Some((rank,k,slot));}
+                }
+            }
+            let Some((_,k,slot))=best else {break;};let v=left.remove(k);slot.put(&mut t,v);a.push(v);
+        }
+        if a.len()>jobs.len() || (a.len()==jobs.len() && price(m,&t)+EPS<price(m,&plan)){plan=t;jobs=a;}
+    }
     // Improve the next depot return by moving unladen stops into another
     // truck's waiting slack. Protect all accepted promises.
     for _ in 0..4 {
