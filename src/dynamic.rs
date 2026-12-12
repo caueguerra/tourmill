@@ -370,6 +370,18 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
             accepted = jobs;
         }
     }
+    // A speculative last admission that consumes more than one complete
+    // typical round trip may cost multiple future jobs. Never drop old jobs.
+    if m.state.close-m.state.now>120. {
+        let mut avoid=None;
+        for (i,trips) in plan.iter().enumerate(){for k in 1..trips.len(){
+            if trips[k].len()!=1 || !accepted.contains(&trips[k][0]) {continue;}
+            let v=trips[k][0];let mut t=trips.clone();t.remove(k);
+            let loss=m.route(i,trips).unwrap().1-m.route(i,&t).unwrap().1;
+            if loss>80. && avoid.is_none_or(|(c,_,_,_)|loss>c){avoid=Some((loss,i,k,v));}
+        }}
+        if let Some((_,i,k,v))=avoid{plan[i].remove(k);accepted.retain(|&u|u!=v);}
+    }
     (plan, accepted)
 }
 
