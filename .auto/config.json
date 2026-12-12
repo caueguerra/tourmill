@@ -1,1 +1,4 @@
-{"maxIterations":50}
+{
+  "maxIterations": 50,
+  "compactAtPercent": 70
+}

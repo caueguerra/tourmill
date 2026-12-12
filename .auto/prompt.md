@@ -1,4 +1,8 @@
-# Tourmill · one second on one core
+# Tourmill · Wave 2 (supersedes Wave 1 instructions below)
+
+New scoring segment: maxIterations=50 per segment = global #51–100. Do not initialize again. Native run_experiment only. First result is unchanged tourmill-champion. Original dev maps, two seeds 1729 and 65537, all 24 timed trials equally weighted. Improvements <=0.20 pp trigger additional counterbalanced paired measurements; treat reversals as unconfirmed. Original holdout spent; wave2.json freezes 20 disjoint new maps selected by input strata only. Never benchmark those before #100. No solver file access, parallelism, map IDs, budget changes, data or harness changes. Only src/lib.rs, Rust solver modules and tests in scope. Prefer structural moves; document failure reasons in native log. After 100 tag tourmill-wave2-champion, run bench/final2.py once, report and pause. External comparison PyVRP 0.11.3, unlimited fleet via one truck per customer, matrix and problem setup timed, stop requested at 962ms with strict same 1000ms limit. Source-keyed binaries under target/wave2. Keep local only.
+
+# Wave 1 archive · one second on one core
 
 Use native run_experiment only, never reset .auto/log.jsonl; 50 logged attempts including failures, then freeze and pause. Locked release, no parallelism. Optimize unweighted mean_gap_pct (lower, %); monitor worst/median, feasible_count=12, max_solve_ms<1000, moves_per_sec (candidate evaluations, not comparable across unlike neighborhoods). Don't optimize against individual maps. Maintain one general policy for all inputs. Never read files, log, reference data, network, process info, instance names or cached solutions from the solver. Only src/lib.rs and added tests in scope; maintain these notes. No benchmark, CLI, data, budget, seeds or verifier edits. Keep local only.
 

@@ -1,0 +1,665 @@
+{
+  "retrieved": "2026-12-12",
+  "rules": "https://galgos.inf.puc-rio.br/cvrplib/en/cvrp",
+  "fleet": "free",
+  "distance": "EUC_2D",
+  "budget_ms": 1000,
+  "instances": [
+    {
+      "id": "X-n101-k25",
+      "split": "dev",
+      "customers": 100,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "other",
+      "nn_ratio": 0.955,
+      "layout": "dispersed",
+      "stops_at_capacity": 4.0,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "38ba943084fc5ef2e7e681bfad2c926ec93c5870dbe2d180cc02b08f748113cb",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "fe64a62947aa1c8379bb5a119ccdb774bb963ec50d13e5e00bee878d067e4f1c",
+      "bks": 27591
+    },
+    {
+      "id": "X-n153-k22",
+      "split": "dev",
+      "customers": 152,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "central",
+      "nn_ratio": 0.716,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 7.13,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "8e3849a5d8b3507b7830505fd3ec1bfd09449daa1651b7934df1ec485c35200a",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "a6de1a2e7e2c5cbd68f056580cd72fef8150e8375fcfaa8e9ba92e0411220607",
+      "bks": 21220
+    },
+    {
+      "id": "X-n190-k8",
+      "split": "dev",
+      "customers": 189,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "corner",
+      "nn_ratio": 0.528,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 25.01,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "01f09f95b77f1b475b769b64e6597509675755562dc539c2f1cec6f0210ae9a5",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "49353879ffd5fb4752366272a7c9ce1e130cc94d941b36fa9dcafac2d43eea98",
+      "bks": 16980
+    },
+    {
+      "id": "X-n219-k73",
+      "split": "dev",
+      "customers": 218,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "corner",
+      "nn_ratio": 0.985,
+      "layout": "dispersed",
+      "stops_at_capacity": 3.0,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "36099c8e8dcfa8318b1fdf7601aa0449ffdf45f4cc08ae6b65200637a59aa31b",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "9e2441f79b8ea5f67afca81440abdf6115179807056b52cece2deeea89ffc8e4",
+      "bks": 117595
+    },
+    {
+      "id": "X-n256-k16",
+      "split": "dev",
+      "customers": 255,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "central",
+      "nn_ratio": 0.73,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 16.01,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "774ef0c981ba462682475062ba4202af574ab0f8370280e54e5fc494755d0963",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "4d4941ef6490f562e47d5b453a92f5720d7402b300f9fd107bb215f52bdd63bc",
+      "bks": 18839
+    },
+    {
+      "id": "X-n275-k28",
+      "split": "dev",
+      "customers": 274,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "other",
+      "nn_ratio": 0.678,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 10.0,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "0df1b5614b3e09bca7f9839069160116a806c8cb9fa1631f834cad861a6e0fae",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "9c6493deb849985ed643dff44eac0272c3555d8159c164fcb5b1dedd666bedd7",
+      "bks": 21245
+    },
+    {
+      "id": "X-n317-k53",
+      "split": "dev",
+      "customers": 316,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "corner",
+      "nn_ratio": 0.62,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 6.0,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "a49da8c430ec097a0b932c98daa560d9241d2e4910dc46d0e4c597337720d409",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "810564acafada242fd94b47881e1f11bfaa0815ab7072e2814b4023f7d65bbf7",
+      "bks": 78355
+    },
+    {
+      "id": "X-n322-k28",
+      "split": "dev",
+      "customers": 321,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "central",
+      "nn_ratio": 0.961,
+      "layout": "dispersed",
+      "stops_at_capacity": 11.61,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "d6c46cbb59e71a944585c804c00b8cf0309f94ff891689873587114914734625",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "c69355d95a55c5dcddf8f3f13f126dd00ba4d5bf5370b66c39abbba00dfa3dfb",
+      "bks": 29834
+    },
+    {
+      "id": "X-n367-k17",
+      "split": "dev",
+      "customers": 366,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "other",
+      "nn_ratio": 0.72,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 21.88,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "65294617ba5b836b510c2a7e5b8471db43d552513e0b6632491271ce7aa7b02c",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "d9aad84b52f0f478c35f07352f5a5b2f76bed3079e848e101d30b410c366cd10",
+      "bks": 22814
+    },
+    {
+      "id": "X-n420-k130",
+      "split": "dev",
+      "customers": 419,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "central",
+      "nn_ratio": 0.907,
+      "layout": "dispersed",
+      "stops_at_capacity": 3.24,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "a015956fd982706c909004a8ee9a7b78ec75d53c2681f6e22a77d9ac12772cfa",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "6e18b9a5abec26ffa66ac7cbd3253495c0f5af74ac6b73544cb2dbe7abc0c277",
+      "bks": 107798
+    },
+    {
+      "id": "X-n449-k29",
+      "split": "dev",
+      "customers": 448,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "corner",
+      "nn_ratio": 1.057,
+      "layout": "dispersed",
+      "stops_at_capacity": 15.51,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "1f77d49652605084b40a8babdf3c50f5527e2b450f1b113224693ae484f5b71c",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "d067a6123698e1fee2716b020dbaff374cbe4b6dca02260ec19551e094f828f1",
+      "bks": 55233
+    },
+    {
+      "id": "X-n480-k70",
+      "split": "dev",
+      "customers": 479,
+      "seeds": [
+        1729,
+        65537
+      ],
+      "depot": "other",
+      "nn_ratio": 0.833,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 6.92,
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "vrp_sha256": "4585ac3d135d19aa1f5f1c9e32f4241da80df04e096635afa170171e18624734",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "sol_sha256": "2cebb201b4816991af82ae911c9a5fbf0cbc41633e150ceaf88071704abacd3d",
+      "bks": 89449
+    },
+    {
+      "id": "X-n172-k51",
+      "customers": 171,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "central",
+      "nn_ratio": 0.844,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 3.402,
+      "slack_at_load_bound": 0.014493,
+      "packing": "moderate",
+      "length": "short",
+      "vrp_sha256": "49b1489635680901eb58b356a675072385bdbcd8666a720c0e1342cb09a453b6",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "e92452c528ebf3563cbcc75837c6af4f8d22e0addde1af8cdffcfce4fae44c1b",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 45607
+    },
+    {
+      "id": "X-n157-k13",
+      "customers": 156,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "other",
+      "nn_ratio": 0.563,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 12.0,
+      "slack_at_load_bound": 0.0,
+      "packing": "tight",
+      "length": "medium",
+      "vrp_sha256": "d3fd75174272cb3470dd9100cbe875ffd566a3e0501f191e91b348756750f69a",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "e098577d716c9e77f7044b3c892c799936f5cc40afd3510e22c1b9609ea42822",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 16876
+    },
+    {
+      "id": "X-n125-k30",
+      "customers": 124,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "other",
+      "nn_ratio": 0.751,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 4.211,
+      "slack_at_load_bound": 0.01844,
+      "packing": "moderate",
+      "length": "short",
+      "vrp_sha256": "c69509c717ea1b20cb3a5ec9698baf62776a11d30d92036046ac33c9d37f51d6",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "bc1e31fd7156be59668c6eadf2318dc10a5335c9cd090bc6b30047d232840191",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 55539
+    },
+    {
+      "id": "X-n115-k10",
+      "customers": 114,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "central",
+      "nn_ratio": 1.136,
+      "layout": "dispersed",
+      "stops_at_capacity": 12.551,
+      "slack_at_load_bound": 0.091716,
+      "packing": "loose",
+      "length": "medium",
+      "vrp_sha256": "cba9bc7ad48a1b6f7005690b37a55c37bf37866eec77c6dbac3202ab812b3f07",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "936462819c5556ad6cab5b2fd99adf244300222dedf866a57a034d3b6295059a",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 12747
+    },
+    {
+      "id": "X-n120-k6",
+      "customers": 119,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "corner",
+      "nn_ratio": 0.985,
+      "layout": "dispersed",
+      "stops_at_capacity": 21.0,
+      "slack_at_load_bound": 0.055556,
+      "packing": "loose",
+      "length": "long",
+      "vrp_sha256": "45740da12dbaa8706aa5346662e2a794b1b925420bd0bada29c3b8099689d481",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "0c449303b1964098664a443a6dbff7270c6607f4f6fa58d63c18d32c56656f61",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 13332
+    },
+    {
+      "id": "X-n209-k16",
+      "customers": 208,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "corner",
+      "nn_ratio": 1.004,
+      "layout": "dispersed",
+      "stops_at_capacity": 13.58,
+      "slack_at_load_bound": 0.042698,
+      "packing": "loose",
+      "length": "medium",
+      "vrp_sha256": "56cc5baa783e30efe91cb22af399e16564b5433de6cd15dbb87289a72d0d024b",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "e7ee80d44fa268b7db60399526a66a1b8b6868ace256276dbf358bee672fd91d",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 30656
+    },
+    {
+      "id": "X-n251-k28",
+      "customers": 250,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "other",
+      "nn_ratio": 0.933,
+      "layout": "dispersed",
+      "stops_at_capacity": 9.239,
+      "slack_at_load_bound": 0.033644,
+      "packing": "loose",
+      "length": "medium",
+      "vrp_sha256": "0084bfb89fe74798cbd940f7524eee794a6f3118d4e850c1c2371ad4e080efeb",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "ec96242d3dcc7e41295834448df81e118d1168a6d98ad77e946b970b09fd7982",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 38684
+    },
+    {
+      "id": "X-n247-k50",
+      "customers": 246,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "central",
+      "nn_ratio": 0.661,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 5.317,
+      "slack_at_load_bound": 0.01556,
+      "packing": "moderate",
+      "length": "short",
+      "vrp_sha256": "3a060ca546c1dc6b2beb090faf273b0604462db748d6d5a27c921b31e499d682",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "a06a0c15d64b9e01117d62c0203f3ce65cf75f985144f0bedd99d7b69d24d167",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 37274
+    },
+    {
+      "id": "X-n228-k23",
+      "customers": 227,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "other",
+      "nn_ratio": 0.765,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 10.051,
+      "slack_at_load_bound": 0.018069,
+      "packing": "moderate",
+      "length": "medium",
+      "vrp_sha256": "b3d33f7d6f7a59e36aff4147ff979479e1767426aa2fe2f3ee26a0476d05bcd8",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "f02c80e489495d0e46ab592a13853a6b3df30358b6403f30ea3efe52ea4babad",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 25742
+    },
+    {
+      "id": "X-n294-k50",
+      "customers": 293,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "central",
+      "nn_ratio": 1.027,
+      "layout": "dispersed",
+      "stops_at_capacity": 5.908,
+      "slack_at_load_bound": 0.00807,
+      "packing": "tight",
+      "length": "short",
+      "vrp_sha256": "49aa7365653be5efea48e963322356a3198e50b1d15c18f02c71d241a854fb49",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "29fe6ed89f9a6d789e1f78f12bbbe599aef039f3b2ebbcf64add448395adb848",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 47161
+    },
+    {
+      "id": "X-n376-k94",
+      "customers": 375,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "corner",
+      "nn_ratio": 0.992,
+      "layout": "dispersed",
+      "stops_at_capacity": 4.0,
+      "slack_at_load_bound": 0.00266,
+      "packing": "tight",
+      "length": "short",
+      "vrp_sha256": "e5cd5cc70fb755caa7875d1844629e2133c8d172d92c27da6cbb83b28de8c781",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "677ead5ddbd3c06265ecd1cc360c71e64803b4070b9ec0c92a598d895dc0c1d4",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 147713
+    },
+    {
+      "id": "X-n331-k15",
+      "customers": 330,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "corner",
+      "nn_ratio": 1.042,
+      "layout": "dispersed",
+      "stops_at_capacity": 23.0,
+      "slack_at_load_bound": 0.043478,
+      "packing": "loose",
+      "length": "long",
+      "vrp_sha256": "dc97b402717be0e8f3d0075c2b2b77b0046137d403b354abcb7f0c97c266e54f",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "0eab6818fed3a7a8a3e185ca536f249334031796387b921c05f041a7294945fb",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 31102
+    },
+    {
+      "id": "X-n336-k84",
+      "customers": 335,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "corner",
+      "nn_ratio": 0.977,
+      "layout": "dispersed",
+      "stops_at_capacity": 4.019,
+      "slack_at_load_bound": 0.007682,
+      "packing": "tight",
+      "length": "short",
+      "vrp_sha256": "8e957a8e540162b7491f116f8fe0023c73d2d121ce4777f4e930464cf1a8d970",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "c1ab72cbd4d2e9cfb732d7af1de032fc8c226f93c274534d5c3a9f2f9131677e",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 139111
+    },
+    {
+      "id": "X-n327-k20",
+      "customers": 326,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "other",
+      "nn_ratio": 1.013,
+      "layout": "dispersed",
+      "stops_at_capacity": 17.018,
+      "slack_at_load_bound": 0.042188,
+      "packing": "loose",
+      "length": "long",
+      "vrp_sha256": "fd4550e0511cd159e1a1ea39b61be8db51ffc8e4ba605274a3b8e72e4340cf6a",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "8a3888500f44eb95237179504a5aa6bbb955cd137c27c69901790a49b3a8e691",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 27532
+    },
+    {
+      "id": "X-n303-k21",
+      "customers": 302,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "central",
+      "nn_ratio": 0.826,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 15.018,
+      "slack_at_load_bound": 0.042401,
+      "packing": "loose",
+      "length": "long",
+      "vrp_sha256": "8b31998ba5500255b3b2b81bacbe1e5467209439ca8efae9ba099e1190724dfe",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "16d9b34b3d4d4047034160972b004ecb8e63daa3ba2d7b9207303386598a85e9",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 21736
+    },
+    {
+      "id": "X-n429-k61",
+      "customers": 428,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "other",
+      "nn_ratio": 1.016,
+      "layout": "dispersed",
+      "stops_at_capacity": 7.111,
+      "slack_at_load_bound": 0.013304,
+      "packing": "moderate",
+      "length": "medium",
+      "vrp_sha256": "d6c7380a277a699f887269ac590c24b0053338bedf6768ad6eed57ee90118eec",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "7b33a97e756f30329eff654781bc7ea544db23a986386853636fb42fc5a8c1b8",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 65449
+    },
+    {
+      "id": "X-n459-k26",
+      "customers": 458,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "central",
+      "nn_ratio": 0.684,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 17.814,
+      "slack_at_load_bound": 0.011163,
+      "packing": "moderate",
+      "length": "long",
+      "vrp_sha256": "007f46036f6b52d92fbec99c9771649b6bb2a87c6bb88a56303ba08cc0805208",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "16f4e9312ff1b0be0548a6688f1bbf0337717b251fa24d46cc84f146a818c709",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 24139
+    },
+    {
+      "id": "X-n491-k59",
+      "customers": 490,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "other",
+      "nn_ratio": 0.933,
+      "layout": "dispersed",
+      "stops_at_capacity": 8.403,
+      "slack_at_load_bound": 0.011682,
+      "packing": "moderate",
+      "length": "medium",
+      "vrp_sha256": "e2ad38bb8d6cf7f3bcb2a7f866944c4fb6ba12587ba09b42cfaf0c63ec003d03",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "e957960cc017f63e15f5f15c96cf4321790f9f0934e745ec542bcec511602b07",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 66483
+    },
+    {
+      "id": "X-n502-k39",
+      "customers": 501,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "corner",
+      "nn_ratio": 0.605,
+      "layout": "clustered/mixed",
+      "stops_at_capacity": 13.0,
+      "slack_at_load_bound": 0.011834,
+      "packing": "moderate",
+      "length": "medium",
+      "vrp_sha256": "091335fafbabacd1354df183013fa7130538bc100265986af000be6b5bc2d165",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "c5551be3e43d2127005f382781e6c43dcadf763bb38ec3210104d0dd9c485c37",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 69226
+    },
+    {
+      "id": "X-n469-k138",
+      "customers": 468,
+      "split": "holdout2",
+      "seeds": [
+        32452843,
+        49979687,
+        67867967
+      ],
+      "depot": "corner",
+      "nn_ratio": 1.035,
+      "layout": "dispersed",
+      "stops_at_capacity": 3.406,
+      "slack_at_load_bound": 0.004444,
+      "packing": "tight",
+      "length": "short",
+      "vrp_sha256": "5a1510874af4afecb9b81404b5b2e60a586c9eb63a3c8a766a2d4ade7a24d65c",
+      "vrp_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set/17",
+      "sol_sha256": "5836696f71c4961329241975fa61ece41141ebcf06fed2fd69b3bbe5e8ff44f7",
+      "sol_url": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance-set-bks/17",
+      "bks": 221824
+    }
+  ]
+}
