@@ -121,6 +121,10 @@ pub fn probe(p: &Instance, r: &[usize]) -> Vec<(usize, usize, bool)> {
 
 // Deterministic sequential I1: score distance and push-forward at the next
 // stop, then compare that best slot with a direct trip from the depot.
+struct Rng(u64);
+impl Rng {
+    fn pick(&mut self,n:usize)->usize {self.0^=self.0<<13;self.0^=self.0>>7;self.0^=self.0<<17;(self.0 as usize)%n}
+}
 fn construct(m: &Model, s: &mut Search, policy: usize) -> Option<Plan> {
     let mut left: Vec<_> = (1..m.p.stops.len()).collect();
     let mut plan = vec![];
@@ -151,7 +155,10 @@ fn construct(m: &Model, s: &mut Search, policy: usize) -> Option<Plan> {
                         return None;
                     }
                     if let Some((travel, delay)) = m.insert(&r, &l, v, i) {
-                        let score = 0.7 * travel + 0.3 * delay - 2.0 * m.d[0][v];
+                        let score = if policy<3 {0.7 * travel + 0.3 * delay - 2.0 * m.d[0][v]} else {
+                            let alpha=(policy%11) as f64/10.;let lambda=((policy/11)%6) as f64*0.4;
+                            alpha*travel+(1.-alpha)*delay-lambda*m.d[0][v]
+                        };
                         if score < best.0 {
                             best = (score, k, i);
                         }
@@ -467,7 +474,7 @@ fn distance(m: &Model, p: &Plan) -> f64 {
 fn better(m: &Model, a: &Plan, b: &Plan) -> bool {
     a.len() < b.len() || (a.len() == b.len() && distance(m, a) + EPS < distance(m, b))
 }
-pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
+pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     let start = Instant::now();
     let mut s = Search {
         deadline: start + budget.saturating_sub(Duration::from_millis(30)),
@@ -496,6 +503,15 @@ pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     relocate(&m, &mut s, &mut routes);
     swap_star(&m,&mut s,&mut routes);
     relocate(&m,&mut s,&mut routes);
+    let mut rng=Rng(seed.max(1));
+    for _ in 0..16 {
+        if s.done(){break;}
+        if let Some(mut t)=construct(&m,&mut s,3+rng.pick(66)) {
+            reduce(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);tails(&m,&mut s,&mut t);
+            reduce(&m,&mut s,&mut t);swap_star(&m,&mut s,&mut t);relocate(&m,&mut s,&mut t);
+            if better(&m,&t,&routes){routes=t;}
+        }
+    }
     Some(Report {
         routes,
         first,
