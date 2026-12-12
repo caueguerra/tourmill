@@ -6,7 +6,9 @@ fn phase_boundaries_and_infeasible_trials_do_not_escape() {
         let p = Problem {
             capacity,
             xy: (0..32).map(|i| (i * 43 % 97, i * i % 61)).collect(),
-            demand: std::iter::once(0).chain((1..32).map(|i| i % 7 + 1)).collect(),
+            demand: std::iter::once(0)
+                .chain((1..32).map(|i| i % 7 + 1))
+                .collect(),
         };
         for seed in [3, 29] {
             for cap in [0, 11, 496, 2037, 31000, 300000] {

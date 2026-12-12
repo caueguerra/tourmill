@@ -25,7 +25,7 @@ impl Search {
     fn new(budget: Budget) -> Self {
         let (until, limit) = match budget {
             Budget::Wall(t) => (
-                Some(Instant::now() + t.saturating_sub(Duration::from_millis(35))),
+                Some(Instant::now() + t.saturating_sub((t * 35 / 1000).max(Duration::from_millis(4)))),
                 u64::MAX,
             ),
             Budget::Moves(n) => (None, n),
