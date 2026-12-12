@@ -1,5 +1,6 @@
 //! Solomon VRPTW. Each route stores only customers; depot 0 is implicit.
 mod squeeze;
+mod window;
 use std::time::{Duration, Instant};
 
 const EPS: f64 = 1e-9;
@@ -552,7 +553,7 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     let mut rng = Rng(seed.max(1));
     // Preserve the best; build a challenger by transplanting temporally
     // compatible routes from independently educated parents.
-    let mut parents=Vec::new();
+    let mut parents = Vec::new();
     for _ in 0..16 {
         if s.done() {
             break;
@@ -636,67 +637,117 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     tails(&m, &mut s, &mut routes);
     swap_star(&m, &mut s, &mut routes);
     // Time-space neighborhoods measured by unavoidable waiting or lateness.
-    let mut current=routes.clone();
-    let mut history=[distance(&m,&routes);24];
+    let mut current = routes.clone();
+    let mut history = [distance(&m, &routes); 24];
     for step in 0..500 {
-        if s.done(){break;}
-        let mut trial=current.clone();let anchor=1+rng.pick(m.d.len()-1);
-        let mut left:Route=(1..m.d.len()).collect();
-        let related=|v:usize|{
-            let (a,b)=(&p.stops[anchor],&p.stops[v]);
-            let gap=(a.open-b.close).max(b.open-a.close).max(0.);
-            m.d[v][anchor]+0.15*gap
+        if s.done() {
+            break;
+        }
+        let mut trial = current.clone();
+        let anchor = 1 + rng.pick(m.d.len() - 1);
+        let mut left: Route = (1..m.d.len()).collect();
+        let related = |v: usize| {
+            let (a, b) = (&p.stops[anchor], &p.stops[v]);
+            let gap = (a.open - b.close).max(b.open - a.close).max(0.);
+            m.d[v][anchor] + 0.15 * gap
         };
-        left.sort_by(|&a,&b|related(a).total_cmp(&related(b)));left.truncate(3+rng.pick(20));
-        let mut gone=vec![false;m.d.len()];for &v in &left {gone[v]=true;}
-        for r in &mut trial {r.retain(|&v|!gone[v]);}
-        if !repair(&m,&mut s,&mut trial,left){continue;}
-        trial.retain(|r|!r.is_empty());
-        tails(&m,&mut s,&mut trial);relocate(&m,&mut s,&mut trial);
-        if better(&m,&trial,&routes){routes.clone_from(&trial);}
-        if trial.len()<current.len() {history.fill(distance(&m,&trial));}
-        if distance(&m,&trial)<=history[step%24] || better(&m,&trial,&current){current=trial;}
-        history[step%24]=distance(&m,&current);
+        left.sort_by(|&a, &b| related(a).total_cmp(&related(b)));
+        left.truncate(3 + rng.pick(20));
+        let mut gone = vec![false; m.d.len()];
+        for &v in &left {
+            gone[v] = true;
+        }
+        for r in &mut trial {
+            r.retain(|&v| !gone[v]);
+        }
+        if !repair(&m, &mut s, &mut trial, left) {
+            continue;
+        }
+        trial.retain(|r| !r.is_empty());
+        tails(&m, &mut s, &mut trial);
+        relocate(&m, &mut s, &mut trial);
+        if better(&m, &trial, &routes) {
+            routes.clone_from(&trial);
+        }
+        if trial.len() < current.len() {
+            history.fill(distance(&m, &trial));
+        }
+        if distance(&m, &trial) <= history[step % 24] || better(&m, &trial, &current) {
+            current = trial;
+        }
+        history[step % 24] = distance(&m, &current);
     }
-    s.deadline=start+budget.saturating_sub(Duration::from_millis(100));
-    squeeze::squeeze(&m,&mut s,&mut rng,&mut routes,2500);
-    s.deadline=start+budget.saturating_sub(Duration::from_millis(30));
-    tails(&m,&mut s,&mut routes);
-    relocate(&m,&mut s,&mut routes);
-    swap_star(&m,&mut s,&mut routes);
+    s.deadline = start + budget.saturating_sub(Duration::from_millis(100));
+    squeeze::squeeze(&m, &mut s, &mut rng, &mut routes, 2500);
+    s.deadline = start + budget.saturating_sub(Duration::from_millis(30));
+    tails(&m, &mut s, &mut routes);
+    relocate(&m, &mut s, &mut routes);
+    swap_star(&m, &mut s, &mut routes);
     for donor in &parents {
-        if s.done() {break;}
+        if s.done() {
+            break;
+        }
         for r in donor {
-            if routes.contains(r) {continue;}
-            let mut trial=routes.clone();
-            for part in &mut trial {part.retain(|v|!r.contains(v));}
-            trial.retain(|part|!part.is_empty());trial.push(r.clone());
-            if trial.len()>routes.len(){
-                let k=(0..trial.len()-1).min_by_key(|&i|trial[i].len()).unwrap();
-                let left=trial.remove(k);if !repair(&m,&mut s,&mut trial,left){continue;}
+            if routes.contains(r) {
+                continue;
             }
-            tails(&m,&mut s,&mut trial);relocate(&m,&mut s,&mut trial);
-            if better(&m,&trial,&routes){routes=trial;}
+            let mut trial = routes.clone();
+            for part in &mut trial {
+                part.retain(|v| !r.contains(v));
+            }
+            trial.retain(|part| !part.is_empty());
+            trial.push(r.clone());
+            if trial.len() > routes.len() {
+                let k = (0..trial.len() - 1)
+                    .min_by_key(|&i| trial[i].len())
+                    .unwrap();
+                let left = trial.remove(k);
+                if !repair(&m, &mut s, &mut trial, left) {
+                    continue;
+                }
+            }
+            tails(&m, &mut s, &mut trial);
+            relocate(&m, &mut s, &mut trial);
+            if better(&m, &trial, &routes) {
+                routes = trial;
+            }
         }
     }
     // Use the remaining time for independent ejection attempts, preserving a
     // small window for post-elimination reordering. Stop at the load bound.
-    let bound=p.stops.iter().map(|x|x.q).sum::<usize>().div_ceil(p.capacity);
-    s.deadline=start+budget.saturating_sub(Duration::from_millis(65));
-    while !s.done() && routes.len()>bound {
-        let n=routes.len();
+    let bound = p
+        .stops
+        .iter()
+        .map(|x| x.q)
+        .sum::<usize>()
+        .div_ceil(p.capacity);
+    s.deadline = start + budget.saturating_sub(Duration::from_millis(65));
+    while !s.done() && routes.len() > bound {
+        let n = routes.len();
         routes.rotate_left(1);
-        squeeze::squeeze(&m,&mut s,&mut rng,&mut routes,1200);
-        if routes.len()<n {break;}
+        squeeze::squeeze(&m, &mut s, &mut rng, &mut routes, 1200);
+        if routes.len() < n {
+            break;
+        }
     }
-    s.deadline=start+budget.saturating_sub(Duration::from_millis(30));
-    tails(&m,&mut s,&mut routes);relocate(&m,&mut s,&mut routes);swap_star(&m,&mut s,&mut routes);
+    s.deadline = start + budget.saturating_sub(Duration::from_millis(30));
+    tails(&m, &mut s, &mut routes);
+    relocate(&m, &mut s, &mut routes);
+    swap_star(&m, &mut s, &mut routes);
+    window::polish(&m, &mut s, &mut routes);
     for _ in 0..256 {
-        if s.done() {break;}
-        let mut candidate=routes.clone();
-        if !ruin(&m,&mut s,&mut rng,&mut candidate){continue;}
-        tails(&m,&mut s,&mut candidate);relocate(&m,&mut s,&mut candidate);
-        if better(&m,&candidate,&routes){routes=candidate;}
+        if s.done() {
+            break;
+        }
+        let mut candidate = routes.clone();
+        if !ruin(&m, &mut s, &mut rng, &mut candidate) {
+            continue;
+        }
+        tails(&m, &mut s, &mut candidate);
+        relocate(&m, &mut s, &mut candidate);
+        if better(&m, &candidate, &routes) {
+            routes = candidate;
+        }
     }
     Some(Report {
         routes,
