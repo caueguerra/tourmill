@@ -201,11 +201,18 @@ fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search,
     true
 }
 fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,prior:&[Vec<usize>],nearby:&[Vec<bool>]) {
-    for r in routes.iter_mut(){two_opt(r,d,s);}
-    // A failed directed comparison stays valid until either route changes.
+    let mut active=Vec::with_capacity(routes.len());
+    for r in routes.iter_mut(){
+        let changed=!prior.contains(r);
+        if changed {two_opt(r,d,s);}
+        active.push(changed);
+    }
     let n=routes.len();
-    let active:Vec<_>=routes.iter().map(|r|!prior.contains(r)).collect();
-    let mut dirty:Vec<_>=(0..n*n).map(|k|active[k/n] || active[k%n]).collect();
+    let mut dirty=vec![false;n*n];
+    for (i,&changed) in active.iter().enumerate(){if changed {
+        dirty[i*n..(i+1)*n].fill(true);
+        for j in 0..n {dirty[j*n+i]=true;}
+    }}
     let mut changed=true;
     while changed && !s.done() {
         changed=false;
@@ -282,7 +289,7 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         descent(&mut trial,p,&d,&mut s,&routes,&nearby);
         let value=total(&trial,&d);
         if value<=best {routes=trial;best=value;}
-        if previous==s.moves {break;}
+        if previous==s.moves && !s.tick() {break;}
     }
     (routes, s.moves)
 }
@@ -303,6 +310,11 @@ mod tests {
             let (mut x,mut y)=(a.clone(),b.clone()); y.insert(j,x.remove(i));
             assert_eq!(cost(&x,&d)+cost(&y,&d)-cost(&a,&d)-cost(&b,&d),remove_cost(&a,i,&d)+insert_cost(&b,j,a[i],&d));
         }}
+    }
+    #[test]
+    fn singleton_replay(){
+        let p=Problem{capacity:1,demand:vec![0,1,1],xy:vec![(0,0),(4,1),(7,3)]};
+        assert_eq!(solve(&p,7,Budget::Moves(512)).1,512);
     }
     #[test]
     fn replay() {
