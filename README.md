@@ -1,6 +1,10 @@
 # Tourmill
 
-A single-threaded Rust CVRP solver and frozen CVRPLIB X benchmarks. **Paused after 100 logged attempts.** All Git history and tags are local.
+A single-threaded Rust CVRP solver and frozen CVRPLIB X benchmarks. **Wave 3 completed at attempt 150.** All Git history and tags are local.
+
+## Wave 3 · short deadlines
+
+`tourmill-wave3-champion` averaged **1.2093%** gap at 100 ms on 20 new maps, versus 1.3529% for margin-adapted Wave 2. All 300 Wave 3 holdout solves passed. Four HGS deadline misses remain unscored. See the [audit and methods](report/wave3/CLOSEOUT.md), [five-deadline frontier](report/wave3/README.md) and [route comparisons](report/wave3/routes.svg). Do not replay this holdout.
 
 ## Wave 2 · 20 fresh maps × three paired seeds
 

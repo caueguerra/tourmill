@@ -1,0 +1,10 @@
+{
+  "run": 127,
+  "source": "daa221aa5a27831aee69b50f2ae749fc26636d6bc153378bd9895f2191acc511",
+  "binaries": {
+    "original": "c8bb349c5741c2fd1fa137429a7689fb6d629c41c3dc07ca520566ec6d6696bf",
+    "adapted": "3219d2d38ae56ac1f57bc35b622cbddec67e67c04e80eced7e829b137a95ca5f",
+    "wave3": "40e86e81224b167748a79759c76e3e078b793570ba369b6f2029ded75f5503d0"
+  },
+  "manifest": "451a50d7ba9083dbfd338603954ab0c1610e8ad3df920fa6735f1bb4a61c7452"
+}
