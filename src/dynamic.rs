@@ -246,6 +246,28 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
             accepted = jobs;
         }
     }
+    // Beam assignment admits or skips each request under immutable old routes.
+    let mut order=m.state.new.clone();order.sort_by(|&a,&b|{
+        let slack=|v:usize| m.state.jobs[v].due-m.d[0][v];
+        slack(a).total_cmp(&slack(b))
+    });
+    let mut beam=vec![(m.state.plan.clone(),Vec::<usize>::new())];
+    for (step,&v) in order.iter().enumerate(){
+        if m.done(){break;}
+        let mut children=vec![];
+        for (mut parent,jobs) in beam {
+            let mut seen=vec![false;plan.len()];
+            for slot in m.slots(&mut parent,v){
+                if seen[slot.i]{continue;}seen[slot.i]=true;
+                let mut alt=parent.clone();slot.put(&mut alt,v);let mut set=jobs.clone();set.push(v);
+                children.push((cost(m,&alt),alt,set));
+            }
+            if jobs.len()+order.len()-step>accepted.len(){children.push((cost(m,&parent),parent,jobs));}
+        }
+        children.sort_by(|a,b|b.2.len().cmp(&a.2.len()).then(a.0.total_cmp(&b.0)));
+        beam=children.into_iter().take(20).map(|(_,t,a)|(t,a)).collect();
+    }
+    for (alt,a) in beam {if a.len()>accepted.len() || (a.len()==accepted.len() && cost(m,&alt)+EPS<cost(m,&plan)) {plan=alt;accepted=a;}}
     // Try one displaced unladen customer. Never touch cargo already in transit.
     for &v in &m.state.new {
         if accepted.contains(&v) || m.done() {
