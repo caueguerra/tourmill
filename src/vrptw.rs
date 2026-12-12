@@ -631,6 +631,29 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     relocate(&m, &mut s, &mut routes);
     tails(&m, &mut s, &mut routes);
     swap_star(&m, &mut s, &mut routes);
+    // Time-space neighborhoods measured by unavoidable waiting or lateness.
+    let mut current=routes.clone();
+    let mut history=[distance(&m,&routes);24];
+    for step in 0..500 {
+        if s.done(){break;}
+        let mut trial=current.clone();let anchor=1+rng.pick(m.d.len()-1);
+        let mut left:Route=(1..m.d.len()).collect();
+        let related=|v:usize|{
+            let (a,b)=(&p.stops[anchor],&p.stops[v]);
+            let gap=(a.open-b.close).max(b.open-a.close).max(0.);
+            m.d[v][anchor]+0.15*gap
+        };
+        left.sort_by(|&a,&b|related(a).total_cmp(&related(b)));left.truncate(3+rng.pick(20));
+        let mut gone=vec![false;m.d.len()];for &v in &left {gone[v]=true;}
+        for r in &mut trial {r.retain(|&v|!gone[v]);}
+        if !repair(&m,&mut s,&mut trial,left){continue;}
+        trial.retain(|r|!r.is_empty());
+        tails(&m,&mut s,&mut trial);relocate(&m,&mut s,&mut trial);
+        if better(&m,&trial,&routes){routes.clone_from(&trial);}
+        if trial.len()<current.len() {history.fill(distance(&m,&trial));}
+        if distance(&m,&trial)<=history[step%24] || better(&m,&trial,&current){current=trial;}
+        history[step%24]=distance(&m,&current);
+    }
     Some(Report {
         routes,
         first,
