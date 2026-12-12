@@ -31,7 +31,20 @@ fn remove(plan:&mut Plan,v:usize){
 pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
     let a=improve(m,q,road(m,q,seed));
     let b=improve(m,q,myopic(m,q));
-    if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a}
+    let mut best=if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a};
+    // Idle paid time is still available to rescue genuinely profitable declines.
+    for v in best.declined.clone(){
+        if !best.declined.contains(&v) {continue;}
+        let mut gain=EPS;let mut pick=None;
+        for slot in m.slots(&mut best.plan,v){
+            let (d,end)=m.route(slot.i,&best.plan[slot.i]).unwrap();
+            let o=q.offers[v];
+            let net=(o.margin+o.penalty) as f64+q.truck(d,end)-q.truck(d+slot.extra,slot.finish);
+            if net>gain {gain=net;pick=Some(slot);}
+        }
+        if let Some(s)=pick {s.put(&mut best.plan,v);best.internal.push(v);best=finish(m,q,best.plan,best.internal);}
+    }
+    best
 }
 
 fn improve(m:&Model,q:&Market,mut best:Answer)->Answer {
