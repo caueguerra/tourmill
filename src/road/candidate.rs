@@ -134,6 +134,18 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
             if val<best-EPS && t[slot.i].len()==tmp[slot.i].len(){best=val;plan=t;}
         }
     }
+    // Break routes into overlapping windows at expensive directed arcs.
+    // Honor actual locks and capacity with a complete replay for each order.
+    for i in 0..plan.len(){for k in 1..plan[i].len(){
+        for j in 0..plan[i][k].len().saturating_sub(2){
+            let mut prev=price(m,&plan);let mut winner=None;
+            for order in [[1,0,2],[2,0,1],[0,2,1],[1,2,0],[2,1,0]] {
+                let mut t=plan.clone();for (pos,u) in order.into_iter().enumerate(){t[i][k][j+pos]=plan[i][k][j+u];}
+                if m.route(i,&t[i]).is_some(){let p=price(m,&t);if p+EPS<prev {winner=Some(t);prev=p;}}
+            }
+            if let Some(t)=winner{plan=t;}
+        }
+    }}
     // Hold ready trucks for a future full load when today's optional trip
     // is just one remote stop. Never release a previously promised order.
     if m.state.close-m.state.now>90. {
