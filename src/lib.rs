@@ -485,10 +485,71 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     if d.len() > 4 {
         s.limit -= limit / 300;
     }
+    let mut penalty = (best / (routes.len().max(1) as i32 * p.capacity)).max(1);
     while !s.done() && d.len() >= 3 {
         let previous = s.moves;
         let mut trial = routes.clone();
-        if !perturb(&mut trial, p, &d, &mut s, &mut rng, &neighbors) {
+        let soften = rng.pick(4) == 0;
+        if soften {
+            // Allow overloaded insertions, then route excess to the least-cost
+            // feasible slot before any incumbent comparison.
+            let mut pending = Vec::new();
+            let center = 1 + rng.pick(d.len() - 1);
+            for &v in neighbors[center].iter().take(12) {
+                let r = trial.iter_mut().find(|r| r.contains(&v)).unwrap();
+                r.remove(r.iter().position(|&u| u == v).unwrap());
+                pending.push(v);
+            }
+            let mut loads: Vec<_> = trial.iter().map(|r| load(r, p)).collect();
+            while !pending.is_empty() {
+                let v = pending.swap_remove(rng.pick(pending.len()));
+                let (_, i, j) = trial
+                    .iter()
+                    .enumerate()
+                    .map(|(i, r)| {
+                        let (c, j) = cheapest(r, v, &d);
+                        let extra = (loads[i] + p.demand[v] - p.capacity).max(0);
+                        (c + penalty * extra, i, j)
+                    })
+                    .min()
+                    .unwrap();
+                trial[i].insert(j, v);
+                loads[i] += p.demand[v];
+            }
+            let excess = loads.iter().any(|&q| q > p.capacity);
+            penalty = if excess {
+                (penalty + 1).min(1000)
+            } else {
+                (penalty - 1).max(1)
+            };
+            for (i, r) in trial.iter_mut().enumerate() {
+                while loads[i] > p.capacity {
+                    let j = (0..r.len())
+                        .min_by_key(|&j| remove_cost(r, j, &d) - penalty * p.demand[r[j]])
+                        .unwrap();
+                    let v = r.remove(j);
+                    loads[i] -= p.demand[v];
+                    pending.push(v);
+                }
+            }
+            for v in pending {
+                let mut slot = (2 * d[0][v], trial.len(), 0);
+                for (i, r) in trial.iter().enumerate() {
+                    if loads[i] + p.demand[v] <= p.capacity {
+                        let (c, j) = cheapest(r, v, &d);
+                        slot = slot.min((c, i, j));
+                    }
+                }
+                let (_, i, j) = slot;
+                if i == trial.len() {
+                    trial.push(vec![]);
+                    loads.push(0);
+                }
+                trial[i].insert(j, v);
+                loads[i] += p.demand[v];
+            }
+            trial.retain(|r| !r.is_empty());
+        } else if !perturb(&mut trial, p, &d, &mut s, &mut rng, &neighbors) {
             break;
         }
         descent(&mut trial, p, &d, &mut s, &routes, &nearby);
