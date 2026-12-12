@@ -352,12 +352,17 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
         .enumerate()
         .filter(|(_, j)| j.release > 0.)
         .collect();
-    let value = |p: &Plan| {
-        let ends: Vec<_> = p
-            .iter()
-            .enumerate()
-            .map(|(i, t)| m.route(i, t).unwrap().1)
-            .collect();
+    // The minimum release time and the forecast only need one route pass.
+    let price = |p: &Plan| {
+        let mut ends = Vec::with_capacity(p.len());
+        let mut drive = 0.;
+        let mut earliest = f64::INFINITY;
+        for (i, t) in p.iter().enumerate() {
+            let (d, end) = m.route(i, t).unwrap();
+            drive += d + 0.005 * (end - m.state.now).powi(2);
+            earliest = earliest.min(end);
+            ends.push(end);
+        }
         let mut reachable = 0;
         for &(idx, j) in known.iter().rev().take(16) {
             let horizon = j.due - j.release;
@@ -368,8 +373,9 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
                 .count();
             reachable += choices.min(2);
         }
-        reachable as f64
+        drive + 2. * changes(m, p) as f64 + 2. * (earliest - m.state.now) - reachable as f64
     };
+    let mut incumbent_price = price(&plan);
     for _ in 0..96 {
         if m.done() || m.state.new.is_empty() {
             break;
@@ -429,18 +435,12 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
             todo.swap(k, random as usize % (k + 1));
         }
         jobs.extend(admit(m, &mut trial, &todo));
-        let price = |p: &Plan| {
-            let mut next: Vec<_> = p
-                .iter()
-                .enumerate()
-                .map(|(i, t)| m.route(i, t).unwrap().1)
-                .collect();
-            next.sort_by(f64::total_cmp);
-            cost(m, p) + 2. * changes(m, p) as f64 + 2. * (next[0] - m.state.now) - value(p)
-        };
-        if jobs.len() > accepted.len()
-            || (jobs.len() == accepted.len() && price(&trial) + EPS < price(&plan))
-        {
+        if jobs.len() < accepted.len() {
+            continue;
+        }
+        let candidate_price = price(&trial);
+        if jobs.len() > accepted.len() || candidate_price + EPS < incumbent_price {
+            incumbent_price = candidate_price;
             plan = trial;
             accepted = jobs;
         }
