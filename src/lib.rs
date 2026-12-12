@@ -210,11 +210,52 @@ fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search) {
     }
     routes.retain(|r|!r.is_empty());
 }
-pub fn solve(p: &Problem, _seed: u64, budget: Budget) -> (Routes, u64) {
+struct Rng(u64);
+impl Rng {
+    fn pick(&mut self,n:usize)->usize {
+        self.0 ^= self.0<<13; self.0 ^= self.0>>7; self.0 ^= self.0<<17;
+        (self.0 as usize)%n
+    }
+}
+fn total(routes:&Routes,d:&Dist)->i32 {
+    routes.iter().map(|r| (0..=r.len()).map(|k|{let (a,b)=edge(r,k); d[a][b]}).sum::<i32>()).sum()
+}
+fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng)->bool {
+    let center=1+rng.pick(d.len()-1);
+    let mut ids:Vec<_>=(1..d.len()).collect();
+    ids.sort_unstable_by_key(|&i|d[center][i]);
+    ids.truncate(12);
+    let mut gone=vec![false;d.len()]; for &v in &ids {gone[v]=true;}
+    for r in routes.iter_mut(){r.retain(|&v|!gone[v]);}
+    routes.retain(|r|!r.is_empty());
+    let mut loads:Vec<_>=routes.iter().map(|r|load(r,p)).collect();
+    while !ids.is_empty(){
+        let k=rng.pick(ids.len()); let v=ids.swap_remove(k);
+        let mut best=(2*d[0][v],routes.len(),0);
+        for (i,r) in routes.iter().enumerate(){
+            if loads[i]+p.demand[v]>p.capacity {continue;}
+            for j in 0..=r.len(){if !s.tick(){return false;}best=best.min((insert_cost(r,j,v,d),i,j));}
+        }
+        let (_,i,j)=best;
+        if i==routes.len(){routes.push(vec![]);loads.push(0);}
+        routes[i].insert(j,v);loads[i]+=p.demand[v];
+    }
+    true
+}
+pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut s = Search::new(budget);
     let d = distances(p);
     let mut routes = construct(p, &d, &mut s);
     descent(&mut routes,p,&d,&mut s);
+    let mut rng=Rng(seed.max(1)); let mut best=total(&routes,&d);
+    for _ in 0..32 {
+        if s.done() || d.len()<3 {break;}
+        let mut trial=routes.clone();
+        if !perturb(&mut trial,p,&d,&mut s,&mut rng){break;}
+        descent(&mut trial,p,&d,&mut s);
+        let value=total(&trial,&d);
+        if value<best {routes=trial;best=value;}
+    }
     (routes, s.moves)
 }
 
