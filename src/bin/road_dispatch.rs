@@ -73,13 +73,14 @@ fn main() {
     let start = Instant::now();
     // Only the revealed square matrix is transmitted. Decoding and all
     // policy-specific copies are inside the external decision clock.
-    let mut bytes = raw[1..].chunks_exact(4);
+    let (words, remainder) = raw[1..].as_chunks::<4>();
+    let mut bytes = words.iter();
     let mut matrix = |scale: f64| {
         (0..n)
             .map(|_| {
                 (0..n)
                     .map(|_| {
-                        let v = u32::from_le_bytes(bytes.next().unwrap().try_into().unwrap());
+                        let v = u32::from_le_bytes(*bytes.next().unwrap());
                         assert_ne!(v, u32::MAX, "unreachable arc");
                         v as f64 / scale
                     })
@@ -89,7 +90,7 @@ fn main() {
     };
     let minutes = matrix(60000.);
     let distance = matrix(300000.);
-    assert!(bytes.next().is_none() && bytes.remainder().is_empty());
+    assert!(bytes.next().is_none() && remainder.is_empty());
     let state = Snapshot {
         now,
         close,
