@@ -214,6 +214,8 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
         }}}
         if let Some((_,t))=best {plan=t;accepted.push(v);}
     }
+    let (alt,extra)=replan(m,seed);
+    if extra.len()>accepted.len() {return (alt,extra);}
     (plan, accepted)
 }
 
