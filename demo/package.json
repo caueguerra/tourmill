@@ -9,8 +9,9 @@
     "native": "RUSTC=\"$(rustup which --toolchain stable rustc)\" rustup run stable cargo build --locked --release --manifest-path ../Cargo.toml --target-dir ./target --bin tourmill",
     "format": "prettier --write --no-semi --single-quote --print-width 105 '*.{tsx,ts,css,html}' 'test/*.ts'",
     "build": "tsc && vite build",
-    "start": "npm run native && npm run build && node server.ts",
-    "test": "npm run native && node --test test/*.test.ts"
+    "economics": "RUSTC=\"$(rustup which --toolchain stable rustc)\" rustup run stable cargo build --locked --release --manifest-path ../src/economics/Cargo.toml --target-dir ./target/economics --bin economic_dispatch",
+    "start": "npm run native && npm run build && (npm run economics || export TOURMILL_REPLAY_ONLY=1; node server.ts)",
+    "test": "npm run native && npm run economics && node --test test/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.5",

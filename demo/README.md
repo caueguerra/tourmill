@@ -1,6 +1,6 @@
 # Tourmill Playground
 
-Explore two editable routing problems and two recorded dispatch days. The UI and local server live here. Only Capacity and Time windows call the repository’s unchanged release CLI.
+Explore two editable routing problems, two dispatch recordings and a synthetic economic dispatch day. All runtime data, fonts and solvers are local. The native economic policy runs only on **Apply**, not when viewing the example or repricing a fixed ledger.
 
 ## Launch
 
@@ -15,6 +15,29 @@ Open **http://127.0.0.1:4173/**. Use this exact address, not `localhost`: the se
 ```sh
 cd demo && npm ci && TOURMILL_DEMO_PORT=4174 npm start
 ```
+
+## Economics · 30-second walkthrough
+
+From the worktree root, with Node 24.2+, npm, Rust stable via rustup, a POSIX shell and Python 3.10+ (standard library only), launch this preview alongside the earlier demos:
+
+```sh
+cd demo && npm ci && TOURMILL_DEMO_PORT=4176 npm start
+```
+
+[Open Economics at minute 159](http://127.0.0.1:4176/#econ) (or [default port 4173](http://127.0.0.1:4173/#econ)). The development example is `econ-dev-04`, dense profile, seed `10831`. All amounts are **synthetic USD**. This is one hypothetical day, not a pricing trial.
+
+1. At minute 159, select **#128** (mandatory, courier), **#129** (no quote) and **#130** (declined). Compare delivery windows, margins, deadlines and the three finite slots. **Before decision** hides the batch outcomes; **Reveal decision** shows the actual partition. Inspect a van for locked actions and depot commitments. Navigate batches with the previous arrow and **Next batch**. The recorded actions have no rationale attached.
+2. Choose **Re-run dispatch → Half price → Apply**. The frozen candidate gets the changed quotes *before* deciding. In the tested run #130 switched to a courier. Select that change to revisit its batch. **Day summary** compares assignments, realized outcomes and invoices, including any changes in service. **Recording** is a scenario reference, not policy lift. Selecting Candidate, Road-first or Immediate cost under **Compare with** runs two complete, independent days under identical adjusted terms. The last policy is the `myopic` control. Wall time and occasionally decisions can vary under load; elapsed time covers the entire request and verification, while each batch reports its own native decision time.
+3. **Reset → Reprice decisions → No overtime or disruption charges** changes the recorded contribution from $1,031.90 to $1,143.03 without changing a single assignment. Repricing uses only recorded execution. This example has zero disruptions, so a different disruption rate alone cannot change its bill. No future invoices or cancellations appear on a pending order. The day-end view explicitly shows realized outcomes separately.
+
+Use Tab, Enter/Space on buttons, and arrow keys on sliders. **Share** stores only version, fixture ID, batch clock/reveal state, mode and bounded settings in the fragment. [Example half-price scenario](http://127.0.0.1:4176/#econ.v1.econ-dev-04.rerun.159.shown.candidate.recorded.50.65.3600.275). Reopening restores the assumptions, not a prior native result: press Apply to execute. Reset restores the original recording. Changing settings, switching modes, canceling or resetting invalidates any pending response.
+
+### Economic accounting and execution
+
+- The read-only example and Washington, DC directed table are bundled in the lazy Economics module. The schematic shows stop order, not street paths, scale or real-time vehicle positions. The day is not Bremen. Road inputs © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Geofabrik, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Demand, fees and costs are synthetic. No outside courier API or real customer data.
+- `economics.ts` independently checks the ledger against the original events, manifests, action partitions and executed legs. Net = earned margins (including initial deliveries) minus vehicle cost, overtime, courier invoices, decline penalties and disruption charges. Each truck’s millimeters × cents/km ÷ 1,000,000 and overtime milliseconds × cents/hour ÷ 3,600,000 round **separately**, half up. Normal wages through minute 165 are sunk. A cancellation before courier pickup voids the invoice; at/after pickup the fee remains due. Internal service transfers freight at start, canceled onboard freight stays until unload. Only completions earn margin. Fulfillment includes cancellations in the denominator; low margin means at most $12.50. Fleet costs are not per-order marginal costs.
+- `npm run economics` builds the isolated release `economic_dispatch` under `demo/target/economics`. `economic_bridge.py` reads only the fixed development example and DC table, uses the frozen `Account` oracle, and sends released-only numeric snapshots to a fresh process per batch. No research runners or finalizers are imported. The nine original events, capacities, windows and seed schedule are unchanged. Quotes scale from 10–300% with half-up cents; missing quotes stay missing. Vehicle, overtime and disruption rates are bounded at $5/km, $150/hour and $50/stop. The server uses the same loopback, origin, body and concurrency restrictions, an 8-second day watchdog, bounded output and cancellation of the bridge’s entire process group.
+- If Python or the isolated economics binary is unavailable, the example and repricing still work. Fix prerequisites and restart `npm start`. For an explicit offline fallback after `npm run build`, use `TOURMILL_REPLAY_ONLY=1 TOURMILL_DEMO_PORT=4176 node server.ts` from `demo/`. No UI policy substitutes for a missing solver. `npm test` needs all native prerequisites and checks the real endpoint, same-price controls, changed fees, cancellations, invalid inputs and exact recorded parity.
 
 ## Bremen · 30-second walkthrough
 

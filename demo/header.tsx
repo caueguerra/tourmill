@@ -1,7 +1,7 @@
 import { Copy, Layers, ChevronDown, RotateCcw, Share2 } from 'lucide-react'
 import mark from './mark.svg?no-inline'
 
-export type Mode = 'capacity' | 'windows' | 'dispatch'
+export type Mode = 'capacity' | 'windows' | 'dispatch' | 'economics'
 export type ModeProps = { mode: Mode; switchMode: (mode: Mode) => void; hash: string }
 export function Header({
   mode,
@@ -21,15 +21,15 @@ export function Header({
   copied: boolean
 }) {
   return (
-    <header>
+    <header data-mode={mode}>
       <div className="brand">
         <img src={mark} width="34" height="34" alt="" />
         Tourmill<span>Routing playground</span>
       </div>
       <div className="mode-picker" role="group" aria-label="Routing mode">
-        {(['capacity', 'windows', 'dispatch'] as const).map((key, i) => (
+        {(['capacity', 'windows', 'dispatch', 'economics'] as const).map((key, i) => (
           <button key={key} aria-pressed={mode === key} onClick={() => switchMode(key)}>
-            {['Capacity', 'Time windows', 'Dispatch replay'][i]}
+            {['Capacity', 'Time windows', 'Dispatch replay', 'Economics'][i]}
           </button>
         ))}
       </div>
@@ -50,7 +50,9 @@ export function Header({
           <ChevronDown />
         </label>
       ) : (
-        <span className="record-label">Recorded simulation · dev-03</span>
+        <span className="record-label">
+          {mode === 'economics' ? 'Synthetic USD · econ-dev-04' : 'Recorded simulation · dev-03'}
+        </span>
       )}
       <div className="actions">
         <button onClick={reset}>

@@ -1,4 +1,4 @@
-import { Activity, useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { Activity, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Check,
@@ -16,6 +16,7 @@ import { TimedWorkspace } from './timed-workspace.tsx'
 import './style.css'
 import './windows.css'
 import './dispatch.css'
+import './economics.css'
 import { decode, encode, generate, presets, type Scenario } from './scenario.ts'
 import { latest, nativeSolve, type Solver } from './solver.ts'
 import { snapshot, type Snapshot } from './vehicles.ts'
@@ -345,17 +346,24 @@ function Capacity({ solve, ...mode }: ModeProps & { solve: Solver }) {
     </>
   )
 }
+const Economics = lazy(() => import('./econ-workspace.tsx'))
 function hashMode(): Mode {
+  if (location.hash.startsWith('#econ')) return 'economics'
   if (location.hash.startsWith('#dispatch')) return 'dispatch'
   return location.hash.startsWith('#tw2.') ? 'windows' : 'capacity'
 }
 function App() {
   const [mode, setMode] = useState(hashMode)
-  const [revision, reload] = useState({ capacity: 0, windows: 0, dispatch: 0 })
+  const [visitedEconomics, visited] = useState(false)
+  useEffect(() => {
+    if (mode === 'economics') visited(true)
+  }, [mode])
+  const [revision, reload] = useState({ capacity: 0, windows: 0, dispatch: 0, economics: 0 })
   const [links, setLinks] = useState(() => ({
     capacity: '',
     windows: '',
     dispatch: '',
+    economics: '',
     [mode]: location.hash,
   }))
   useEffect(() => {
@@ -385,6 +393,13 @@ function App() {
       </Activity>
       <Activity mode={mode === 'dispatch' ? 'visible' : 'hidden'}>
         <DispatchWorkspace {...props} key={revision.dispatch} hash={links.dispatch} />
+      </Activity>
+      <Activity mode={mode === 'economics' ? 'visible' : 'hidden'}>
+        <Suspense fallback={<p role="status">Checking economic ledger…</p>}>
+          {(visitedEconomics || mode === 'economics') && (
+            <Economics {...props} key={revision.economics} hash={links.economics} />
+          )}
+        </Suspense>
       </Activity>
     </>
   )

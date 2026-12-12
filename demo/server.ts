@@ -1,3 +1,5 @@
+import { inputs, type Inputs } from './econ-settings.ts'
+import { simulate, ready, recovery } from './econ-process.ts'
 import { execFile } from 'node:child_process'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
@@ -58,7 +60,7 @@ function invoke(input: Scenario | TimedInput, signal: AbortSignal) {
   })
 }
 
-export function playground() {
+export function playground(economics = ready()) {
   let active = 0
   const server = createServer({ requestTimeout: 5000, headersTimeout: 5000 }, async (req, res) => {
     const authority = `${host}:${req.socket.localPort}`
@@ -81,25 +83,45 @@ export function playground() {
     if (req.method === 'GET' && (url === '/' || /^\/assets\/[\w.-]+\.(js|css|woff2|svg)$/.test(url))) {
       const file = url === '/' ? 'index.html' : url
       try {
-        return reply(200, await readFile(join(import.meta.dirname, 'dist', file)), types[extname(file)])
+        const asset = await readFile(join(import.meta.dirname, 'dist', file))
+        // Advertise capability in the page. Reading the example requires no API requests.
+        return reply(
+          200,
+          file === 'index.html'
+            ? asset
+                .toString()
+                .replace(
+                  '<head>',
+                  `<head><meta name="economic-engine" content="${economics ? 'ready' : 'offline'}">`,
+                )
+            : asset,
+          types[extname(file)],
+        )
       } catch {
         return reply(404, 'Missing assets. Run npm start in demo/.')
       }
     }
-    if ((url !== '/solve' && url !== '/solve/windows') || req.method !== 'POST')
+    const economic = url === '/solve/economics'
+    if ((!economic && url !== '/solve' && url !== '/solve/windows') || req.method !== 'POST')
       return reply(404, 'Not found.')
     if (req.headers.origin !== `http://${authority}`) return reply(403, 'Invalid origin.')
     if (req.headers['content-type'] !== 'application/json') return reply(415, 'Expected JSON.')
     if (Number(req.headers['content-length']) > maxBody) return reply(413, 'Scenario too large.')
-    let input: Scenario | TimedInput
+    let input: Scenario | TimedInput | Inputs
     try {
       let body = ''
       for await (const chunk of req) {
         body += chunk.toString('latin1')
         if (body.length > maxBody) return reply(413, 'Scenario too large.')
       }
-      input = url === '/solve/windows' ? validateTimed(JSON.parse(body)) : validate(JSON.parse(body))
+      const value = JSON.parse(body)
+      input = economic
+        ? inputs(value)
+        : url === '/solve/windows'
+          ? validateTimed(value)
+          : validate(value)
     } catch {
+      if (economic) return reply(400, 'Invalid fixture, rate or policy.')
       return reply(
         400,
         url === '/solve/windows'
@@ -112,6 +134,15 @@ export function playground() {
     res.once('close', () => controller.abort())
     active++
     try {
+      if ('fixture' in input) {
+        if (!economics) return reply(503, recovery)
+        try {
+          return reply(200, await simulate(input, controller.signal), 'application/json')
+        } catch (error) {
+          if (!res.destroyed) return reply(503, (error as Error).message)
+          return
+        }
+      }
       const report = await invoke(input, controller.signal)
       if (report === null) reply(204, '')
       else reply(200, report)
@@ -125,7 +156,7 @@ export function playground() {
     }
   })
   server.maxConnections = 24
-  server.setTimeout(6000)
+  server.setTimeout(10000)
   return server
 }
 
