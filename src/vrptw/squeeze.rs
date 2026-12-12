@@ -20,6 +20,17 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
         let mut order: Vec<_> = (0..plan.len()).collect();
         order.sort_by_key(|&i| plan[i].len());
         let mut left = plan.remove(order[attempt % order.len()]);
+        if steps==1200 && attempt%2==1 {
+            // Partition the backlog by scarcity using route-specific slack.
+            let labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
+            left.sort_by_cached_key(|&v| {
+                let mut slots=0;
+                for (j,r) in plan.iter().enumerate(){
+                    for k in 0..=r.len(){slots+=usize::from(m.insert(r,&labels[j],v,k).is_some());}
+                }
+                std::cmp::Reverse(slots)
+            });
+        }
         let mut last = usize::MAX;
         let mut displaced=0usize;
         for step in 0..steps {
