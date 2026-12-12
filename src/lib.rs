@@ -130,19 +130,68 @@ fn two_opt(r: &mut [usize], d: &Dist, s: &mut Search) {
     }
 }
 
+fn load(r:&[usize],p:&Problem)->i32 { r.iter().map(|&v|p.demand[v]).sum() }
+fn insert_cost(r:&[usize],i:usize,v:usize,d:&Dist)->i32 {
+    let (a,b)=edge(r,i); d[a][v]+d[v][b]-d[a][b]
+}
+fn remove_cost(r:&[usize],i:usize,d:&Dist)->i32 {
+    let (a,v)=edge(r,i); let b=edge(r,i+1).1;
+    d[a][b]-d[a][v]-d[v][b]
+}
+fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)->bool {
+    let spare=p.capacity-load(b,p);
+    let mut best=(0,0,0);
+    for (i,&v) in a.iter().enumerate() {
+        if p.demand[v]>spare {continue;}
+        let base=remove_cost(a,i,d);
+        for j in 0..=b.len() {
+            if !s.tick(){return false;}
+            best=best.min((base+insert_cost(b,j,v,d),i,j));
+        }
+    }
+    if best.0>=0 {return false;}
+    b.insert(best.2,a.remove(best.1));
+    true
+}
+fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search) {
+    for r in routes.iter_mut(){two_opt(r,d,s);}
+    let mut changed=true;
+    while changed && !s.done() {
+        changed=false;
+        for i in 0..routes.len(){
+            for j in 0..routes.len(){
+                if i==j {continue;}
+                let (left,right)=routes.split_at_mut(i.max(j));
+                let (a,b)=if i<j {(&mut left[i],&mut right[0])} else {(&mut right[0],&mut left[j])};
+                if improve(a,b,p,d,s) {
+                    two_opt(a,d,s); two_opt(b,d,s); changed=true;
+                }
+            }
+        }
+    }
+    routes.retain(|r|!r.is_empty());
+}
 pub fn solve(p: &Problem, _seed: u64, budget: Budget) -> (Routes, u64) {
     let mut s = Search::new(budget);
     let d = distances(p);
     let mut routes = construct(p, &d, &mut s);
-    for r in &mut routes {
-        two_opt(r, &d, &mut s);
-    }
+    descent(&mut routes,p,&d,&mut s);
     (routes, s.moves)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn cost(r:&[usize],d:&Dist)->i32 {(0..=r.len()).map(|k| {let (a,b)=edge(r,k);d[a][b]}).sum()}
+    #[test]
+    fn deltas(){
+        let p=Problem{capacity:10,demand:vec![0,1,2,3,2,1],xy:vec![(0,0),(4,1),(7,3),(0,7),(3,2),(1,8)]};
+        let d=distances(&p); let a=vec![1,2,3]; let b=vec![4,5];
+        for i in 0..a.len(){for j in 0..=b.len(){
+            let (mut x,mut y)=(a.clone(),b.clone()); y.insert(j,x.remove(i));
+            assert_eq!(cost(&x,&d)+cost(&y,&d)-cost(&a,&d)-cost(&b,&d),remove_cost(&a,i,&d)+insert_cost(&b,j,a[i],&d));
+        }}
+    }
     #[test]
     fn replay() {
         let p = Problem {
