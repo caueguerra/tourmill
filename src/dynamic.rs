@@ -417,7 +417,9 @@ fn policy(m: &Model, seed: u64) -> (Plan, Trip) {
             if trips[k].len()!=1 || !accepted.contains(&trips[k][0]) {continue;}
             let v=trips[k][0];let mut t=trips.clone();t.remove(k);
             let loss=m.route(i,trips).unwrap().1-m.route(i,&t).unwrap().1;
-            if loss>80. && avoid.is_none_or(|(c,_,_,_)|loss>c){avoid=Some((loss,i,k,v));}
+            let radius=m.d[0][v];
+            let isolated = m.state.jobs.iter().enumerate().skip(1).filter(|(u,x)| *u!=v && x.release>0. && m.d[v][*u]<radius*0.4).count()<=1;
+            if (loss>80. || (isolated && loss>60.)) && avoid.is_none_or(|(c,_,_,_)|loss>c){avoid=Some((loss,i,k,v));}
         }}
         if let Some((_,i,k,v))=avoid{plan[i].remove(k);accepted.retain(|&u|u!=v);}
     }
