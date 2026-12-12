@@ -1,5 +1,6 @@
 //! Single-threaded CVRP solver. Routes contain customer IDs; depot 0 is implicit.
 mod pool;
+mod window;
 use std::time::{Duration, Instant};
 
 pub struct Problem {
@@ -25,7 +26,10 @@ impl Search {
     fn new(budget: Budget) -> Self {
         let (until, limit) = match budget {
             Budget::Wall(t) => (
-                Some(Instant::now() + t.saturating_sub((t * 35 / 1000).max(Duration::from_millis(4)))),
+                Some(
+                    Instant::now()
+                        + t.saturating_sub((t * 35 / 1000).max(Duration::from_millis(4))),
+                ),
                 u64::MAX,
             ),
             Budget::Moves(n) => (None, n),
@@ -78,12 +82,16 @@ fn construct(p: &Problem, d: &Dist, s: &mut Search) -> Routes {
     // Stable counting sort preserves lexicographic ties from generation order.
     let span = d[0].iter().max().copied().unwrap_or(0) as usize * 2;
     if span <= n * 64 {
-        let mut buckets=vec![Vec::new();span+1];
-        for (delta,i,j) in savings.drain(..) {
-            if delta<=0 { buckets[(-delta) as usize].push((delta,i,j)); }
+        let mut buckets = vec![Vec::new(); span + 1];
+        for (delta, i, j) in savings.drain(..) {
+            if delta <= 0 {
+                buckets[(-delta) as usize].push((delta, i, j));
+            }
         }
         savings.extend(buckets.into_iter().rev().flatten());
-    } else {savings.sort_unstable();}
+    } else {
+        savings.sort_unstable();
+    }
     for (delta, i, j) in savings {
         if delta > 0 || !s.tick() {
             break;
@@ -222,10 +230,12 @@ fn improve(
     let mut incoming = vec![None; b.len()];
     let mut evict = [0i32; 64];
     if b.len() <= evict.len() {
-        for (j,slot) in evict.iter_mut().take(b.len()).enumerate() { *slot=remove_cost(b,j,d); }
+        for (j, slot) in evict.iter_mut().take(b.len()).enumerate() {
+            *slot = remove_cost(b, j, d);
+        }
     }
     for (i, &u) in a.iter().enumerate() {
-        let removal=remove_cost(a,i,d);
+        let removal = remove_cost(a, i, d);
         let mut outgoing = None;
         for (j, &v) in b.iter().enumerate() {
             if !s.tick() {
@@ -234,10 +244,12 @@ fn improve(
             let diff = p.demand[u] - p.demand[v];
             if diff <= spare && -diff <= room {
                 let x = *incoming[j].get_or_insert_with(|| cheapest(a, v, d));
-                if b.len()<=evict.len() {
+                if b.len() <= evict.len() {
                     // Any missed improvement must involve a new gap edge.
-                    let bound=replace(a,i,v,d).min(removal+x.0)+evict[j]-1;
-                    if bound>=swap.0.min(best.0) {continue;}
+                    let bound = replace(a, i, v, d).min(removal + x.0) + evict[j] - 1;
+                    if bound >= swap.0.min(best.0) {
+                        continue;
+                    }
                 }
                 let y = *outgoing.get_or_insert_with(|| cheapest(b, u, d));
                 swap = swap.min((cached(a, i, v, d, x) + cached(b, j, u, d, y), i, j));
@@ -246,15 +258,22 @@ fn improve(
     }
     let mut tail = (0, 0, 0);
     let mut qa = p.capacity - room;
-    let mut lower=0;
-    let mut top=p.capacity-spare;
+    let mut lower = 0;
+    let mut top = p.capacity - spare;
     for i in 0..=a.len() {
-        while top-qa>room && lower<b.len() {top-=p.demand[b[lower]];lower+=1;}
-        let mut qb=top;
+        while top - qa > room && lower < b.len() {
+            top -= p.demand[b[lower]];
+            lower += 1;
+        }
+        let mut qb = top;
         for j in lower..=b.len() {
-            if qa - qb > spare {break;}
+            if qa - qb > spare {
+                break;
+            }
             if qb - qa <= room {
-                if !s.tick() {return false;}
+                if !s.tick() {
+                    return false;
+                }
                 tail = tail.min((cross(a, i, b, j, d), i, j));
             }
             if let Some(&v) = b.get(j) {
@@ -304,26 +323,40 @@ fn descent(
         active.push(changed);
     }
     let n = routes.len();
-    let words=n.div_ceil(64);
-    let mut dirty=vec![0u64;n*words];
-    let mark=|dirty:&mut [u64],i:usize| {
-        dirty[i*words..(i+1)*words].fill(!0);
-        for row in dirty.chunks_exact_mut(words){row[i/64]|=1<<(i%64);}
+    let words = n.div_ceil(64);
+    let mut dirty = vec![0u64; n * words];
+    let mark = |dirty: &mut [u64], i: usize| {
+        dirty[i * words..(i + 1) * words].fill(!0);
+        for row in dirty.chunks_exact_mut(words) {
+            row[i / 64] |= 1 << (i % 64);
+        }
     };
-    for (i,&changed) in active.iter().enumerate(){if changed{mark(&mut dirty,i);}}
+    for (i, &changed) in active.iter().enumerate() {
+        if changed {
+            mark(&mut dirty, i);
+        }
+    }
     let mut changed = true;
     while changed && !s.done() {
         changed = false;
         for i in 0..routes.len() {
-            let mut cursor=0;
-            while cursor<n {
-                let idx=i*words+cursor/64;
-                let bits=dirty[idx]&(!0u64<<(cursor%64));
-                if bits==0 {cursor=(cursor/64+1)*64;continue;}
-                let j=cursor/64*64+bits.trailing_zeros() as usize;
-                if j>=n {break;}
-                cursor=j+1;dirty[idx]&=!(1<<(j%64));
-                if i==j {continue;}
+            let mut cursor = 0;
+            while cursor < n {
+                let idx = i * words + cursor / 64;
+                let bits = dirty[idx] & (!0u64 << (cursor % 64));
+                if bits == 0 {
+                    cursor = (cursor / 64 + 1) * 64;
+                    continue;
+                }
+                let j = cursor / 64 * 64 + bits.trailing_zeros() as usize;
+                if j >= n {
+                    break;
+                }
+                cursor = j + 1;
+                dirty[idx] &= !(1 << (j % 64));
+                if i == j {
+                    continue;
+                }
                 let (left, right) = routes.split_at_mut(i.max(j));
                 let (a, b) = if i < j {
                     (&mut left[i], &mut right[0])
@@ -333,8 +366,16 @@ fn descent(
                 if !prior.is_empty() && !a.iter().any(|&u| b.iter().any(|&v| nearby[u][v])) {
                     continue;
                 }
-                if improve(a,b,p,d,s,dirty[j*words+i/64]&(1<<(i%64))!=0) {
-                    mark(&mut dirty,i);mark(&mut dirty,j);
+                if improve(
+                    a,
+                    b,
+                    p,
+                    d,
+                    s,
+                    dirty[j * words + i / 64] & (1 << (i % 64)) != 0,
+                ) {
+                    mark(&mut dirty, i);
+                    mark(&mut dirty, j);
                     two_opt(a, d, s);
                     two_opt(b, d, s);
                     changed = true;
@@ -502,10 +543,10 @@ pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
     let mut nearby = vec![vec![false; d.len()]; d.len()];
     for (i, row) in d.iter().enumerate().skip(1) {
         let mut list: Vec<_> = (1..d.len()).collect();
-        if fast && list.len()>28 {
-            list.select_nth_unstable_by_key(28, |&v| (row[v],v));
+        if fast && list.len() > 28 {
+            list.select_nth_unstable_by_key(28, |&v| (row[v], v));
             list.truncate(28);
-            list.sort_unstable_by_key(|&v| (row[v],v));
+            list.sort_unstable_by_key(|&v| (row[v], v));
         } else {
             list.sort_unstable_by_key(|&v| row[v]);
         }
@@ -553,11 +594,16 @@ pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
     let mut rounds = 0;
     while !s.done() && d.len() >= 3 {
         rounds += 1;
-        if first.is_none() && (!fast || rounds >= 64)
+        if first.is_none()
+            && (!fast || rounds >= 64)
             && (!fast || !promoted)
             && (halfway.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit / 2)
         {
-            first = Some(if fast {routes.clone()} else {std::mem::replace(&mut routes, start_routes.clone())});
+            first = Some(if fast {
+                routes.clone()
+            } else {
+                std::mem::replace(&mut routes, start_routes.clone())
+            });
             best = total(&routes, &d);
             excursion = None;
             rng = Rng(seed.wrapping_mul(0x9e3779b97f4a7c15).max(1));
@@ -750,6 +796,14 @@ pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
     s.until = finish;
     s.limit = limit;
     cycles(&mut routes, p, &d, &mut s, &nearby);
+    if fast {
+        for r in &mut routes {
+            if s.done() {
+                break;
+            }
+            window::polish(r, &d, &mut s);
+        }
+    }
     let cost = total(&routes, &d);
     observe(cost);
     Report {
