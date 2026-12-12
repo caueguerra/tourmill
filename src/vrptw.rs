@@ -295,8 +295,12 @@ pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
     let mut routes = (0..3).find_map(|policy| construct(&m, &mut s, policy))?;
     let first = start.elapsed();
     reduce(&m,&mut s,&mut routes);
+    relocate(&m,&mut s,&mut routes);
+    reduce(&m,&mut s,&mut routes);
     for policy in 1..=2 {
         if let Some(mut trial)=construct(&m,&mut s,policy){
+            reduce(&m,&mut s,&mut trial);
+            relocate(&m,&mut s,&mut trial);
             reduce(&m,&mut s,&mut trial);
             if better(&m,&trial,&routes){routes=trial;}
         }
