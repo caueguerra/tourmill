@@ -749,6 +749,26 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
             routes = candidate;
         }
     }
+    // Explore small order changes after closing assignment search. Exact
+    // service labels permit the best feasible position, not only reversal.
+    while !s.done() {
+        let mut t = routes.clone();
+        let center = 1+rng.pick(m.d.len()-1);
+        let mut left:Route=(1..m.d.len()).collect();
+        left.sort_by(|&a,&b|m.d[center][a].total_cmp(&m.d[center][b]));
+        left.truncate(2+rng.pick(8));
+        for r in &mut t {r.retain(|v| !left.contains(v));}
+        let mut complete=true;
+        while !left.is_empty(){
+            let v=left.swap_remove(rng.pick(left.len()));let mut best=(f64::INFINITY,0,0);
+            for (j,r) in t.iter().enumerate(){let l=m.labels(r);
+                for i in 0..=r.len(){if let Some((c,_))=m.insert(r,&l,v,i){if c<best.0 {best=(c,j,i);}}}
+            }
+            if !best.0.is_finite(){complete=false;break;}
+            t[best.1].insert(best.2,v);
+        }
+        if complete {t.retain(|r|!r.is_empty());relocate(&m,&mut s,&mut t);if better(&m,&t,&routes){routes=t;}}
+    }
     Some(Report {
         routes,
         first,
