@@ -454,6 +454,48 @@ mod tests {
         }
     }
     #[test]
+    fn randomized_screen_preserves_all_legal_slots() {
+        let mut x = 723u64;
+        let mut draw = || {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            (x % 16 + 1) as f64
+        };
+        for _ in 0..256 {
+            let mut s = fixture();
+            for (i, row) in s.minutes.iter_mut().enumerate() {
+                for (j, v) in row.iter_mut().enumerate() {
+                    if i != j {
+                        *v = draw();
+                    }
+                }
+            }
+            for k in 0..4 {
+                for i in 0..4 {
+                    for j in 0..4 {
+                        s.minutes[i][j] = s.minutes[i][j].min(s.minutes[i][k] + s.minutes[k][j]);
+                    }
+                }
+            }
+            s.jobs[3].open = draw();
+            s.jobs[3].due = s.jobs[3].open + draw() + 10.;
+            s.jobs[3].demand = draw() as usize % 3 + 1;
+            let m = Model::new(&s, Instant::now() + Duration::from_secs(1));
+            let mut plan = s.plan.clone();
+            let base = m.route(0, &plan[0]).unwrap();
+            let exact = m.slots(&mut plan, 3);
+            let slots = placement(&m, &mut plan, 3, &[base], 2.);
+            assert_eq!(exact.len(), slots.len());
+            assert!(exact.iter().all(|s| slots.iter().any(|(a, _)| (
+                s.i, s.k, s.j, s.finish, s.extra
+            ) == (
+                a.i, a.k, a.j, a.finish, a.extra
+            ))));
+            assert_eq!(plan, s.plan);
+        }
+    }
+    #[test]
     fn asymmetric_return_and_insertion() {
         let mut state = fixture();
         for limit in [28., 32., 33., 60.] {
