@@ -1,4 +1,8 @@
-# Paused after #100 · Wave 2 complete
+# Wave 3 · fast routing (#101–150 only)
+
+Native segment tourmill-cvrp-wave3-fast, gap_100ms_pct lower. Segment cap 50; 100 prior experiments. Do not initialize again. Original 12 dev, both Wave 2 seeds, two 100ms panels per run. Prospective winners need to beat the last keep on another paired panel and pass a full one-second dev guard against the immutable Wave 2 source. If regression >0.05 pp repeat both, veto confirmed or pooled regression >0.05. Vetoes appear as checks_failed. Periodic curves #115/130/145/150. Raw evidence target/fast/<global-run>. No solver access to files or tags or score data, no network, one solver thread. Timer from parsed input through returned routes. Only optimize Rust solver and tests. Never rerun earlier holdouts. See bench/fast.py and wave3.json. Holdout locked until global 150: remaining unused X maps skew small (109–392), eight <200 customers, eight 200–299, four 300+. Original Wave 2 and margin-only adaptation rebuilt from tag. No changes to old reports or verifier. After #150 check report/wave3 and target/fast/final.log before any action; one-shot only. Pause, no further segment.
+
+# Archived: paused after #100 · Wave 2 complete
 
 Do not rerun final2.py or use either spent holdout for selection. See report/wave2/README.md and bench/audit2.py. Wave 2 met the holdout target but missed the automatic continuation threshold. No Wave 3 segment opened. Stronger changes: soft overload repair (#67), short excursions (#71), independent basin component recombination (#78). #93 did not confirm on paired repeat; #98 was tests only, not an algorithm improvement. The 50-attempt segment below is archived.
 

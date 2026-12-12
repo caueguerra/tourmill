@@ -1,3 +1,3 @@
-# Paused at 50; no more attempts on this protocol
+# Wave 3 plan
 
-For a separately authorized future study, freeze a new test panel before any changes. Compare generalization with more development seeds and report paired uncertainty across maps, not just seeds. Investigate independent populations with diversity control rather than the historical-incumbent archive from #27. Compare pinned PyVRP only with matched X rounding, free fleet, timing boundary, thread count and independent verification. See prompt and log for prior failures.
+Separate timing margin from algorithmic gain. Measure construction latency and progress, avoid restarting before a basin matures, amortize recombination. Test sparse savings, geometric candidates, incremental invalidation, bounded reconstruction, short controlled overload and connected hierarchy. Keep the 1s incumbent policy unless paired evidence supports a change. Compare current external builds on all matched budgets after the freeze.

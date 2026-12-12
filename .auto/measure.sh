@@ -3,4 +3,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
 cargo build --release --locked --quiet
-python3 bench/wave2.py
+python3 bench/fast.py
