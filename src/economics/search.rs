@@ -80,7 +80,21 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
             if score>gain+EPS {gain=score;winner=Some(x);}
         }
     }
-    winner.unwrap_or(best)
+    let best=winner.unwrap_or(best);
+    let mut score=value(m,q,&best);let mut next=None;
+    for &v in best.declined.iter().chain(&best.external){
+        for &(i,k,j) in &slots {
+            let mut plan=best.plan.clone();let u=plan[i][k][j];plan[i][k][j]=v;
+            if m.route(i,&plan[i]).is_none(){continue;}
+            for s in m.slots(&mut plan,u){
+                let mut p=plan.clone();s.put(&mut p,u);
+                let mut inside=best.internal.clone();inside.push(v);
+                let x=finish(m,q,p,inside);let gain=value(m,q,&x);
+                if gain>score+EPS {score=gain;next=Some(x);}
+            }
+        }
+    }
+    next.unwrap_or(best)
 }
 
 fn rescue(m:&Model,q:&Market,mut best:Answer)->Answer {
