@@ -62,12 +62,29 @@ fn regret(m:&Model,q:&Market)->Answer {
     finish(m,q,plan,accepted)
 }
 
+fn combine(m:&Model,q:&Market,a:Answer,b:Answer)->Answer {
+    let mut top=value(m,q,&a).max(value(m,q,&b));let mut hybrid=None;
+    let diff:Vec<_>=(0..a.plan.len()).filter(|&i|a.plan[i]!=b.plan[i]).collect();
+    if diff.len()<=8 {
+        for mask in 1..(1<<diff.len())-1 {
+            let mut plan=a.plan.clone();
+            for (bit,&i) in diff.iter().enumerate(){if mask&(1<<bit)!=0 {plan[i].clone_from(&b.plan[i]);}}
+            let mut seen=vec![false;m.d.len()];
+            if plan.iter().flatten().flatten().any(|&v|std::mem::replace(&mut seen[v],true)){continue;}
+            if m.state.plan.iter().flatten().flatten().any(|&v|!seen[v]) {continue;}
+            let inside=m.state.new.iter().copied().filter(|&v|seen[v]).collect();
+            let x=finish(m,q,plan,inside);let score=value(m,q,&x);
+            if score>top+EPS {top=score;hybrid=Some(x);}
+        }
+    }
+    if let Some(x)=hybrid {x} else if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a}
+}
+
 pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
     let a=rescue(m,q,improve(m,q,road(m,q,seed)));
     let b=rescue(m,q,improve(m,q,myopic(m,q)));
-    let mut best=if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a};
     let c=rescue(m,q,improve(m,q,regret(m,q)));
-    if value(m,q,&c)>value(m,q,&best)+EPS {best=c;}
+    let best=combine(m,q,combine(m,q,a,b),c);
     let base=&best.plan;
     let slots:Vec<_>=base.iter().enumerate().flat_map(|(i,t)|t.iter().enumerate().skip(1).flat_map(move |(k,r)|(0..r.len()).map(move |j|(i,k,j)))).collect();
     let mut gain=value(m,q,&best);let mut winner=None;
