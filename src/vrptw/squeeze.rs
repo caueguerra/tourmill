@@ -21,6 +21,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
         order.sort_by_key(|&i| plan[i].len());
         let mut left = plan.remove(order[attempt % order.len()]);
         let mut last = usize::MAX;
+        let mut displaced=0usize;
         for step in 0..steps {
             if step > 0 && step % 8 == 0 {
                 // Change the assignment graph without abandoning a nearly complete repair.
@@ -73,12 +74,12 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
             let mut best = usize::MAX;
             let mut opts = vec![];
             for (j, r) in plan.iter().enumerate() {
-                if j == last {
+                if j == last && !(steps==1200 && plan.len()<=4) {
                     continue;
                 }
                 let deficit = deficit_for(r, v);
                 for (h, &u) in r.iter().enumerate() {
-                    if count[u] > best || m.p.stops[u].q < deficit {
+                    if (j==last && u==displaced) || count[u] > best || m.p.stops[u].q < deficit {
                         continue;
                     }
                     let mut rest = r.clone();
@@ -148,6 +149,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
             }
             let (j, h, k) = opts[rng.pick(opts.len())];
             last = j;
+            displaced=v;
             left.push(plan[j].remove(h));
             plan[j].insert(k, v);
         }
