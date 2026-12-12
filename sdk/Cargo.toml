@@ -1,0 +1,12 @@
+[package]
+name = "tourmill-sdk"
+version = "0.1.0-rc.1"
+edition = "2021"
+publish = false
+
+[dependencies]
+tourmill = { path = ".." }
+
+[[example]]
+name = "latency"
+path = "../benchmarks/sdk/latency.rs"

@@ -1,0 +1,31 @@
+{
+  "python": "3.12.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "seed": 7301,
+  "moves": 2000,
+  "import_ms": 8.588709,
+  "layers": {
+    "core": {
+      "cold_us": 118.917,
+      "warm_trials": 101,
+      "p50_us": 18.75,
+      "p95_us": 24.5,
+      "cost": 475
+    },
+    "sdk": {
+      "cold_us": 85.167,
+      "warm_trials": 101,
+      "p50_us": 20.333,
+      "p95_us": 28.292,
+      "cost": 475
+    },
+    "python": {
+      "cold_us": 139.542,
+      "warm_trials": 101,
+      "p50_us": 24.417,
+      "p95_us": 30.208,
+      "cost": 475
+    }
+  }
+}

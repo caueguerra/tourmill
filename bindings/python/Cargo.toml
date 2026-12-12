@@ -1,0 +1,13 @@
+[package]
+name = "tourmill-python"
+version = "0.1.0-rc.1"
+edition = "2021"
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+tourmill-sdk = { path = "../../sdk" }
+pyo3 = { version = "=0.27.2", features = ["extension-module"] }
