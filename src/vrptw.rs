@@ -751,11 +751,17 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     }
     // Explore small order changes after closing assignment search. Exact
     // service labels permit the best feasible position, not only reversal.
+    let mut polish_round=0usize;
     while !s.done() {
+        polish_round+=1;
         let mut t = routes.clone();
         let center = 1+rng.pick(m.d.len()-1);
         let mut left:Route=(1..m.d.len()).collect();
-        left.sort_by(|&a,&b|m.d[center][a].total_cmp(&m.d[center][b]));
+        if polish_round.is_multiple_of(3) {
+            let mut clock=vec![0.;m.d.len()];
+            for r in &t {let labels=m.labels(r);for (i,&v) in r.iter().enumerate(){clock[v]=labels.depart[i+1];}}
+            left.sort_by(|&a,&b|(clock[a]-clock[center]).abs().total_cmp(&(clock[b]-clock[center]).abs()));
+        }else{left.sort_by(|&a,&b|m.d[center][a].total_cmp(&m.d[center][b]));}
         left.truncate(2+rng.pick(8));
         for r in &mut t {r.retain(|v| !left.contains(v));}
         let mut complete=true;
