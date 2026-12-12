@@ -1,3 +1,7 @@
+# Closed at #300 · Wave 6A
+
+All 216 journaled episodes were verified. Do not issue further trials or start another segment. Offline audit only: `python3 bench/road/final.py audit`. See [findings](../report/wave6/CLOSEOUT.md). The original research instructions below are historical.
+
 # Wave 6A · static road dispatch
 
 Native `tourmill-road-wave6`, runs #251–300 inclusive, failures count. No further segment, pushes, external routing, prior holdout runs or changes to earlier drivers or CLI protocols. Wave 5 files archived in .auto/archive/wave5. Use native run_experiment only with .auto/measure.sh, .auto/checks.sh. After first passing baseline only edit src/road/candidate.rs and additive tests. No future state, ID/seed specialization, network, filesystem or cross-run information in policy. One fresh process per decision, one thread. Controls are the first passing road binary in modes insertion and wave5. Pair all proposed keeps against the previous keep on identical full development keys, alternating order; reject reversals or ties.

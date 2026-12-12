@@ -1,12 +1,20 @@
 # Tourmill
 
-A single-threaded Rust solver for capacitated routing, time windows and dynamic delivery dispatch. Five research waves are complete. The experiment log stops at #250.
+A single-threaded Rust solver for capacitated routing, time windows and dynamic delivery dispatch. Research is paused at attempt #300.
+
+## Wave 6A · static road dispatch
+
+On 24 fresh synthetic demand days in Luxembourg City and Vaduz, each with three policy seeds, the new policy completed **5,606 incoming deliveries** versus **5,548** for the road-adapted Wave 5 control. Both used 492 active truck-days. The new policy drove 371 km farther and disrupted 176 more stops across the panel. All 2,160 decisions across three policies passed verification under 100 ms.
+
+[Findings and limitations](report/wave6/CLOSEOUT.md) · [Per-area results](report/wave6/README.md) · [Development replay](report/wave6/development-replay.json) · [Road data and build instructions](bench/road/README.md)
+
+Static roads © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, via Geofabrik. The benchmark does not model live traffic. `python3 bench/road/final.py audit` verifies saved decisions offline without issuing new trials.
 
 ## Wave 5 · dynamic dispatch
 
 On 24 synthetic holdout days × three policy seeds, Tourmill accepted **4,684 of 6,090** new requests and delivered **4,616** after cancellations. That’s 557 more deliveries than cheapest insertion and 204 more than constrained replanning, with the same 504 active truck-days. The tradeoff: 2,265 disrupted stops versus zero for insertion and 4,749 for replanning. All 2,160 decisions across the three policies passed the simulator; the champion’s slowest decision took 5.16 ms against a 100 ms limit.
 
-[Wave 5 report](report/wave5/README.md) · [Protocol](.auto/prompt.md) · [Offline Playground replay and schema](replay/README.md) · [Frozen manifest](wave5.json)
+[Wave 5 report](report/wave5/README.md) · [Protocol](.auto/archive/wave5/prompt.md) · [Offline Playground replay and schema](replay/README.md) · [Frozen manifest](wave5.json)
 
 `python3 bench/dynamic/final.py audit` verifies saved decisions without running a policy. Build `dispatch` with `cargo build --release --locked`; `python3 bench/dynamic/checks.py` checks the physical model, causality and development replay. The separate `dispatch policy` and `dispatch replan` entry points consume numeric snapshots from the simulator, not a live API. No prior CLI format changed.
 

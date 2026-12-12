@@ -1,0 +1,593 @@
+{
+  "failures": [],
+  "groups": {
+    "all": {
+      "methods": {
+        "insertion": {
+          "requests_offered": 6666,
+          "accepted": 5145,
+          "rejected": 1521,
+          "completed": 5082,
+          "canceled_after_accept": 63,
+          "initial_completed": 3618,
+          "initial_canceled": 126,
+          "disrupted_stops": 0,
+          "active_vehicles": 492,
+          "meters": 44254115.244,
+          "drive_seconds": 4205945.373000001,
+          "wait_seconds": 38357.09699999999,
+          "road_dispatch_score": 1521.0000072260575,
+          "p50_ms": 0.07175,
+          "p95_ms": 0.131,
+          "max_ms": 0.28225,
+          "deadline_misses": 0,
+          "acceptance_pct": 77.18271827182718
+        },
+        "wave5": {
+          "requests_offered": 6666,
+          "accepted": 5609,
+          "rejected": 1057,
+          "completed": 5548,
+          "canceled_after_accept": 61,
+          "initial_completed": 3622,
+          "initial_canceled": 122,
+          "disrupted_stops": 1823,
+          "active_vehicles": 492,
+          "meters": 38890866.14,
+          "drive_seconds": 3779490.603,
+          "wait_seconds": 146005.002,
+          "road_dispatch_score": 1057.0175188267826,
+          "p50_ms": 1.4422915,
+          "p95_ms": 2.636333,
+          "max_ms": 5.027875,
+          "deadline_misses": 0,
+          "acceptance_pct": 84.14341434143414
+        },
+        "champion": {
+          "requests_offered": 6666,
+          "accepted": 5666,
+          "rejected": 1000,
+          "completed": 5606,
+          "canceled_after_accept": 60,
+          "initial_completed": 3623,
+          "initial_canceled": 121,
+          "disrupted_stops": 1999,
+          "active_vehicles": 492,
+          "meters": 39262152.747,
+          "drive_seconds": 3813333.639,
+          "wait_seconds": 80533.42500000002,
+          "road_dispatch_score": 1000.0192095106381,
+          "p50_ms": 3.751563,
+          "p95_ms": 7.15825,
+          "max_ms": 10.084083,
+          "deadline_misses": 0,
+          "acceptance_pct": 84.998499849985
+        }
+      },
+      "paired": {
+        "insertion": {
+          "wtl": [
+            72,
+            0,
+            0
+          ],
+          "effects": {
+            "accepted": {
+              "mean": 7.236111111111112,
+              "ci95": [
+                6.180555555555556,
+                8.23611111111111
+              ]
+            },
+            "completed": {
+              "mean": 7.277777777777778,
+              "ci95": [
+                6.277777777777778,
+                8.208333333333334
+              ]
+            },
+            "canceled_after_accept": {
+              "mean": -0.04166666666666666,
+              "ci95": [
+                -0.25,
+                0.18055555555555558
+              ]
+            },
+            "disrupted_stops": {
+              "mean": 27.76388888888889,
+              "ci95": [
+                24.5,
+                31.152777777777775
+              ]
+            },
+            "meters": {
+              "mean": -69332.81245833333,
+              "ci95": [
+                -81823.81201388889,
+                -58078.31834722221
+              ]
+            },
+            "drive_seconds": {
+              "mean": -5452.940750000003,
+              "ci95": [
+                -6573.76691666667,
+                -4437.074972222225
+              ]
+            },
+            "wait_seconds": {
+              "mean": 585.7823333333338,
+              "ci95": [
+                225.18863888888941,
+                953.5994861111111
+              ]
+            },
+            "active_vehicles": {
+              "mean": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "wave5": {
+          "wtl": [
+            42,
+            0,
+            30
+          ],
+          "effects": {
+            "accepted": {
+              "mean": 0.7916666666666666,
+              "ci95": [
+                0.16666666666666666,
+                1.4583333333333333
+              ]
+            },
+            "completed": {
+              "mean": 0.8055555555555556,
+              "ci95": [
+                0.18055555555555558,
+                1.5
+              ]
+            },
+            "canceled_after_accept": {
+              "mean": -0.013888888888888886,
+              "ci95": [
+                -0.15277777777777776,
+                0.125
+              ]
+            },
+            "disrupted_stops": {
+              "mean": 2.4444444444444446,
+              "ci95": [
+                -0.7083333333333335,
+                5.569444444444444
+              ]
+            },
+            "meters": {
+              "mean": 5156.7584305555565,
+              "ci95": [
+                774.3630833333282,
+                9867.017708333331
+              ]
+            },
+            "drive_seconds": {
+              "mean": 470.042166666666,
+              "ci95": [
+                46.126222222221365,
+                945.7419722222213
+              ]
+            },
+            "wait_seconds": {
+              "mean": -909.3274583333332,
+              "ci95": [
+                -1352.28075,
+                -543.0241944444441
+              ]
+            },
+            "active_vehicles": {
+              "mean": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "luxembourg": {
+      "methods": {
+        "insertion": {
+          "requests_offered": 3300,
+          "accepted": 2649,
+          "rejected": 651,
+          "completed": 2628,
+          "canceled_after_accept": 21,
+          "initial_completed": 1812,
+          "initial_canceled": 60,
+          "disrupted_stops": 0,
+          "active_vehicles": 246,
+          "meters": 23458461.699,
+          "drive_seconds": 2060817.426,
+          "wait_seconds": 28120.02,
+          "road_dispatch_score": 651.0000145962254,
+          "p50_ms": 0.071062,
+          "p95_ms": 0.130167,
+          "max_ms": 0.28225,
+          "deadline_misses": 0,
+          "acceptance_pct": 80.27272727272727
+        },
+        "wave5": {
+          "requests_offered": 3300,
+          "accepted": 2848,
+          "rejected": 452,
+          "completed": 2830,
+          "canceled_after_accept": 18,
+          "initial_completed": 1815,
+          "initial_canceled": 57,
+          "disrupted_stops": 913,
+          "active_vehicles": 246,
+          "meters": 20828156.184,
+          "drive_seconds": 1863015.26,
+          "wait_seconds": 45328.017,
+          "road_dispatch_score": 452.0176665622972,
+          "p50_ms": 1.5212080000000001,
+          "p95_ms": 2.644,
+          "max_ms": 4.547542,
+          "deadline_misses": 0,
+          "acceptance_pct": 86.3030303030303
+        },
+        "champion": {
+          "requests_offered": 3300,
+          "accepted": 2862,
+          "rejected": 438,
+          "completed": 2846,
+          "canceled_after_accept": 16,
+          "initial_completed": 1815,
+          "initial_canceled": 57,
+          "disrupted_stops": 1113,
+          "active_vehicles": 246,
+          "meters": 20902521.667,
+          "drive_seconds": 1867802.825,
+          "wait_seconds": 29831.54500000002,
+          "road_dispatch_score": 438.02153347705456,
+          "p50_ms": 3.9137500000000003,
+          "p95_ms": 7.236875,
+          "max_ms": 10.084083,
+          "deadline_misses": 0,
+          "acceptance_pct": 86.72727272727273
+        }
+      },
+      "paired": {
+        "insertion": {
+          "wtl": [
+            36,
+            0,
+            0
+          ],
+          "effects": {
+            "accepted": {
+              "mean": 5.916666666666667,
+              "ci95": [
+                4.805555555555556,
+                6.888888888888889
+              ]
+            },
+            "completed": {
+              "mean": 6.055555555555555,
+              "ci95": [
+                4.888888888888889,
+                7.027777777777779
+              ]
+            },
+            "canceled_after_accept": {
+              "mean": -0.1388888888888889,
+              "ci95": [
+                -0.3611111111111111,
+                0.027777777777777776
+              ]
+            },
+            "disrupted_stops": {
+              "mean": 30.916666666666668,
+              "ci95": [
+                27.11111111111111,
+                34.88888888888889
+              ]
+            },
+            "meters": {
+              "mean": -70998.33422222221,
+              "ci95": [
+                -87094.81519444445,
+                -55953.48730555553
+              ]
+            },
+            "drive_seconds": {
+              "mean": -5361.516694444446,
+              "ci95": [
+                -6744.408805555558,
+                -4055.1295555555603
+              ]
+            },
+            "wait_seconds": {
+              "mean": 47.54236111111165,
+              "ci95": [
+                -291.1961388888889,
+                377.9938055555562
+              ]
+            },
+            "active_vehicles": {
+              "mean": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "wave5": {
+          "wtl": [
+            20,
+            0,
+            16
+          ],
+          "effects": {
+            "accepted": {
+              "mean": 0.3888888888888889,
+              "ci95": [
+                -0.13888888888888887,
+                1.0
+              ]
+            },
+            "completed": {
+              "mean": 0.4444444444444445,
+              "ci95": [
+                -0.1111111111111111,
+                1.1111111111111112
+              ]
+            },
+            "canceled_after_accept": {
+              "mean": -0.05555555555555555,
+              "ci95": [
+                -0.2222222222222222,
+                0.08333333333333333
+              ]
+            },
+            "disrupted_stops": {
+              "mean": 5.555555555555555,
+              "ci95": [
+                1.5,
+                9.722222222222223
+              ]
+            },
+            "meters": {
+              "mean": 2065.707861111111,
+              "ci95": [
+                -2515.3199166666814,
+                6668.632611111108
+              ]
+            },
+            "drive_seconds": {
+              "mean": 132.98791666666693,
+              "ci95": [
+                -244.37163888888833,
+                517.0992222222238
+              ]
+            },
+            "wait_seconds": {
+              "mean": -430.4575555555551,
+              "ci95": [
+                -654.946916666666,
+                -204.50030555555472
+              ]
+            },
+            "active_vehicles": {
+              "mean": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "vaduz": {
+      "methods": {
+        "insertion": {
+          "requests_offered": 3366,
+          "accepted": 2496,
+          "rejected": 870,
+          "completed": 2454,
+          "canceled_after_accept": 42,
+          "initial_completed": 1806,
+          "initial_canceled": 66,
+          "disrupted_stops": 0,
+          "active_vehicles": 246,
+          "meters": 20795653.545,
+          "drive_seconds": 2145127.947,
+          "wait_seconds": 10237.076999999987,
+          "road_dispatch_score": 870.0000143034027,
+          "p50_ms": 0.072958,
+          "p95_ms": 0.131333,
+          "max_ms": 0.171166,
+          "deadline_misses": 0,
+          "acceptance_pct": 74.15329768270945
+        },
+        "wave5": {
+          "requests_offered": 3366,
+          "accepted": 2761,
+          "rejected": 605,
+          "completed": 2718,
+          "canceled_after_accept": 43,
+          "initial_completed": 1807,
+          "initial_canceled": 65,
+          "disrupted_stops": 910,
+          "active_vehicles": 246,
+          "meters": 18062709.956,
+          "drive_seconds": 1916475.343,
+          "wait_seconds": 100676.985,
+          "road_dispatch_score": 605.0173864920102,
+          "p50_ms": 1.364063,
+          "p95_ms": 2.621417,
+          "max_ms": 5.027875,
+          "deadline_misses": 0,
+          "acceptance_pct": 82.02614379084967
+        },
+        "champion": {
+          "requests_offered": 3366,
+          "accepted": 2804,
+          "rejected": 562,
+          "completed": 2760,
+          "canceled_after_accept": 44,
+          "initial_completed": 1808,
+          "initial_canceled": 64,
+          "disrupted_stops": 886,
+          "active_vehicles": 246,
+          "meters": 18359631.08,
+          "drive_seconds": 1945530.814,
+          "wait_seconds": 50701.88,
+          "road_dispatch_score": 562.0169283728815,
+          "p50_ms": 3.624187,
+          "p95_ms": 7.1475,
+          "max_ms": 9.161333,
+          "deadline_misses": 0,
+          "acceptance_pct": 83.30362448009507
+        }
+      },
+      "paired": {
+        "insertion": {
+          "wtl": [
+            36,
+            0,
+            0
+          ],
+          "effects": {
+            "accepted": {
+              "mean": 8.555555555555555,
+              "ci95": [
+                7.055555555555556,
+                9.88888888888889
+              ]
+            },
+            "completed": {
+              "mean": 8.5,
+              "ci95": [
+                7.111111111111111,
+                9.722222222222221
+              ]
+            },
+            "canceled_after_accept": {
+              "mean": 0.05555555555555557,
+              "ci95": [
+                -0.27777777777777773,
+                0.47222222222222227
+              ]
+            },
+            "disrupted_stops": {
+              "mean": 24.61111111111111,
+              "ci95": [
+                19.916666666666668,
+                29.63888888888889
+              ]
+            },
+            "meters": {
+              "mean": -67667.29069444444,
+              "ci95": [
+                -87372.87950000001,
+                -51894.32691666667
+              ]
+            },
+            "drive_seconds": {
+              "mean": -5544.3648055555595,
+              "ci95": [
+                -7382.176777777781,
+                -4039.839472222228
+              ]
+            },
+            "wait_seconds": {
+              "mean": 1124.022305555556,
+              "ci95": [
+                649.9854722222215,
+                1637.7083055555556
+              ]
+            },
+            "active_vehicles": {
+              "mean": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "wave5": {
+          "wtl": [
+            22,
+            0,
+            14
+          ],
+          "effects": {
+            "accepted": {
+              "mean": 1.1944444444444444,
+              "ci95": [
+                0.08333333333333337,
+                2.3055555555555554
+              ]
+            },
+            "completed": {
+              "mean": 1.1666666666666667,
+              "ci95": [
+                0.08333333333333337,
+                2.305555555555556
+              ]
+            },
+            "canceled_after_accept": {
+              "mean": 0.02777777777777778,
+              "ci95": [
+                -0.19444444444444442,
+                0.27777777777777773
+              ]
+            },
+            "disrupted_stops": {
+              "mean": -0.6666666666666665,
+              "ci95": [
+                -4.972222222222222,
+                3.25
+              ]
+            },
+            "meters": {
+              "mean": 8247.809000000001,
+              "ci95": [
+                1267.6191388888953,
+                15780.772972222223
+              ]
+            },
+            "drive_seconds": {
+              "mean": 807.096416666665,
+              "ci95": [
+                77.42424999999922,
+                1590.9161111111105
+              ]
+            },
+            "wait_seconds": {
+              "mean": -1388.1973611111111,
+              "ci95": [
+                -2130.1649722222223,
+                -778.2059166666664
+              ]
+            },
+            "active_vehicles": {
+              "mean": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
