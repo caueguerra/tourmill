@@ -182,15 +182,20 @@ fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)
 }
 fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search) {
     for r in routes.iter_mut(){two_opt(r,d,s);}
+    // A failed directed comparison stays valid until either route changes.
+    let n=routes.len();
+    let mut dirty=vec![true;n*n];
     let mut changed=true;
     while changed && !s.done() {
         changed=false;
         for i in 0..routes.len(){
             for j in 0..routes.len(){
-                if i==j {continue;}
+                if i==j || !dirty[i*n+j] {continue;}
+                dirty[i*n+j]=false;
                 let (left,right)=routes.split_at_mut(i.max(j));
                 let (a,b)=if i<j {(&mut left[i],&mut right[0])} else {(&mut right[0],&mut left[j])};
                 if improve(a,b,p,d,s) {
+                    for k in 0..n {dirty[i*n+k]=true;dirty[j*n+k]=true;dirty[k*n+i]=true;dirty[k*n+j]=true;}
                     two_opt(a,d,s); two_opt(b,d,s); changed=true;
                 }
             }
