@@ -504,6 +504,29 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         if !promoted && (promote_at.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit-s.limit/4) {
             promoted = true;
             if let Some(ref other) = first {
+                // Independently inherit each closed group of intersecting routes.
+                let mut selected = vec![false; d.len()];
+                let mut combined = Vec::new();
+                for r in other {
+                    if selected[r[0]] {continue;}
+                    let mut group=vec![false;d.len()];group[r[0]]=true;
+                    loop {
+                        let mut changed=false;
+                        for part in other.iter().chain(&routes) {
+                            if part.iter().any(|&v|group[v]) {
+                                for &v in part {changed |= !group[v];group[v]=true;}
+                            }
+                        }
+                        if !changed {break;}
+                    }
+                    let parts=|set:&Routes|set.iter().filter(|r|group[r[0]]).cloned().collect::<Routes>();
+                    let (a,b)=(parts(other),parts(&routes));
+                    combined.extend(if total(&a,&d)<total(&b,&d){a}else{b});
+                    for (x,y) in selected.iter_mut().zip(group){*x|=y;}
+                }
+                if total(&combined, &d) < best.min(total(other,&d)) {
+                    routes=combined;best=total(&routes,&d);excursion=None;
+                }
                 if total(other, &d) < best {
                     routes.clone_from(other);
                     best=total(&routes,&d);
