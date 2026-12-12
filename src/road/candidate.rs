@@ -34,6 +34,18 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
         }
         if accepted.len()>jobs.len() || (accepted.len()==jobs.len() && price(m,&trial)+EPS<price(m,&plan)){plan=trial;jobs=accepted;}
     }
+    // Improve the next depot return by moving unladen stops into another
+    // truck's waiting slack. Protect all accepted promises.
+    for _ in 0..4 {
+        let mut best=price(m,&plan);let mut next=None;
+        for i in 0..plan.len(){for k in 1..plan[i].len(){for j in 0..plan[i][k].len(){
+            if m.done(){break;}
+            let mut tmp=plan.clone();let v=tmp[i][k].remove(j);if tmp[i][k].is_empty(){tmp[i].remove(k);}
+            for slot in m.slots(&mut tmp,v){let mut t=tmp.clone();slot.put(&mut t,v);let p=price(m,&t);
+                if p+EPS<best {best=p;next=Some(t);}}
+        }}}
+        if let Some(t)=next{plan=t;}else{break;}
+    }
     // Hold ready trucks for a future full load when today's optional trip
     // is just one remote stop. Never release a previously promised order.
     if m.state.close-m.state.now>90. {
