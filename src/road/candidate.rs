@@ -34,5 +34,17 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
         }
         if accepted.len()>jobs.len() || (accepted.len()==jobs.len() && price(m,&trial)+EPS<price(m,&plan)){plan=trial;jobs=accepted;}
     }
+    // Hold ready trucks for a future full load when today's optional trip
+    // is just one remote stop. Never release a previously promised order.
+    if m.state.close-m.state.now>90. {
+        for trips in &mut plan {
+            for k in (1..trips.len()).rev(){
+                let v=trips[k][0];
+                if trips[k].len()==1 && jobs.contains(&v) && m.d[0][v]+m.d[v][0]>24. {
+                    trips.remove(k);jobs.retain(|&x|x!=v);
+                }
+            }
+        }
+    }
     (plan,jobs)
 }
