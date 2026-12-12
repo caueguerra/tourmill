@@ -4,11 +4,13 @@ use super::*;
 // length of the selected directed path and preserving old links.
 fn price(m: &Model, p: &Plan) -> f64 {
     let mut sum=0.;
+    let mut delay=0.;
     for (i,t) in p.iter().enumerate(){
         let (distance,end)=m.route(i,t).unwrap();
-        sum+=distance+2.*(end-m.state.now);
+        delay+=(end-m.state.now).powi(2);
+        sum+=distance+(end-m.state.now);
     }
-    sum+2.*changes(m,p) as f64
+    sum+0.012*delay+2.*changes(m,p) as f64
 }
 
 pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
