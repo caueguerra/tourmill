@@ -246,17 +246,19 @@ fn improve(
     }
     let mut tail = (0, 0, 0);
     let mut qa = p.capacity - room;
+    let mut lower=0;
+    let mut top=p.capacity-spare;
     for i in 0..=a.len() {
-        let mut qb = p.capacity - spare;
-        let mut prefix_load=0;
-        for j in 0..=b.len() {
+        while top-qa>room && lower<b.len() {top-=p.demand[b[lower]];lower+=1;}
+        let mut qb=top;
+        for j in lower..=b.len() {
             if qa - qb > spare {break;}
             if qb - qa <= room {
                 if !s.tick() {return false;}
                 tail = tail.min((cross(a, i, b, j, d), i, j));
             }
             if let Some(&v) = b.get(j) {
-                prefix_load+=p.demand[v];qb=p.capacity-spare-prefix_load;
+                qb -= p.demand[v];
             }
         }
         if let Some(&u) = a.get(i) {
