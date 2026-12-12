@@ -146,10 +146,9 @@ pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
             if let Some(t)=winner{plan=t;}
         }
     }}
-    // Protect scarce outbound access when the fastest depot approach is
-    // much shorter than the required return leg.
+    // Improve the admitted subset at unchanged cardinality.
     for &v in &m.state.new {
-        if jobs.contains(&v) || m.d[v][0]>=m.d[0][v] {continue;}
+        if jobs.contains(&v) {continue;}
         for &u in &jobs.clone(){
             let mut tmp=plan.clone();
             for t in &mut tmp {for k in (1..t.len()).rev(){t[k].retain(|&x|x!=u);if t[k].is_empty(){t.remove(k);}}}
