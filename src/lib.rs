@@ -548,7 +548,7 @@ pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
             && (!fast || !promoted)
             && (halfway.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit / 2)
         {
-            first = Some(std::mem::replace(&mut routes, start_routes.clone()));
+            first = Some(if fast {routes.clone()} else {std::mem::replace(&mut routes, start_routes.clone())});
             best = total(&routes, &d);
             excursion = None;
             rng = Rng(seed.wrapping_mul(0x9e3779b97f4a7c15).max(1));
