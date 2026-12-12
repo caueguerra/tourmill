@@ -101,7 +101,11 @@ def main():
     lock=(OUT/'lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if mode=='audit':report();return
     log=history();require([t['run'] for t in log]==list(range(1,251)),'cap')
-    keeps=[x for x in log[200:] if x['status']=='keep'];base=keeps[0]['run'];winner=min(keeps,key=lambda x:x['metric'])['run']
+    keeps=[x for x in log[200:] if x['status']=='keep'];base=keeps[0]['run']
+    # Native keep_on_tie can replace the implementation at an identical score.
+    # Freeze that last accepted revision, never the first occurrence of a tie.
+    winner=keeps[-1]['run']
+    require(keeps[-1]['metric']==min(x['metric'] for x in keeps),'last keep is not best')
     programs={k:WORK/str(winner if k=='champion' else base)/'dispatch' for k in METHODS}
     require((WORK/str(winner)/'source').read_text()==sha(ROOT/'src/dynamic.rs'),'solver drift')
     require(not sp.check_output(['git','status','--porcelain','--','src','Cargo.toml','Cargo.lock']),'dirty solver')
