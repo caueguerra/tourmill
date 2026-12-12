@@ -48,5 +48,12 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
             if best.internal.contains(&v){break;}
         }
     }
+    for v in best.internal.clone(){
+        let mut t=best.plan.clone();remove(&mut t,v);
+        for slot in m.slots(&mut t,v){let mut p=t.clone();slot.put(&mut p,v);
+            let trial=finish(m,q,p,best.internal.clone());
+            if value(m,q,&trial)>value(m,q,&best)+EPS {best=trial;}
+        }
+    }
     best
 }
