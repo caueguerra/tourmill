@@ -550,6 +550,9 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     swap_star(&m, &mut s, &mut routes);
     relocate(&m, &mut s, &mut routes);
     let mut rng = Rng(seed.max(1));
+    // Preserve the best; build a challenger by transplanting temporally
+    // compatible routes from independently educated parents.
+    let mut parents=Vec::new();
     for _ in 0..16 {
         if s.done() {
             break;
@@ -561,6 +564,7 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
             reduce(&m, &mut s, &mut t);
             swap_star(&m, &mut s, &mut t);
             relocate(&m, &mut s, &mut t);
+            parents.push(t.clone());
             if better(&m, &t, &routes) {
                 routes = t;
             }
@@ -660,6 +664,21 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
     tails(&m,&mut s,&mut routes);
     relocate(&m,&mut s,&mut routes);
     swap_star(&m,&mut s,&mut routes);
+    for donor in &parents {
+        if s.done() {break;}
+        for r in donor {
+            if routes.contains(r) {continue;}
+            let mut trial=routes.clone();
+            for part in &mut trial {part.retain(|v|!r.contains(v));}
+            trial.retain(|part|!part.is_empty());trial.push(r.clone());
+            if trial.len()>routes.len(){
+                let k=(0..trial.len()-1).min_by_key(|&i|trial[i].len()).unwrap();
+                let left=trial.remove(k);if !repair(&m,&mut s,&mut trial,left){continue;}
+            }
+            tails(&m,&mut s,&mut trial);relocate(&m,&mut s,&mut trial);
+            if better(&m,&trial,&routes){routes=trial;}
+        }
+    }
     Some(Report {
         routes,
         first,
