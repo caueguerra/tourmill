@@ -486,8 +486,19 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         s.limit -= limit / 300;
     }
     let mut penalty = (best / (routes.len().max(1) as i32 * p.capacity)).max(1);
+    // Race two independent stochastic trajectories. Preserve an incumbent
+    // across the restart and let the second search inherit only the route pool.
+    let start_routes = routes.clone();
+    let mut first = None;
+    let halfway = s.until.map(|t| Instant::now()+t.saturating_duration_since(Instant::now())/2);
     let mut excursion: Option<(Routes, i32, usize)> = None;
     while !s.done() && d.len() >= 3 {
+        if first.is_none() && (halfway.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit/2) {
+            first = Some(std::mem::replace(&mut routes,start_routes.clone()));
+            best = total(&routes, &d);
+            excursion = None;
+            rng = Rng(seed.wrapping_mul(0x9e3779b97f4a7c15).max(1));
+        }
         let previous = s.moves;
         let source = excursion.as_ref().map_or(&routes, |x| &x.0);
         let mut trial = source.clone();
@@ -575,6 +586,9 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         if previous == s.moves && !s.tick() {
             break;
         }
+    }
+    if let Some(other) = first {
+        if total(&other,&d) < best {routes=other;}
     }
     s.until = finish;
     s.limit = limit;
