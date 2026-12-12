@@ -492,6 +492,7 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut first = None;
     let halfway = s.until.map(|t| Instant::now()+t.saturating_duration_since(Instant::now())/2);
     let promote_at = s.until.map(|t| Instant::now()+t.saturating_duration_since(Instant::now())*3/4);
+    let mut stale = 0usize;
     let mut promoted = false;
     let mut excursion: Option<(Routes, i32, usize)> = None;
     while !s.done() && d.len() >= 3 {
@@ -538,7 +539,31 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         let source = excursion.as_ref().map_or(&routes, |x| &x.0);
         let mut trial = source.clone();
         let soften = rng.pick(4) == 0;
-        if soften {
+        if stale > 0 && stale.is_multiple_of(64) && promoted {
+            // Rebuild a wedge of routes facing the same direction from the depot.
+            let v = 1 + rng.pick(d.len()-1);
+            let (x,y)=p.xy[0];
+            let angle=|i:usize| f64::from(p.xy[i].1-y).atan2(f64::from(p.xy[i].0-x));
+            let phase=angle(v);
+            let mut wedge=Vec::new();
+            for r in &mut trial {
+                r.retain(|&u| {
+                    if (angle(u)-phase).cos()>0.995 {wedge.push(u);false}else{true}
+                });
+            }
+            trial.retain(|r|!r.is_empty());
+            wedge.sort_unstable_by_key(|&u|std::cmp::Reverse(d[0][u]));
+            for u in wedge {
+                let mut slot=(2*d[0][u],trial.len(),0);
+                for (i,r) in trial.iter().enumerate(){
+                    if load(r,p)+p.demand[u]<=p.capacity {
+                        let (c,j)=cheapest(r,u,&d);slot=slot.min((c,i,j));
+                    }
+                }
+                if slot.1==trial.len(){trial.push(vec![]);}
+                trial[slot.1].insert(slot.2,u);
+            }
+        } else if soften {
             // Allow overloaded insertions, then route excess to the least-cost
             // feasible slot before any incumbent comparison.
             let mut pending = Vec::new();
@@ -602,6 +627,7 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         }
         descent(&mut trial, p, &d, &mut s, source, &nearby);
         let value = total(&trial, &d);
+        stale = if value<best {0} else {stale+1};
         if value < best + best / 50 {
             pool.record(&trial, &d);
         }
