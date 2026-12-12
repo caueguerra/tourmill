@@ -1,9 +1,10 @@
 import { Copy, Layers, ChevronDown, RotateCcw, Share2 } from 'lucide-react'
 import mark from './mark.svg?no-inline'
 
-export type ModeProps = { timed: boolean; switchMode: (timed: boolean) => void; hash: string }
+export type Mode = 'capacity' | 'windows' | 'dispatch'
+export type ModeProps = { mode: Mode; switchMode: (mode: Mode) => void; hash: string }
 export function Header({
-  timed,
+  mode,
   switchMode,
   preset,
   names,
@@ -12,9 +13,9 @@ export function Header({
   share,
   copied,
 }: ModeProps & {
-  preset: number
-  names: string[]
-  choose: (n: number) => void
+  preset?: number
+  names?: string[]
+  choose?: (n: number) => void
   reset: () => void
   share: () => void
   copied: boolean
@@ -26,28 +27,31 @@ export function Header({
         Tourmill<span>Routing playground</span>
       </div>
       <div className="mode-picker" role="group" aria-label="Routing mode">
-        <button aria-pressed={!timed} onClick={() => switchMode(false)}>
-          Capacity
-        </button>
-        <button aria-pressed={timed} onClick={() => switchMode(true)}>
-          Time windows
-        </button>
+        {(['capacity', 'windows', 'dispatch'] as const).map((key, i) => (
+          <button key={key} aria-pressed={mode === key} onClick={() => switchMode(key)}>
+            {['Capacity', 'Time windows', 'Dispatch replay'][i]}
+          </button>
+        ))}
       </div>
-      <label className="preset">
-        <Layers />
-        <select aria-label="Scenario" value={preset} onChange={(e) => choose(+e.target.value)}>
-          {names.map((name, i) => (
-            <option value={i} key={name}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <ChevronDown />
-      </label>
+      {names && choose ? (
+        <label className="preset">
+          <Layers />
+          <select aria-label="Scenario" value={preset} onChange={(e) => choose(+e.target.value)}>
+            {names.map((name, i) => (
+              <option value={i} key={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+          <ChevronDown />
+        </label>
+      ) : (
+        <span className="record-label">Recorded simulation · dev-03</span>
+      )}
       <div className="actions">
         <button onClick={reset}>
           <RotateCcw />
-          Reset
+          {mode === 'dispatch' ? 'Start of day' : 'Reset'}
         </button>
         <button className="dark" onClick={share}>
           {copied ? <Copy /> : <Share2 />}Share

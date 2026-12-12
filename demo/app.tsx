@@ -10,10 +10,12 @@ import {
   Square,
   X,
 } from 'lucide-react'
-import { Header, copyScenario, type ModeProps } from './header.tsx'
+import { Header, copyScenario, type ModeProps, type Mode } from './header.tsx'
+import { DispatchWorkspace } from './dispatch.tsx'
 import { TimedWorkspace } from './timed-workspace.tsx'
 import './style.css'
 import './windows.css'
+import './dispatch.css'
 import { decode, encode, generate, presets, type Scenario } from './scenario.ts'
 import { latest, nativeSolve, type Solver } from './solver.ts'
 import { snapshot, type Snapshot } from './vehicles.ts'
@@ -191,7 +193,7 @@ function Capacity({ solve, ...mode }: ModeProps & { solve: Solver }) {
     highlight,
     highlightStop,
   }
-  if (mode.timed) return null
+  if (mode.mode !== 'capacity') return null
   return (
     <>
       <Header
@@ -343,48 +345,46 @@ function Capacity({ solve, ...mode }: ModeProps & { solve: Solver }) {
     </>
   )
 }
+function hashMode(): Mode {
+  if (location.hash.startsWith('#dispatch')) return 'dispatch'
+  return location.hash.startsWith('#tw2.') ? 'windows' : 'capacity'
+}
 function App() {
-  const [timed, setTimed] = useState(location.hash.startsWith('#tw2.'))
-  const [revision, reload] = useState({ windows: 0, capacity: 0 })
+  const [mode, setMode] = useState(hashMode)
+  const [revision, reload] = useState({ capacity: 0, windows: 0, dispatch: 0 })
   const [links, setLinks] = useState(() => ({
-    capacity: timed ? '' : location.hash,
-    windows: timed ? location.hash : '',
+    capacity: '',
+    windows: '',
+    dispatch: '',
+    [mode]: location.hash,
   }))
   useEffect(() => {
     function restore() {
-      const hash = location.hash,
-        tw = hash.startsWith('#tw2.')
-      const target = tw ? 'windows' : 'capacity'
+      const target = hashMode(),
+        hash = location.hash
       setLinks((old) => ({ ...old, [target]: hash }))
       reload((old) => ({ ...old, [target]: old[target] + 1 }))
-      setTimed(tw)
+      setMode(target)
     }
     window.addEventListener('hashchange', restore)
     return () => window.removeEventListener('hashchange', restore)
   }, [])
-  function switchMode(next: boolean) {
-    if (next === timed) return
+  function switchMode(next: Mode) {
+    if (next === mode) return
     history.replaceState(null, '', location.pathname)
-    setTimed(next)
+    setMode(next)
   }
+  const props = { mode, switchMode }
   return (
     <>
-      <Activity mode={timed ? 'hidden' : 'visible'}>
-        <Capacity
-          key={revision.capacity}
-          hash={links.capacity}
-          solve={nativeSolve}
-          timed={timed}
-          switchMode={switchMode}
-        />
+      <Activity mode={mode === 'capacity' ? 'visible' : 'hidden'}>
+        <Capacity {...props} key={revision.capacity} hash={links.capacity} solve={nativeSolve} />
       </Activity>
-      <Activity mode={timed ? 'visible' : 'hidden'}>
-        <TimedWorkspace
-          key={revision.windows}
-          hash={links.windows}
-          timed={timed}
-          switchMode={switchMode}
-        />
+      <Activity mode={mode === 'windows' ? 'visible' : 'hidden'}>
+        <TimedWorkspace {...props} key={revision.windows} hash={links.windows} />
+      </Activity>
+      <Activity mode={mode === 'dispatch' ? 'visible' : 'hidden'}>
+        <DispatchWorkspace {...props} key={revision.dispatch} hash={links.dispatch} />
       </Activity>
     </>
   )

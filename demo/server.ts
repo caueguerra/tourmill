@@ -129,5 +129,9 @@ export function playground() {
   return server
 }
 
-if (import.meta.main)
-  playground().listen(4173, host, () => console.log(`Tourmill Playground → http://${host}:4173/`))
+if (import.meta.main) {
+  const port = Number(process.env.TOURMILL_DEMO_PORT ?? 4173)
+  if (!Number.isInteger(port) || port < 1024 || port > 65535)
+    throw Error('TOURMILL_DEMO_PORT must be 1024–65535.')
+  playground().listen(port, host, () => console.log(`Tourmill Playground → http://${host}:${port}/`))
+}

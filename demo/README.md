@@ -1,6 +1,6 @@
 # Tourmill Playground
 
-Interactive capacitated vehicle routing on synthetic, integer coordinates. The UI and local server live here; the solver is the repository’s unchanged release CLI.
+Explore two editable, synthetic routing problems and one recorded dispatch day. The UI and local server live here. Only Capacity and Time windows call the repository’s unchanged release CLI.
 
 ## Launch
 
@@ -10,7 +10,27 @@ From the **Tourmill worktree root**, with Node 24.2+ (including npm), Rust stabl
 cd demo && npm ci && npm start
 ```
 
-Open **http://127.0.0.1:4173/**. Use this exact address, not `localhost`: the server checks both host and origin. Stop with Ctrl+C. `npm start` rebuilds both the locked Rust binary (`demo/target`) and the production Vite app (`demo/dist`). No runtime downloads, accounts, remote tiles or external services. If port 4173 is occupied, close the previous preview first.
+Open **http://127.0.0.1:4173/**. Use this exact address, not `localhost`: the server checks both host and origin. Stop with Ctrl+C. `npm start` rebuilds both the locked Rust binary (`demo/target`) and the production Vite app (`demo/dist`). No runtime downloads, accounts, remote tiles or external services. If another worktree already uses port 4173, leave it running and use a separate port. For example, from the worktree root:
+
+```sh
+cd demo && npm ci && TOURMILL_DEMO_PORT=4174 npm start
+```
+
+## Dispatch replay · 30-second walkthrough
+
+[Open dev-03 at minute 105](http://127.0.0.1:4173/#dispatch.dev-03.105.pending) (or [port 4174](http://127.0.0.1:4174/#dispatch.dev-03.105.pending)). Choosing **Dispatch replay** opens the same paused decision. This is a recording, not a live API.
+
+1. Thirteen orders just arrived. Choose **T0** in the fleet timeline: it's already returning to the depot. The thick segment is locked. Check the queued reload, including **#40**. The previous plan already excludes canceled order #10.
+2. **Reveal decision**. Eleven offers were accepted and two rejected. Select **#40** and toggle **Previous plan / Revised plan**. T4 takes #40 after its depot return; T0 now heads to the depot after #37. The trucks stay at the same physical positions throughout the comparison. Only changed routes are emphasized. The fixture contains verdicts, not rejection reasons.
+3. Press **Play**, then **Next event**. Or choose **Start of day** and play at 20 simulated minutes per second. Select any past feed entry to revisit it. On phones use the Decision, Day so far and Event feed tabs. **Share** captures the recording, exact clock and reveal/comparison state, not playback speed, selection or zoom.
+
+Use Tab and Enter on buttons, Space to play/pause away from controls, arrows or Home/End on the clock, Escape to pause and clear selection. Drag to pan; zoom with +/− or the wheel. **Fleet** folds the timeline. Reduced motion advances in discrete steps. The clock is elapsed `hh:mm:ss`; time labels are simulated minutes. Decision latency is recorded wall time in milliseconds, not truck waiting time. Scrubbing and continuous playback show decisions through that time; previous/next event steps pause before the verdict.
+
+### How to read the recording
+
+- Muted solid traces and checks are executed history and completed stops. Solid emphasized legs and outlined timeline blocks are committed actions; dashed paths are the current forecast, not the eventual drive. Diamonds mark new work, crosses rejected or canceled work, and dotted rings disrupted stops. Inspect a truck for service or travel locks, onboard units and later depot manifests. IDs T0–T5 are recorded truck indices, never inferred.
+- `recording.ts` validates the single build-time import of `../replay/dispatch-v1.json` and its local schema. `replay.ts` derives each snapshot from the absolute cursor. Initial and previous sequences are expanded from the recorded trip order, without optimization; revised forecasts use the recorded schedule. Past motion and completion come from `executed` only. Coordinates are Cartesian, including negatives and fractions, with one distance unit per simulated minute. The six-minute depot turnaround is distinct from instantaneous unload/load. Freight in service is handed off at service start; delivery counts at finish. Canceled freight stays aboard until unload.
+- Totals distinguish initial work from incoming orders. A cancellation request is not necessarily effective. The day-end summary is checked against `stats` and `completed_ids`. This is only the development recording `dev-03`, seed 1009. No speculative requests, live injection, street geometry, traffic or driver integration. A real deployment would need authenticated, ordered events and snapshots, actual vehicle telemetry, a dispatch decision endpoint that respects locks and manifests, and revision acknowledgements/recovery. No such services run here.
 
 ## Time windows · 30-second walkthrough
 
@@ -47,4 +67,4 @@ The time-window editor changes delivery windows only; locations, demands, servic
 
 ## Checks
 
-From `demo/`, `npm test` builds the release CLI and runs Node unit tests and a real loopback integration test with generated inputs. `npm run build` type-checks the app, server and tests, then builds the UI. `npm run format` formats the sources. To preview UI changes while the local server runs, rebuild and reload. No research artifacts or benchmark commands are needed.
+From `demo/`, `npm test` builds the release CLI and runs Node unit tests, replay validation against dev-03 and real loopback integration tests with generated inputs. `npm run build` type-checks the app, server and tests, then builds the UI. `npm run format` formats the sources. To preview UI changes while the local server runs, rebuild and reload. No research artifacts or benchmark commands are needed.
