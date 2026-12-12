@@ -225,7 +225,10 @@ fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng)->bo
     let center=1+rng.pick(d.len()-1);
     let mut ids:Vec<_>=(1..d.len()).collect();
     ids.sort_unstable_by_key(|&i|d[center][i]);
-    ids.truncate(5+rng.pick(24));
+    if rng.pick(3)==0 {
+        let chosen=routes.iter().find(|r|r.contains(&center)).unwrap();
+        ids.clone_from(chosen);
+    } else {ids.truncate(5+rng.pick(24));}
     let mut gone=vec![false;d.len()]; for &v in &ids {gone[v]=true;}
     for r in routes.iter_mut(){r.retain(|&v|!gone[v]);}
     routes.retain(|r|!r.is_empty());
