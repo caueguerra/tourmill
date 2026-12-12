@@ -26,9 +26,12 @@ fn remove(plan:&mut Plan,v:usize){
 }
 
 pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
-    let mut best=road(m,q,seed);
-    let other=myopic(m,q);
-    if value(m,q,&other)>value(m,q,&best)+EPS {best=other;}
+    let a=improve(m,q,road(m,q,seed));
+    let b=improve(m,q,myopic(m,q));
+    if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a}
+}
+
+fn improve(m:&Model,q:&Market,mut best:Answer)->Answer {
     for v in best.internal.clone(){
         let mut t=best.plan.clone();remove(&mut t,v);
         let left=best.internal.iter().copied().filter(|&u|u!=v).collect();
