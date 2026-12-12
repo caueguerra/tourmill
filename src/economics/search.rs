@@ -68,7 +68,19 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
     let mut best=if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a};
     let c=rescue(m,q,improve(m,q,regret(m,q)));
     if value(m,q,&c)>value(m,q,&best)+EPS {best=c;}
-    best
+    let base=&best.plan;
+    let slots:Vec<_>=base.iter().enumerate().flat_map(|(i,t)|t.iter().enumerate().skip(1).flat_map(move |(k,r)|(0..r.len()).map(move |j|(i,k,j)))).collect();
+    let mut gain=value(m,q,&best);let mut winner=None;
+    for (n,&(i,k,j)) in slots.iter().enumerate(){
+        for &(a,b,c) in &slots[n+1..]{
+            let mut p=base.clone();
+            p[i][k][j]=base[a][b][c];p[a][b][c]=base[i][k][j];
+            if m.route(i,&p[i]).is_none() || m.route(a,&p[a]).is_none(){continue;}
+            let x=finish(m,q,p,best.internal.clone());let score=value(m,q,&x);
+            if score>gain+EPS {gain=score;winner=Some(x);}
+        }
+    }
+    winner.unwrap_or(best)
 }
 
 fn rescue(m:&Model,q:&Market,mut best:Answer)->Answer {
