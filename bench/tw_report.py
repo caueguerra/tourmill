@@ -45,15 +45,21 @@ def render(out,row,a,b):
     svg('timeline.svg',1090,100+78*b['vehicles'],lines)
 
 
-def report(out):
+def report(out, supplement=None):
     meta=json.loads((out/'meta.json').read_text());require(meta['manifest']==sha(Path('wave4.json')),'manifest drift')
     doc=json.loads(Path('wave4.json').read_text());rows=[r for r in doc['instances'] if r['split']=='holdout']
     inputs={r['id']:load(r) for r in rows};methods=['baseline','champion']+(['pyvrp'] if meta['peer'] else [])
+    paths = [out]
+    if supplement is not None:
+        require(not meta['peer'], 'original evaluation already includes peer')
+        paths.append(supplement)
+        methods.append('pyvrp')
     pairs=[(r['id'],s) for r in rows for s in r['seeds']]
-    expected={(i,s,m) for i,s in pairs for m in methods};issued=[tuple(x) for x in map(json.loads,(out/'issued.jsonl').read_text().splitlines())]
+    expected={(i,s,m) for i,s in pairs for m in methods}
+    issued=[tuple(x) for path in paths for x in map(json.loads,(path/'issued.jsonl').read_text().splitlines())]
     require(len(set(issued))==len(issued) and set(issued)<=expected,'issuance error')
     seen=set();valid={};errors=[]
-    for r in map(json.loads,(out/'raw.jsonl').read_text().splitlines()):
+    for r in (json.loads(line) for path in paths for line in (path/'raw.jsonl').read_text().splitlines()):
         k=r['id'],r['seed'],r['method'];require(k in issued and k not in seen,'orphan/duplicate');seen.add(k)
         if 'error' in r:errors.append([*k,r['error']]);continue
         check=verify(inputs[k[0]],r['routes']);require(all(r[f]==v for f,v in check.items()) and 0<r['ms']<1000,'archived result mismatch')
@@ -95,6 +101,9 @@ def report(out):
                 if vals:boots.append(st.mean(vals))
             if boots:boots.sort();info['distance_ci95']=[boots[int(len(boots)*q)] for q in (.025,.975)]
         summary['comparisons'][m]=info
+    if supplement is not None:
+        (supplement/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+        return summary
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     i,s=doc['example']
     if (i,s,'baseline') in valid and (i,s,'champion') in valid:render(out,next(r for r in rows if r['id']==i),valid[i,s,'baseline'],valid[i,s,'champion'])
