@@ -252,6 +252,30 @@ fn reduce(m:&Model,s:&mut Search,plan:&mut Plan){
         break;
     }
 }
+fn relocate(m:&Model,s:&mut Search,plan:&mut Plan){
+    loop {
+        if s.done(){return;}
+        let labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
+        let mut best=(-EPS,0,0,0,0);
+        for (i,r) in plan.iter().enumerate(){
+            for (k,&v) in r.iter().enumerate(){
+                let mut shorter=r.clone();shorter.remove(k);
+                let base=length(m,&shorter)-length(m,r);
+                if base>=best.0 {continue;}
+                let after=m.labels(&shorter);
+                for (j,dest) in plan.iter().enumerate(){
+                    let (to,l)=if i==j {(&shorter,&after)}else{(dest,&labels[j])};
+                    if l.load+m.p.stops[v].q>m.p.capacity {continue;}
+                    for pos in 0..=to.len(){if !s.tick(){return;}
+                        if let Some((c,_))=m.insert(to,l,v,pos){if base+c<best.0 {best=(base+c,i,k,j,pos);}}
+                    }
+                }
+            }
+        }
+        let (delta,i,k,j,pos)=best;if delta>= -EPS{return;}
+        let v=plan[i].remove(k);plan[j].insert(pos,v);plan.retain(|r|!r.is_empty());
+    }
+}
 fn length(m:&Model,r:&[usize])->f64 {
     let mut last=0;let mut cost=0.0;
     for &v in r {cost+=m.d[last][v];last=v;}
@@ -277,6 +301,9 @@ pub fn solve(p: &Instance, _seed: u64, budget: Duration) -> Option<Report> {
             if better(&m,&trial,&routes){routes=trial;}
         }
     }
+    relocate(&m,&mut s,&mut routes);
+    reduce(&m,&mut s,&mut routes);
+    relocate(&m,&mut s,&mut routes);
     Some(Report {
         routes,
         first,
