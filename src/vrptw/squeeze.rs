@@ -46,6 +46,20 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
             if s.done() {
                 return;
             }
+            // At a large backlog, insert the stop with fewest remaining slots.
+            if steps==1200 && left.len()>3 && step%4==0 {
+                let mut tight=(usize::MAX,0);
+                let labels:Vec<_>=plan.iter().map(|r|m.labels(r)).collect();
+                for (idx,&v) in left.iter().enumerate(){
+                    let mut slots=0;
+                    for (r,l) in plan.iter().zip(&labels){
+                        for k in 0..=r.len(){if m.insert(r,l,v,k).is_some(){slots+=1;}}
+                        if slots>=tight.0{break;}
+                    }
+                    if slots>0 {tight=tight.min((slots,idx));}
+                }
+                if tight.0!=usize::MAX {let end=left.len()-1;left.swap(tight.1,end);}
+            }
             let v = left.pop().unwrap();
             let mut direct = vec![];
             for (j, r) in plan.iter().enumerate() {
