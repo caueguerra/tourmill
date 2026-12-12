@@ -151,7 +151,7 @@ fn reinsert(r:&[usize],i:usize,v:usize,d:&Dist)->(i32,usize){
 fn cross(a:&[usize],i:usize,b:&[usize],j:usize,d:&Dist)->i32 {
     let (u,v)=edge(a,i);let (x,y)=edge(b,j);d[u][y]+d[x][v]-d[u][v]-d[x][y]
 }
-fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)->bool {
+fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search,both:bool)->bool {
     let spare=p.capacity-load(b,p);
     let mut best=(0,0,0);
     for (i,&v) in a.iter().enumerate() {
@@ -161,6 +161,10 @@ fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)
             if !s.tick(){return false;}
             best=best.min((base+insert_cost(b,j,v,d),i,j));
         }
+    }
+    if !both {
+        if best.0>=0 {return false;}
+        b.insert(best.2,a.remove(best.1)); return true;
     }
     let room=p.capacity-load(a,p);
     let mut swap=(0,0,0);
@@ -203,7 +207,7 @@ fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,prior:&[Vec<usize
                 let (left,right)=routes.split_at_mut(i.max(j));
                 let (a,b)=if i<j {(&mut left[i],&mut right[0])} else {(&mut right[0],&mut left[j])};
                 if !prior.is_empty() && !a.iter().any(|&u|b.iter().any(|&v|nearby[u][v])) {continue;}
-                if improve(a,b,p,d,s) {
+                if improve(a,b,p,d,s,dirty[j*n+i]) {
                     for k in 0..n {dirty[i*n+k]=true;dirty[j*n+k]=true;dirty[k*n+i]=true;dirty[k*n+j]=true;}
                     two_opt(a,d,s); two_opt(b,d,s); changed=true;
                 }
@@ -259,7 +263,7 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut routes = construct(p, &d, &mut s);
     descent(&mut routes,p,&d,&mut s,&[],&nearby);
     let mut rng=Rng(seed.max(1)); let mut best=total(&routes,&d);
-    for _ in 0..256 {
+    for _ in 0..512 {
         if s.done() || d.len()<3 {break;}
         let mut trial=routes.clone();
         if !perturb(&mut trial,p,&d,&mut s,&mut rng){break;}
