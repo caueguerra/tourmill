@@ -187,7 +187,7 @@ fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)
     b.insert(best.2,a.remove(best.1));
     true
 }
-fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,prior:&[Vec<usize>]) {
+fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,prior:&[Vec<usize>],nearby:&[Vec<bool>]) {
     for r in routes.iter_mut(){two_opt(r,d,s);}
     // A failed directed comparison stays valid until either route changes.
     let n=routes.len();
@@ -202,6 +202,7 @@ fn descent(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,prior:&[Vec<usize
                 dirty[i*n+j]=false;
                 let (left,right)=routes.split_at_mut(i.max(j));
                 let (a,b)=if i<j {(&mut left[i],&mut right[0])} else {(&mut right[0],&mut left[j])};
+                if !prior.is_empty() && !a.iter().any(|&u|b.iter().any(|&v|nearby[u][v])) {continue;}
                 if improve(a,b,p,d,s) {
                     for k in 0..n {dirty[i*n+k]=true;dirty[j*n+k]=true;dirty[k*n+i]=true;dirty[k*n+j]=true;}
                     two_opt(a,d,s); two_opt(b,d,s); changed=true;
@@ -249,14 +250,20 @@ fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng)->bo
 pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut s = Search::new(budget);
     let d = distances(p);
+    let mut nearby=vec![vec![false;d.len()];d.len()];
+    for (i,row) in d.iter().enumerate().skip(1){
+        let mut list:Vec<_>=(1..d.len()).collect();
+        list.sort_unstable_by_key(|&v|row[v]);
+        for &v in list.iter().take(20){nearby[i][v]=true;nearby[v][i]=true;}
+    }
     let mut routes = construct(p, &d, &mut s);
-    descent(&mut routes,p,&d,&mut s,&[]);
+    descent(&mut routes,p,&d,&mut s,&[],&nearby);
     let mut rng=Rng(seed.max(1)); let mut best=total(&routes,&d);
-    for _ in 0..128 {
+    for _ in 0..256 {
         if s.done() || d.len()<3 {break;}
         let mut trial=routes.clone();
         if !perturb(&mut trial,p,&d,&mut s,&mut rng){break;}
-        descent(&mut trial,p,&d,&mut s,&routes);
+        descent(&mut trial,p,&d,&mut s,&routes,&nearby);
         let value=total(&trial,&d);
         if value<=best {routes=trial;best=value;}
     }
