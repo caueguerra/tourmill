@@ -268,6 +268,28 @@ fn perturb(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,rng:&mut Rng,neig
     }
     true
 }
+// A customer is ejected from each of three routes and inserted at the next vacancy.
+fn cycles(routes:&mut Routes,p:&Problem,d:&Dist,s:&mut Search,near:&[Vec<bool>]){
+    let n=d.len();let mut pos=vec![(0,0);n];
+    let mut adj=vec![vec![];n];let mut costs=vec![vec![None;n];n];
+    for (i,r) in routes.iter().enumerate(){for (k,&v) in r.iter().enumerate(){pos[v]=(i,k);}}
+    for (i,r) in routes.iter().enumerate(){
+        let room=p.capacity-load(r,p);
+        for (k,&v) in r.iter().enumerate(){for u in 1..n{
+            if pos[u].0==i || !near[u][v] || p.demand[u]-p.demand[v]>room {continue;}
+            if !s.tick(){return;}
+            adj[u].push(v);costs[u][v]=Some(replace(r,k,u,d));
+        }}
+    }
+    let mut best=(0,0,0,0);
+    for u in 1..n {for &v in &adj[u]{for &w in &adj[v]{
+        if !s.tick(){return;}
+        if let Some(z)=costs[w][u]{best=best.min((z+costs[u][v].unwrap()+costs[v][w].unwrap(),u,v,w));}
+    }}}
+    let (delta,u,v,w)=best;if delta<0 {
+        for (x,y) in [(u,v),(v,w),(w,u)]{let (i,k)=pos[y];routes[i][k]=x;}
+    }
+}
 pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut s = Search::new(budget);
     let d = distances(p);
@@ -282,6 +304,8 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
     let mut routes = construct(p, &d, &mut s);
     descent(&mut routes,p,&d,&mut s,&[],&nearby);
     let mut rng=Rng(seed.max(1)); let mut best=total(&routes,&d);
+    let finish=s.until;s.until=finish.map(|t|t-Duration::from_millis(3));
+    let limit=s.limit;if d.len()>4{s.limit-=limit/300;}
     while !s.done() && d.len()>=3 {
         let previous=s.moves;
         let mut trial=routes.clone();
@@ -291,6 +315,8 @@ pub fn solve(p: &Problem, seed: u64, budget: Budget) -> (Routes, u64) {
         if value<=best {routes=trial;best=value;}
         if previous==s.moves && !s.tick() {break;}
     }
+    s.until=finish;s.limit=limit;
+    cycles(&mut routes,p,&d,&mut s,&nearby);
     (routes, s.moves)
 }
 
