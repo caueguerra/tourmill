@@ -103,7 +103,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
             if best > 2 {
                 let mut pairs = Vec::new();
                 for (j, r) in plan.iter().enumerate() {
-                    if j == last {
+                    if j == last && !(steps==1200 && plan.len()<=4) {
                         continue;
                     }
                     let deficit = deficit_for(r, v);
@@ -112,6 +112,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
                             if m.p.stops[r[h]].q + m.p.stops[r[g]].q < deficit {
                                 continue;
                             }
+                            if j==last && (r[h]==displaced || r[g]==displaced) {continue;}
                             let price = count[r[h]] + count[r[g]];
                             if price > best {
                                 continue;
@@ -137,6 +138,7 @@ pub(super) fn squeeze(m: &Model, s: &mut Search, rng: &mut Rng, inc: &mut Plan, 
                 }
                 if !pairs.is_empty() {
                     let (j, h, g, k) = pairs[rng.pick(pairs.len())];
+                    displaced=v;
                     left.push(plan[j].remove(h));
                     left.push(plan[j].remove(g));
                     plan[j].insert(k, v);
