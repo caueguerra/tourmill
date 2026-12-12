@@ -541,8 +541,11 @@ pub fn observed(p: &Problem, seed: u64, budget: Budget) -> Report {
     let mut stale = 0usize;
     let mut promoted = false;
     let mut excursion: Option<(Routes, i32, usize)> = None;
+    let mut rounds = 0;
     while !s.done() && d.len() >= 3 {
-        if first.is_none()
+        rounds += 1;
+        if first.is_none() && (!fast || rounds >= 64)
+            && (!fast || !promoted)
             && (halfway.is_some_and(|t| Instant::now() >= t) || s.moves >= s.limit / 2)
         {
             first = Some(std::mem::replace(&mut routes, start_routes.clone()));
