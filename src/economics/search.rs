@@ -73,7 +73,7 @@ fn combine(m:&Model,q:&Market,a:Answer,b:Answer)->Answer {
             if plan.iter().flatten().flatten().any(|&v|std::mem::replace(&mut seen[v],true)){continue;}
             if m.state.plan.iter().flatten().flatten().any(|&v|!seen[v]) {continue;}
             let inside=m.state.new.iter().copied().filter(|&v|seen[v]).collect();
-            let x=finish(m,q,plan,inside);let score=value(m,q,&x);
+            let x=rescue(m,q,finish(m,q,plan,inside));let score=value(m,q,&x);
             if score>top+EPS {top=score;hybrid=Some(x);}
         }
     }
