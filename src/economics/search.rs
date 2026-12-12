@@ -10,9 +10,30 @@ fn value(m:&Model,q:&Market,x:&Answer)->f64 {
     (revenue-fees-penalties-q.churn*changes(m,&x.plan) as i64) as f64-trucks
 }
 
+fn finish(m:&Model,q:&Market,plan:Plan,internal:Trip)->Answer {
+    let mut pending:Trip=m.state.new.iter().copied().filter(|v|!internal.contains(v)).collect();
+    pending.sort_by_key(|&v|{let o=q.offers[v];std::cmp::Reverse((o.must,o.margin+o.penalty-o.fee))});
+    let mut external=vec![];let mut declined=vec![];
+    for v in pending {let o=q.offers[v];
+        if external.len()<q.slots && q.feasible(m,v) && (o.must || o.margin+o.penalty>=o.fee){external.push(v);}
+        else {assert!(!o.must);declined.push(v);}
+    }
+    Answer{plan,internal,external,declined}
+}
+
+fn remove(plan:&mut Plan,v:usize){
+    for t in plan {for k in (1..t.len()).rev(){t[k].retain(|&u|u!=v);if t[k].is_empty(){t.remove(k);}}}
+}
+
 pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
     let mut best=road(m,q,seed);
     let other=myopic(m,q);
     if value(m,q,&other)>value(m,q,&best)+EPS {best=other;}
+    for v in best.internal.clone(){
+        let mut t=best.plan.clone();remove(&mut t,v);
+        let left=best.internal.iter().copied().filter(|&u|u!=v).collect();
+        let trial=finish(m,q,t,left);
+        if value(m,q,&trial)>value(m,q,&best)+EPS {best=trial;}
+    }
     best
 }
