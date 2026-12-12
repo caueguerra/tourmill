@@ -55,5 +55,14 @@ pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
             if value(m,q,&trial)>value(m,q,&best)+EPS {best=trial;}
         }
     }
+    // Restore flexibility of all depot cargo while pricing broken links.
+    let old:Trip=m.state.plan.iter().flat_map(|t|t[1..].iter().flatten().copied()).collect();
+    for v in old {
+        let mut t=best.plan.clone();remove(&mut t,v);
+        for slot in m.slots(&mut t,v){let mut p=t.clone();slot.put(&mut p,v);
+            let trial=finish(m,q,p,best.internal.clone());
+            if value(m,q,&trial)>value(m,q,&best)+EPS {best=trial;}
+        }
+    }
     best
 }
