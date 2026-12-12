@@ -278,7 +278,9 @@ fn eject(
                     return false;
                 }
                 if let Some((c, _)) = m.insert(&rest, &l, v, i) {
-                    options.push((c + m.d[u][v], j, k, i));
+                    let freedom=m.p.stops[u].close-m.p.stops[u].open;
+                    let detour=length(m,&rest)-length(m,r);
+                    options.push((c+detour-0.1*freedom,j,k,i));
                 }
             }
         }
@@ -310,7 +312,7 @@ fn reduce(m: &Model, s: &mut Search, plan: &mut Plan) {
             trial.remove(i);
             if left
                 .iter()
-                .all(|&v| eject(m, s, &mut trial, v, usize::MAX, 2))
+                .all(|&v| eject(m, s, &mut trial, v, usize::MAX, 3))
             {
                 *plan = trial;
                 continue 'again;
