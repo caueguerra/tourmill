@@ -1,6 +1,5 @@
 //! Solomon VRPTW. Each route stores only customers; depot 0 is implicit.
 mod squeeze;
-mod warp;
 use std::time::{Duration, Instant};
 
 const EPS: f64 = 1e-9;
@@ -628,7 +627,7 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
             routes = t;
         }
     }
-    warp::search(&m, &mut s, &mut rng, &mut routes);
+    // Independent distance cleanup after the last guided squeeze.
     relocate(&m, &mut s, &mut routes);
     tails(&m, &mut s, &mut routes);
     swap_star(&m, &mut s, &mut routes);
