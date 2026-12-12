@@ -764,6 +764,27 @@ pub fn solve(p: &Instance, seed: u64, budget: Duration) -> Option<Report> {
         }else{left.sort_by(|&a,&b|m.d[center][a].total_cmp(&m.d[center][b]));}
         left.truncate(2+rng.pick(8));
         for r in &mut t {r.retain(|v| !left.contains(v));}
+        if polish_round.is_multiple_of(5) {
+            // Price scarce destination slots by incremental delay, not just travel.
+            let mut complete=true;
+            while !left.is_empty() {
+                let u=left.swap_remove(rng.pick(left.len()));
+                let mut choice=(f64::INFINITY,0,0);
+                for (i,r) in t.iter().enumerate(){let l=m.labels(r);
+                    for k in 0..=r.len(){
+                        if !s.tick(){complete=false;break;}
+                        if let Some((c,h))=m.insert(r,&l,u,k){
+                            let score=c+0.15*h;
+                            if score<choice.0 {choice=(score,i,k);}
+                        }
+                    }
+                }
+                if !complete || !choice.0.is_finite() {complete=false;break;}
+                t[choice.1].insert(choice.2,u);
+            }
+            if complete {t.retain(|r|!r.is_empty());tails(&m,&mut s,&mut t);if better(&m,&t,&routes){routes=t;}}
+            continue;
+        }
         let mut complete=true;
         while !left.is_empty(){
             let v=left.swap_remove(rng.pick(left.len()));let mut best=(f64::INFINITY,0,0);
