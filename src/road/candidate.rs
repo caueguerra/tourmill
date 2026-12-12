@@ -15,8 +15,26 @@ fn price(m: &Model, p: &Plan) -> f64 {
 
 pub(super) fn choose(m: &Model, seed: u64) -> (Plan, Trip) {
     let (mut plan,mut jobs)=policy(m,seed);
+    // Generate joint alternatives by selecting complete manifests from two
+    // independent schedules. Only compatible components may be exchanged.
+    let parent=plan.clone();
     let (alt,a)=policy(m,seed.wrapping_mul(0x9e3779b97f4a7c15));
-    if a.len()>jobs.len() || (a.len()==jobs.len() && price(m,&alt)+EPS<price(m,&plan)){plan=alt;jobs=a;}
+    if a.len()>jobs.len() || (a.len()==jobs.len() && price(m,&alt)+EPS<price(m,&plan)){plan=alt.clone();jobs=a;}
+    let mut required=vec![false;m.d.len()];
+    for &v in m.state.plan.iter().flatten().flatten(){required[v]=true;}
+    if parent.len()<=10 {
+        for mask in 1..(1usize<<parent.len())-1 {
+            if m.done(){break;}
+            let mut seen=vec![false;m.d.len()];let mut fresh=vec![];let mut valid=true;
+            for i in 0..parent.len(){let t=if mask>>i&1==0 {&parent[i]}else{&alt[i]};
+                for &v in t.iter().flatten(){if seen[v]{valid=false;break;}seen[v]=true;if !required[v]{fresh.push(v);}}
+                if !valid{break;}
+            }
+            if !valid || fresh.len()<jobs.len() || required.iter().zip(seen).any(|(&a,b)|a&&!b){continue;}
+            let t:Plan=(0..parent.len()).map(|i|if mask>>i&1==0{parent[i].clone()}else{alt[i].clone()}).collect();
+            if fresh.len()>jobs.len() || price(m,&t)+EPS<price(m,&plan){plan=t;jobs=fresh;}
+        }
+    }
     // Reinsert depot jobs on a randomized priority order. Price the full
     // directed time increment rather than distance alone.
     let mut random=seed.max(1);
