@@ -19,7 +19,7 @@ clients=[pyvrp.Client(x,y,delivery=[q]) for x,y,q in points[1:]]
 depot=pyvrp.Depot(*points[0][:2])
 fleet=pyvrp.VehicleType(num_available=len(clients),capacity=[cap])
 data=pyvrp.ProblemData(clients,[depot],[fleet],[dist],[dist])
-result=pyvrp.solve(data,lambda *_:perf_counter_ns()-start>=962_000_000,
+result=pyvrp.solve(data,lambda *_:perf_counter_ns()-start>=900_000_000,
                    seed=seed,collect_stats=False,display=False)
 routes=[list(r.visits()) for r in result.best.routes()]
 ns=perf_counter_ns()-start

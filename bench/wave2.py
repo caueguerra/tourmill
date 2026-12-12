@@ -42,13 +42,13 @@ def measure():
     shutil.copy2('target/release/tourmill',exe)
     result=panel(exe);metrics=stats(result)
     payload=dict(source=current,results=result)
-    if count==50:
+    if count in (50,51):
         try:
             comparison=panel(external)
             metrics['pyvrp_mean_pct']=stats(comparison)['mean_gap_pct']
             (work/'external.json').write_text(json.dumps(comparison))
         except Exception as exc:
-            (work/'external-error.txt').write_text(repr(exc));print('Comparator failed:',repr(exc))
+            (work/f'external-error-{count+1}.txt').write_text(repr(exc));print('Comparator failed:',repr(exc))
     else:
         old=json.loads((work/(prior+'.json')).read_text())
         delta=stats(old)['mean_gap_pct']-metrics['mean_gap_pct']
