@@ -142,6 +142,9 @@ fn replace(r:&[usize],i:usize,v:usize,d:&Dist)->i32 {
     let (l,u)=edge(r,i); let h=edge(r,i+1).1;
     d[l][v]+d[v][h]-d[l][u]-d[u][h]
 }
+fn cross(a:&[usize],i:usize,b:&[usize],j:usize,d:&Dist)->i32 {
+    let (u,v)=edge(a,i);let (x,y)=edge(b,j);d[u][y]+d[x][v]-d[u][v]-d[x][y]
+}
 fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)->bool {
     let spare=p.capacity-load(b,p);
     let mut best=(0,0,0);
@@ -160,6 +163,18 @@ fn improve(a:&mut Vec<usize>,b:&mut Vec<usize>,p:&Problem,d:&Dist,s:&mut Search)
         let diff=p.demand[u]-p.demand[v];
         if diff<=spare && -diff<=room {swap=swap.min((replace(a,i,v,d)+replace(b,j,u,d),i,j));}
     }}
+    let mut tail=(0,0,0);
+    let mut qa=p.capacity-room;
+    for i in 0..=a.len(){
+        let mut qb=p.capacity-spare;
+        for j in 0..=b.len(){
+            if !s.tick(){return false;}
+            if qa-qb<=spare && qb-qa<=room {tail=tail.min((cross(a,i,b,j,d),i,j));}
+            if let Some(&v)=b.get(j){qb-=p.demand[v];}
+        }
+        if let Some(&u)=a.get(i){qa-=p.demand[u];}
+    }
+    if tail.0<best.0.min(swap.0){let x=a.split_off(tail.1);a.extend(b.split_off(tail.2));b.extend(x);return true;}
     if swap.0<best.0 {std::mem::swap(&mut a[swap.1],&mut b[swap.2]);return true;}
     if best.0>=0 {return false;}
     b.insert(best.2,a.remove(best.1));
@@ -200,6 +215,8 @@ mod tests {
         let p=Problem{capacity:10,demand:vec![0,1,2,3,2,1],xy:vec![(0,0),(4,1),(7,3),(0,7),(3,2),(1,8)]};
         let d=distances(&p); let a=vec![1,2,3]; let b=vec![4,5];
         for i in 0..a.len(){for j in 0..=b.len(){
+            let (mut l,mut h)=(a.clone(),b.clone()); let t=l.split_off(i); l.extend(h.split_off(j));h.extend(t);
+            assert_eq!(cost(&l,&d)+cost(&h,&d)-cost(&a,&d)-cost(&b,&d),cross(&a,i,&b,j,&d));
             if j<b.len(){let mut z=a.clone(); z[i]=b[j]; assert_eq!(cost(&z,&d)-cost(&a,&d),replace(&a,i,b[j],&d));}
             let (mut x,mut y)=(a.clone(),b.clone()); y.insert(j,x.remove(i));
             assert_eq!(cost(&x,&d)+cost(&y,&d)-cost(&a,&d)-cost(&b,&d),remove_cost(&a,i,&d)+insert_cost(&b,j,a[i],&d));
