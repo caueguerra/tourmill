@@ -42,6 +42,10 @@ Use Rust with Clippy and Python 3.10+. On Homebrew, add `/opt/homebrew/opt/rustu
 
 For deterministic CVRP debugging, substitute `--moves N` for `--ms 1000` using the same stdin format. The move limit is an upper bound on counted candidate steps, not a timing surrogate. Data access is restricted by design: the solver receives the problem struct, seed and budget, not file metadata or reference tours. There is no security sandbox.
 
+## Research history
+
+The public history preserves the file tree of every research revision. Author and committer email normalization changed commit IDs. For SHA references embedded in the original logs and reports, use the [research-to-public revision map](report/revisions.tsv) or the matching `tourmill-*` tags. The published Wave 4 champion is the frozen solver, not the later reporting and comparator changes.
+
 ## Wave 1 revisions
 
 `tourmill-baseline` is the first passing revision. `tourmill-champion` marks the cap with solver code from #42. The one-shot holdout script used release binaries saved under `target/results/` by SHA-256 of the respective `src/lib.rs`. Build artifacts are ignored; the full holdout outputs are committed. Do not rerun holdout for selection. The benchmark, seeds, input data, executable wrapper, verification and scoring were unchanged from baseline through the cap.
