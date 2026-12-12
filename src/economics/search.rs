@@ -28,10 +28,39 @@ fn remove(plan:&mut Plan,v:usize){
     for t in plan {for k in (1..t.len()).rev(){t[k].retain(|&u|u!=v);if t[k].is_empty(){t.remove(k);}}}
 }
 
+fn regret(m:&Model,q:&Market)->Answer {
+    let mut plan=m.state.plan.clone();
+    let mut accepted=vec![];
+    loop {
+        let mut pick=None;
+        let mut priority=f64::NEG_INFINITY;
+        for &v in &m.state.new {
+            if accepted.contains(&v){continue;}
+            let o=q.offers[v];
+            let mut cap=if o.must {f64::INFINITY} else {(o.margin+o.penalty) as f64};
+            if q.feasible(m,v){cap=cap.min(o.fee as f64);}
+            let mut choices:Vec<_>=m.slots(&mut plan,v).into_iter().map(|s|{
+                let (d,end)=m.route(s.i,&plan[s.i]).unwrap();
+                (q.truck(d+s.extra,s.finish)-q.truck(d,end),s)
+            }).collect();
+            choices.sort_by(|a,b|a.0.total_cmp(&b.0));
+            if let Some(&(cost,s))=choices.first(){
+                let alt=choices.iter().find(|(_,t)|t.i!=s.i).map_or(cap,|x|cap.min(x.0));
+                if alt-cost>priority {priority=alt-cost;pick=Some((v,s));}
+            }
+        }
+        let Some((v,s))=pick else {break;};
+        s.put(&mut plan,v);accepted.push(v);
+    }
+    finish(m,q,plan,accepted)
+}
+
 pub(super) fn choose(m:&Model,q:&Market,seed:u64)->Answer {
     let a=improve(m,q,road(m,q,seed));
     let b=improve(m,q,myopic(m,q));
     let mut best=if value(m,q,&b)>value(m,q,&a)+EPS {b} else {a};
+    let c=improve(m,q,regret(m,q));
+    if value(m,q,&c)>value(m,q,&best)+EPS {best=c;}
     // Idle paid time is still available to rescue genuinely profitable declines.
     for v in best.declined.clone(){
         if !best.declined.contains(&v) {continue;}
