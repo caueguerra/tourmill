@@ -1,0 +1,41 @@
+{
+  "version": "replay-v1",
+  "synthetic": true,
+  "timezone": "UTC",
+  "currency": "USD",
+  "time_unit": "ms",
+  "distance_unit": "mm",
+  "start_utc_min": 780,
+  "shift_min": 90,
+  "capacity": 4,
+  "reload_min": 5,
+  "regular_min": 30,
+  "courier_slots": 2,
+  "seed": 8671,
+  "rates": {
+    "low": {
+      "per_km": 35,
+      "per_hour": 900,
+      "overtime_hour": 1350,
+      "unserved": 5000,
+      "late": 1500,
+      "change": 25
+    },
+    "base": {
+      "per_km": 50,
+      "per_hour": 1200,
+      "overtime_hour": 1800,
+      "unserved": 5000,
+      "late": 1500,
+      "change": 25
+    },
+    "high": {
+      "per_km": 80,
+      "per_hour": 1800,
+      "overtime_hour": 2700,
+      "unserved": 5000,
+      "late": 1500,
+      "change": 25
+    }
+  }
+}

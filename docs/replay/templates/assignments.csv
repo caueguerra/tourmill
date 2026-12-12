@@ -1,0 +1,4 @@
+day,id,at_min,action,van,sequence
+2026-02-02,B,3,external,,
+2026-02-02,C,4,external,,
+2026-02-02,D,42,internal,V1,1
