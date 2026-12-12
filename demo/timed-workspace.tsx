@@ -297,7 +297,7 @@ export function TimedWorkspace(mode: ModeProps) {
     if (time >= close) play(false)
   }, [time, close])
 
-  if (!mode.timed) return null
+  if (mode.mode !== 'windows') return null
   const point = chosen ? input.points[chosen] : undefined
   const range = draft ?? point
   const editor: RangeEditor | undefined =

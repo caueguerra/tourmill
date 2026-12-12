@@ -1,7 +1,7 @@
 import type { Route, Result } from './solver.ts'
 import type { Scenario } from './scenario.ts'
 
-const colors = [
+export const colors = [
   '#3473d5',
   '#e47825',
   '#008e80',

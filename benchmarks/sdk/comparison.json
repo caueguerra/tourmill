@@ -1,0 +1,72 @@
+{
+  "pyvrp": "0.14.1",
+  "budget_ms": 50,
+  "rejected": 1,
+  "trials": [
+    {
+      "method": "tourmill",
+      "seed": 7301,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 42.130875
+    },
+    {
+      "method": "external",
+      "seed": 7301,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 50.632167,
+      "rejected": "over budget"
+    },
+    {
+      "method": "external",
+      "seed": 7302,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 49.485375
+    },
+    {
+      "method": "tourmill",
+      "seed": 7302,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 42.0835
+    },
+    {
+      "method": "tourmill",
+      "seed": 7303,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 42.077667
+    },
+    {
+      "method": "external",
+      "seed": 7303,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 49.670958
+    },
+    {
+      "method": "external",
+      "seed": 7304,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 49.705167
+    },
+    {
+      "method": "tourmill",
+      "seed": 7304,
+      "stop_ms": 49,
+      "distance": 468,
+      "fleet": 4,
+      "elapsed_ms": 42.08675
+    }
+  ]
+}

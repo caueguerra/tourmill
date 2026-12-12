@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin==1.9.6"]
+build-backend = "maturin"
+
+[project]
+name = "tourmill-local"
+requires-python = ">=3.10"
+dynamic = ["version"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "tourmill._native"
