@@ -1,6 +1,8 @@
 # Tourmill
 
-A single-threaded Rust solver for capacitated routing, time windows and dynamic delivery dispatch. Research is paused at attempt #300.
+A single-threaded Rust solver for capacitated routing, time windows and dynamic delivery dispatch.
+
+[Dispatch performance and opt-in worker](benchmarks/dispatch/README.md) · [Wave 6C service results](report/wave6c/README.md) · [Wave 6B economic results](report/wave6b/README.md). The research campaign is paused at attempt #400.
 
 ## Wave 6A · static road dispatch
 

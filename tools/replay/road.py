@@ -21,6 +21,40 @@ def build():
     return TARGET / 'release' / 'road_dispatch'
 
 
+def _matrix_rows(state, ids):
+    """Pack only newly visible directed pairs; arcs are fixed for one replay state."""
+    arc = state.arc
+    source, prior, times, distances = getattr(state, '_wire_rows', None) or (None, [], [], [])
+    if source is not arc or ids[:len(prior)] != prior:
+        prior, times, distances = [], [], []
+    if len(prior) == len(ids):
+        return times, distances
+
+    # A lookup or packing failure must force a clean rebuild on retry.
+    state._wire_rows = None
+
+    # Old rows need only the new columns. New rows need every column, including
+    # the reverse arcs, which need not have the same time or distance.
+    added = ids[len(prior):]
+    suffix = struct.Struct(f'<{len(added)}I').pack
+    full = struct.Struct(f'<{len(ids)}I').pack
+    times = times + [b''] * len(added)
+    distances = distances + [b''] * len(added)
+    for i, a in enumerate(ids):
+        cols, pack = (added, suffix) if i < len(prior) else (ids, full)
+        ms, mm = [], []
+        for b in cols:
+            pair = (0, 0) if a == b else arc(a, b)
+            ms.append(pair[0])
+            mm.append(pair[1])
+        times[i] += pack(*ms)
+        distances[i] += pack(*mm)
+
+    # Publish only complete rows, independent of the ID list returned to callers.
+    state._wire_rows = (arc, ids.copy(), times, distances)
+    return times, distances
+
+
 def encode(state, new, seed):
     ids = [DEPOT, *state.known]
     index = {i: k for k, i in enumerate(ids)}
@@ -45,12 +79,9 @@ def encode(state, new, seed):
         fields.append(len(trips))
         for trip in trips:
             seq(trip)
-    data = bytearray((' '.join(map(str, fields))+'\n').encode('ascii'))
-    for unit in (0, 1):
-        for a in ids:
-            for b in ids:
-                data.extend(struct.pack('<I', 0 if a == b else state.arc(a, b)[unit]))
-    return bytes(data), ids
+    header = (' '.join(map(str, fields))+'\n').encode('ascii')
+    times, distances = _matrix_rows(state, ids)
+    return b''.join([header, *times, *distances]), ids
 
 
 def decode(raw, ids, fleet):

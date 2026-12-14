@@ -1,0 +1,9 @@
+[package]
+name = "tourmill-fast-dispatch"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "fast_dispatch"
+path = "main.rs"
